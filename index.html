@@ -236,7 +236,6 @@ body:not(.edit) .eb{display:none}
   <label>ഫോട്ടോ</label>
   <div class="phw"><span id="pv"></span><div class="pick"><button type="button" id="rmph" class="glink" style="margin:0 0 8px">✕ ഫോട്ടോ നീക്കുക</button><br><label class="pbtn" for="fph">📷 ഫോട്ടോ തിരഞ്ഞെടുക്കുക</label><input type="file" id="fph"></div></div>
   <div id="pz" class="pz" contenteditable="true" aria-label="ഫോട്ടോ ഇവിടെ പേസ്റ്റ് ചെയ്യുക">അല്ലെങ്കിൽ: ഗാലറിയിൽ ഫോട്ടോ "Copy" ചെയ്ത് ഇവിടെ അമർത്തിപ്പിടിച്ച് "Paste" ചെയ്യുക</div>
-  <p class="hint">ഫോട്ടോ തിരഞ്ഞെടുക്കാൻ കഴിയുന്നില്ലെങ്കിൽ, ഈ സൈറ്റ് ഫോണിലെ Chrome ബ്രൗസറിൽ തുറന്ന് (claude.ai-ൽ സൈൻ ഇൻ ചെയ്ത്) ചേർക്കുക.</p>
   <label for="fn">പേര് (മലയാളം)</label><input id="fn" required>
   <label for="fe">പേര് (English) — മറ്റ് ഭാഷകളിൽ ഇത് കാണിക്കും</label><input id="fe">
   <label for="fno" id="lno">മെമ്പർഷിപ്പ് നമ്പർ (ഒഴിച്ചിട്ടാൽ അടുത്ത നമ്പർ തനിയെ നൽകും)</label><input id="fno">
@@ -379,19 +378,19 @@ body:not(.edit) .jadmin{display:none}
   <p class="offlock">🔒 ഈ പേജ് കാണാൻ മുകളിലെ "കോഡ് നൽകി തുറക്കുക" ബട്ടണിൽ അമർത്തി കോഡ് നൽകുക.</p>
   <div class="offc">
    <h3 style="margin:8px 0">ലെറ്റർ ഹെഡ് · Letterhead (A4)</h3>
-   <img src="letterhead.png?v=3" alt="ITH Letterhead" class="offimg">
+   <img src="letterhead.png?v=4" alt="ITH Letterhead" class="offimg">
    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
     <button type="button" class="mlink" data-off="letterhead.pdf|ITH Letterhead.pdf|application/pdf">⬇ PDF ഡൗൺലോഡ് (പ്രിന്റിന്)</button>
     <button type="button" class="mlink" data-off="letterhead.png|ITH Letterhead.png|image/png">⬇ ചിത്രം (PNG) ഡൗൺലോഡ്</button>
    </div>
    <h3 style="margin:26px 0 8px">രസീത് · Receipt</h3>
-   <img src="receipt.png?v=3" alt="ITH Receipt" class="offimg">
+   <img src="receipt.png?v=4" alt="ITH Receipt" class="offimg">
    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
     <button type="button" class="mlink" data-off="receipt.pdf|ITH Receipt.pdf|application/pdf">⬇ രസീത് PDF (15 × 10 cm)</button>
     <button type="button" class="mlink" data-off="receipt.png|ITH Receipt.png|image/png">⬇ രസീത് PNG</button>
    </div>
    <h3 style="margin:26px 0 8px">വൗച്ചർ · Payment Voucher</h3>
-   <img src="voucher.png?v=2" alt="ITH Payment Voucher" class="offimg">
+   <img src="voucher.png?v=3" alt="ITH Payment Voucher" class="offimg">
    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
     <button type="button" class="mlink" data-off="voucher.pdf|ITH Voucher.pdf|application/pdf">⬇ വൗച്ചർ PDF (20 × 15 cm)</button>
     <button type="button" class="mlink" data-off="voucher.png|ITH Voucher.png|image/png">⬇ വൗച്ചർ PNG</button>
@@ -419,7 +418,7 @@ body:not(.edit) .jadmin{display:none}
   </div>
   <div class="qrbox">
    <small>WEBSITE QR CODE · വെബ്സൈറ്റ് QR കോഡ്</small>
-   <img src="qr-poster.png?v=2" alt="ITH Website QR" id="qrposter">
+   <img src="qr-poster.png?v=3" alt="ITH Website QR" id="qrposter">
    <p>സ്കാൻ ചെയ്ത് വെബ്സൈറ്റ് തുറക്കാം · Scan to visit the website</p>
    <button type="button" id="qrdl" class="mlink">⬇ QR ഡൗൺലോഡ് · Download</button>
    <p id="qrmsg" class="qrmsg"></p>
@@ -896,11 +895,11 @@ $('iddl').onclick=()=>{if(!IDC||!downloads)return;IDC.cv.toBlob(async b=>{try{aw
 $('adda').onclick=()=>openF(null,'അഡ്വൈസറി ബോർഡ് അംഗം',null,false,'Advisory Board Member','adv');
 $('qrdl').onclick=async()=>{const m=$('qrmsg');m.textContent='';try{if(downloads===null)try{downloads=await claude.use('downloads')}catch(_){downloads=false}
  if(!downloads){m.textContent='ചിത്രത്തിൽ അമർത്തിപ്പിടിച്ച് "Download image" തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ Chrome-ൽ സൈറ്റ് തുറക്കുക.';return}
- const b=await (await fetch('qr-poster.png?v=2')).blob();await downloads.save({filename:'ITH Website QR.png',data:b});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}
+ const b=await (await fetch('qr-poster.png?v=3')).blob();await downloads.save({filename:'ITH Website QR.png',data:b});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}
  catch(err){const c=err&&err.code;m.textContent=c==='declined'?'ഡൗൺലോഡ് റദ്ദാക്കി.':c==='host_unavailable'?'ഈ ആപ്പിൽ ഫയൽ സേവ് ചെയ്യാനാവില്ല. Chrome-ൽ സൈറ്റ് തുറക്കുക, അല്ലെങ്കിൽ ചിത്രത്തിൽ അമർത്തിപ്പിടിക്കുക.':'ഡൗൺലോഡ് ആയില്ല: '+(err&&err.message||c)}};
 document.querySelectorAll('[data-off]').forEach(b=>b.onclick=async()=>{const m=$('offmsg');m.textContent='';if(!document.body.classList.contains('edit'))return;const[f,name,type]=b.dataset.off.split('|');try{if(downloads===null)try{downloads=await claude.use('downloads')}catch(_){downloads=false}
  if(!downloads){m.textContent='ഇവിടെ ഡൗൺലോഡ് ലഭ്യമല്ല. Chrome-ൽ സൈറ്റ് തുറക്കുക.';return}
- const bl=await (await fetch(f+'?v=5')).blob();await downloads.save({filename:name,data:new Blob([bl],{type})});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}
+ const bl=await (await fetch(f+'?v=6')).blob();await downloads.save({filename:name,data:new Blob([bl],{type})});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}
  catch(err){const c=err&&err.code;m.textContent=c==='declined'?'ഡൗൺലോഡ് റദ്ദാക്കി.':c==='host_unavailable'?'ഈ ആപ്പിൽ ഫയൽ സേവ് ചെയ്യാനാവില്ല. Chrome-ൽ സൈറ്റ് തുറക്കുക.':'ഡൗൺലോഡ് ആയില്ല: '+(err&&err.message||c)}});
 $('mailcp').onclick=async()=>{const m=Object.assign({},T[cur],O[cur]||{}).mail;try{await navigator.clipboard.writeText(m);$('mailcp').textContent='✓'}catch(_){$('mailcp').textContent='✗'}setTimeout(()=>$('mailcp').textContent='⧉',2000)};
 $('addm').onclick=()=>openF(null,null,null,true,'Member');
