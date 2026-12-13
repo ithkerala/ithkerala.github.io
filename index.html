@@ -920,7 +920,7 @@ $('cshow').onclick=()=>{const c=$('code'),h=c.classList.toggle('hid');$('cshow')
 $('codef').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.trim();if(!c)return;
  if(!FB.ok){$('cmsg').textContent='Firebase സജ്ജീകരിച്ചിട്ടില്ല (config.js).';return}
  $('cmsg').textContent='പരിശോധിക്കുന്നു…';
- try{await FB.auth.signInWithEmailAndPassword(ADMIN_EMAIL,c);$('cmsg').textContent='';setLock(false)}catch(err){$('cmsg').textContent='കോഡ് തെറ്റാണ്.';try{$('code').select()}catch(_){}}});
+ try{await FB.auth.signInWithEmailAndPassword(ADMIN_EMAIL,c);$('cmsg').textContent='';setLock(false)}catch(err){const k=(err&&err.code)||'';$('cmsg').textContent=k.includes('too-many')?'പല തവണ തെറ്റിയതിനാൽ കുറച്ചുനേരം തടഞ്ഞിരിക്കുന്നു. 10–15 മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.':k.includes('network')?'ഇന്റർനെറ്റ് കണക്ഷൻ ഇല്ല. നെറ്റ് ശരിയാക്കി വീണ്ടും ശ്രമിക്കുക.':(k.includes('password')||k.includes('credential')||k.includes('user-not-found'))?'കോഡ് തെറ്റാണ്. വലിയ അക്ഷരം I (ഐ) ആണ്, ചെറിയ l അല്ല.':'തുറക്കാൻ കഴിഞ്ഞില്ല ('+k+'). വീണ്ടും ശ്രമിക്കുക.';try{$('code').select()}catch(_){}}});
 /* ---- data ---- */
 (async()=>{
  const st=$('st1');
