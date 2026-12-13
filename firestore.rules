@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'ithkerala.official@gmail.com';
+    }
+    match /{col}/{id} {
+      allow read: if col in ['people', 'content', 'events', 'notices', 'messages', 'meetings', 'blobs'];
+      allow write: if isAdmin();
+    }
+    match /applications/{id} {
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasAll(['name','nameEn','phone','addr','dist','pin','refName','refNo','photo','pay','refCard','t'])
+        && request.resource.data.photo is string && request.resource.data.photo.size() > 1000
+        && request.resource.data.pay is string && request.resource.data.pay.size() > 1000
+        && request.resource.data.refCard is string && request.resource.data.refCard.size() > 1000
+        && request.resource.data.name is string && request.resource.data.name.size() > 0
+        && request.resource.data.phone is string && request.resource.data.phone.size() == 10;
+      allow read, update, delete: if isAdmin();
+    }
+    match /status/{id} {
+      allow get: if true;
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['status', 't', 'app']);
+      allow update: if isAdmin() || (resource.data.status == 'rejected'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['status', 't', 'app']));
+      allow list, delete: if isAdmin();
+    }
+  }
+}
