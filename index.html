@@ -240,7 +240,7 @@ body:not(.edit) .eb{display:none}
 .phw img,.phw .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--g2)}
 .pick{position:relative;flex:1}
 .pbtn{display:inline-flex!important;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;background:var(--g);color:#fff!important;font-size:16px!important;margin:0!important;cursor:pointer}
-#fph{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+#fph,#fphc{display:none}
 .pz{margin-top:10px;border:2px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;color:var(--mute);min-height:52px;outline:none}
 .pz:focus{border-color:var(--gold)}
 .hint{font-size:13px;color:var(--mute);margin:8px 0 0}
@@ -258,7 +258,7 @@ body:not(.edit) .eb{display:none}
  <form class="dlg" id="fm">
   <h4 id="dt"></h4>
   <label>ഫോട്ടോ</label>
-  <div class="phw"><span id="pv"></span><div class="pick"><button type="button" id="rmph" class="glink" style="margin:0 0 8px">✕ ഫോട്ടോ നീക്കുക</button><br><label class="pbtn" for="fph">📷 ഫോട്ടോ തിരഞ്ഞെടുക്കുക</label><input type="file" id="fph"></div></div>
+  <div class="phw"><span id="pv"></span><div class="pick"><button type="button" id="rmph" class="glink" style="margin:0 0 8px">✕ ഫോട്ടോ നീക്കുക</button><br><label class="pbtn" for="fphc" style="margin:0 6px 6px 0!important">📷 ക്യാമറ</label><label class="pbtn" for="fph" style="margin:0 0 6px!important">🖼 ഗാലറി</label><input type="file" id="fphc" accept="image/*" capture="environment" hidden><input type="file" id="fph" accept="image/*" hidden></div></div>
   <div id="pz" class="pz" contenteditable="true" aria-label="ഫോട്ടോ ഇവിടെ പേസ്റ്റ് ചെയ്യുക">അല്ലെങ്കിൽ: ഗാലറിയിൽ ഫോട്ടോ "Copy" ചെയ്ത് ഇവിടെ അമർത്തിപ്പിടിച്ച് "Paste" ചെയ്യുക</div>
   <label for="fn">പേര് (മലയാളം)</label><input id="fn" required>
   <label for="fe">പേര് (English) — മറ്റ് ഭാഷകളിൽ ഇത് കാണിക്കും</label><input id="fe">
@@ -785,7 +785,7 @@ function openF(id,role,p,isMem,roleEn,group){
  $('dt').textContent=(p?'എഡിറ്റ്: ':'ചേർക്കുക: ')+(role||'അംഗം');
  $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?.place||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
  
- $('fph').value='';$('pz').textContent=PZ0;$('ferr').textContent='';$('fdl').textContent='നീക്കം ചെയ്യുക';$('fdl').style.display=p?'':'none';
+ $('fph').value='';$('fphc').value='';$('pz').textContent=PZ0;$('ferr').textContent='';$('fdl').textContent='നീക്കം ചെയ്യുക';$('fdl').style.display=p?'':'none';
  const pv=$('pv');pv.innerHTML=PH;if(p?.photoId){const im=el('img');im.src=blobSrc(p.photoId);pv.textContent='';pv.append(im)}
  ov.classList.add('on');liveQR();$('fn').focus();
 }
@@ -797,7 +797,7 @@ ov.addEventListener('click',e=>{if(e.target===ov)closeF()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&F)closeF()});
 function shrink(file,m=600){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.85)};im.onerror=()=>rej(new Error('img'));im.src=u})}
 async function takePhoto(f){if(!f)return;if(f.type&&!/^image\//.test(f.type)){$('ferr').textContent='ഇത് ഒരു ഫോട്ടോ ഫയൽ അല്ല.';return}try{newBlob=await shrink(f);const im=el('img');im.src=URL.createObjectURL(newBlob);$('pv').textContent='';$('pv').append(im);$('ferr').textContent='';$('pz').textContent='✓ ഫോട്ടോ ചേർത്തു. ഇനി സേവ് ചെയ്യുക.'}catch(e){$('ferr').textContent='ഈ ഫോട്ടോ തുറക്കാനായില്ല. മറ്റൊന്ന് നോക്കൂ.'}}
-$('fph').addEventListener('change',()=>takePhoto($('fph').files[0]));
+$('fph').addEventListener('change',()=>takePhoto($('fph').files[0]));$('fphc').addEventListener('change',()=>{takePhoto($('fphc').files[0]);$('fphc').value=''});
 $('rmph').onclick=()=>{if(!F)return;F.rmPhoto=true;newBlob=null;$('pv').innerHTML=PH;$('pz').textContent='ഫോട്ടോ നീക്കും — സേവ് ചെയ്യുക.'};
 const PZ0=$('pz').textContent;
 $('pz').addEventListener('paste',e=>{e.preventDefault();const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it)takePhoto(it.getAsFile());else $('ferr').textContent='ക്ലിപ്ബോർഡിൽ ഫോട്ടോ ഇല്ല. ആദ്യം ഗാലറിയിൽ ഫോട്ടോ Copy ചെയ്യുക.'});
