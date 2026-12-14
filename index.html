@@ -366,11 +366,12 @@ body:not(.edit) .jadmin{display:none}
     <label class="f">മൊബൈൽ നമ്പർ *<input id="j_phone" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
     <label class="f">WhatsApp നമ്പർ<input id="j_wa" inputmode="numeric" maxlength="10"></label>
    </div>
-   <label class="f">വിലാസം (വീട്ടുപേര്, പോസ്റ്റ് ഓഫീസ്, സ്ഥലം) *<textarea id="j_addr" rows="3"></textarea></label>
    <div class="jrow">
-    <label class="f">ജില്ല *<input id="j_dist"></label>
-    <label class="f">പിൻകോഡ് *<input id="j_pin" inputmode="numeric" maxlength="6"></label>
+    <label class="f">വീട്ടുപേര് *<input id="j_house" autocomplete="address-line1"></label>
+    <label class="f">പിൻകോഡ് (PIN) *<input id="j_pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
    </div>
+   <label class="f">വിലാസം (പോസ്റ്റ് ഓഫീസ്, സ്ഥലം) *<textarea id="j_addr" rows="2"></textarea></label>
+   <label class="f">ജില്ല *<input id="j_dist"></label>
    <div class="jpick" data-jk="photo" data-max="700"><b>1. നിങ്ങളുടെ ഫോട്ടോ *</b><div class="jprev"></div>
     <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" accept="image/*" capture="user"></label><label class="mlink">🖼 ഗാലറി<input type="file" accept="image/*"></label></div></div>
    <div class="jpick" data-jk="pay" data-max="1100"><b>2. മെമ്പർഷിപ്പ് ഫീസ് ₹3000 അയച്ചതിന്റെ സ്ക്രീൻഷോട്ട് *</b><div class="jprev"></div>
@@ -1077,12 +1078,12 @@ function vlogWatch(locked){if(locked){if(VUN){VUN();VUN=null}$('vlb').textConten
 /* ---- New membership applications (Firebase) ---- */
 const JP={photo:null,pay:null,refCard:null};
 let JV=null; /* referrer verification result */
-const JF=['j_name','j_nameEn','j_phone','j_addr','j_dist','j_pin','j_refName','j_refNo'];
+const JF=['j_name','j_nameEn','j_phone','j_house','j_addr','j_dist','j_pin','j_refName','j_refNo'];
 const jv=id=>$(id).value.trim();
 const normNo=v=>{v=String(v||'').toUpperCase().replace(/\s+/g,'');const d=v.replace(/\D/g,'');return d?'ITH-'+d.padStart(4,'0'):''};
 function jMissing(){
  const m=[];
- const lab={j_name:'പേര് (മലയാളം)',j_nameEn:'Name (English)',j_phone:'മൊബൈൽ നമ്പർ',j_addr:'വിലാസം',j_dist:'ജില്ല',j_pin:'പിൻകോഡ്',j_refName:'പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ പേര്',j_refNo:'അംഗത്തിന്റെ മെമ്പർഷിപ്പ് നമ്പർ'};
+ const lab={j_name:'പേര് (മലയാളം)',j_nameEn:'Name (English)',j_phone:'മൊബൈൽ നമ്പർ',j_house:'വീട്ടുപേര്',j_addr:'വിലാസം',j_dist:'ജില്ല',j_pin:'പിൻകോഡ്',j_refName:'പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ പേര്',j_refNo:'അംഗത്തിന്റെ മെമ്പർഷിപ്പ് നമ്പർ'};
  JF.forEach(id=>{if(!jv(id))m.push(lab[id])});
  if(jv('j_phone')&&!/^\d{10}$/.test(jv('j_phone')))m.push('മൊബൈൽ നമ്പർ 10 അക്കം വേണം');
  if(jv('j_pin')&&!/^\d{6}$/.test(jv('j_pin')))m.push('പിൻകോഡ് 6 അക്കം വേണം');
@@ -1177,7 +1178,7 @@ $('jf').addEventListener('submit',async e=>{
  if(!window.FB||!FB.fs){msg.textContent='ഇപ്പോൾ അപേക്ഷ സ്വീകരിക്കാനാവില്ല. പിന്നീട് ശ്രമിക്കുക.';return}
  const btn=$('jsub');btn.disabled=true;msg.textContent='സമർപ്പിക്കുന്നു…';
  const t=Date.now(),id='a'+t.toString(36)+Math.random().toString(36).slice(2,7),phone=jv('j_phone');
- const rec={name:jv('j_name'),nameEn:jv('j_nameEn'),phone:phone,wa:jv('j_wa'),addr:jv('j_addr'),dist:jv('j_dist'),pin:jv('j_pin'),
+ const rec={name:jv('j_name'),nameEn:jv('j_nameEn'),phone:phone,wa:jv('j_wa'),house:jv('j_house'),addr:jv('j_addr'),dist:jv('j_dist'),pin:jv('j_pin'),
   refName:jv('j_refName'),refNo:JV.no,refId:JV.refId,refCard:JP.refCard,refCheck:JV.card||'none',photo:JP.photo,pay:JP.pay,fee:3000,status:'pending',t:t};
  if(JSON.stringify(rec).length>950000){msg.textContent='ചിത്രങ്ങൾ വളരെ വലുതാണ്. ചെറിയ ചിത്രങ്ങൾ എടുത്ത് വീണ്ടും ശ്രമിക്കുക.';btn.disabled=false;return}
  try{
@@ -1214,7 +1215,7 @@ function drawApps(){
   const rp=a.refId&&P[a.refId];
   const chk=a.refCheck==='ok'?'✓ അംഗം ഉണ്ട്, കാർഡ് QR ഒത്തു':a.refCheck==='noqr'?'✓ അംഗം ഉണ്ട് · ⚠ കാർഡ് QR വായിക്കാനായില്ല, നേരിട്ട് നോക്കുക':'—';
   const dl=el('dl');const row=(k,v)=>{if(!v)return;dl.append(el('dt',null,k),el('dd',null,v))};
-  row('മൊബൈൽ',a.phone);row('WhatsApp',a.wa);row('വിലാസം',[a.addr,a.dist,a.pin].filter(Boolean).join(', '));
+  row('മൊബൈൽ',a.phone);row('WhatsApp',a.wa);row('വീട്ടുപേര്',a.house);row('വിലാസം',[a.addr,a.dist,a.pin].filter(Boolean).join(', '));
   row('പരിചയപ്പെടുത്തിയത്',(a.refName||'')+' ('+(a.refNo||'')+')'+(rp?' — സൈറ്റിൽ: '+(rp.name||rp.nameEn||''):''));
   row('പരിശോധന',chk);row('ഫീസ്','₹'+(a.fee||3000));row('തീയതി',new Date(a.t).toLocaleString('en-IN'));
   if(a.reason)row('നിരസിച്ച കാരണം',a.reason);
@@ -1240,7 +1241,7 @@ async function jApprove(id,btn){
   const b=FB.fs.batch();
   b.set(FB.fs.doc('blobs/'+bid),{d:a.photo,t:t});
   b.set(FB.fs.doc('people/'+mid),{group:'mem',name:a.name,nameEn:a.nameEn,no:no,phone:a.phone,
-   place:[a.addr,a.dist,a.pin].filter(Boolean).join(', '),details:'',photoId:bid,approved:true,appId:id,t:t});
+   place:[a.house,a.addr,a.dist,a.pin].filter(Boolean).join(', '),details:'',photoId:bid,approved:true,appId:id,t:t});
   b.update(FB.fs.doc('applications/'+id),{status:'approved',no:no,memberId:mid});
   b.set(FB.fs.doc('status/'+a.phone),{status:'approved',no:no,member:mid,t:a.t,app:id});
   await b.commit();
