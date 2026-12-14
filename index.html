@@ -37,12 +37,32 @@ nav a{flex:none;color:#fff;text-decoration:none;font-size:15px;line-height:1.2;p
 nav a:hover,nav a:focus-visible,nav a.on{background:var(--gold);color:#1b1306;border-color:var(--gold)}
 select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--gold);background:#0a3a2c;color:#fff}
 @media(max-width:760px){header .wrap{gap:8px;padding-top:8px}.brand{font-size:14px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:10px}nav a{justify-content:center;white-space:normal;text-align:center;font-size:14px;padding:6px 6px;min-height:40px}}
+
+.mregnav[hidden]{display:none!important}
+.svthumbs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.svthumbs figure{position:relative;margin:0}.svthumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--gold);display:block}
+.svthumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#8a1c1c;color:#fff;font-size:15px;cursor:pointer}
+#sv_note{width:100%;box-sizing:border-box;min-height:70px;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.svck{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.svck input{width:22px;height:22px;flex:none;margin-top:2px}
+.svrec{border:1px solid var(--gold);border-radius:12px;padding:12px;margin:10px 0;background:var(--g2)}.svrec .mrp{margin:6px 0;background:transparent;border:0;padding:0}
+
+body:not(.edit) .mradm{display:none}
+.mrc{border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--g2)}
+.mrc h3{margin:0 0 4px}.mrd{margin:0;font-weight:700}.mrw{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.mradm{border:1px dashed var(--gold);border-radius:12px;padding:12px 16px;margin:12px 0}
+.mradm label{display:block;margin:8px 0}.mradm input,.mradm select{display:block;width:100%;box-sizing:border-box;min-height:44px;font:inherit;padding:0 10px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
+.mradm label.ck{display:flex;gap:10px;align-items:center}.mradm label.ck input{width:22px;min-height:22px;display:inline-block}
+.mrbx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mrbx .eb{margin-top:0}
+#mr_vbox{margin:12px 0;text-align:center}#mr_vid{width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)}
+.mrp{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;background:var(--g2)}
+.mrp img{width:96px;height:120px;object-fit:cover;border-radius:8px;background:#ddd;flex:none}.mrp b{font-size:19px}.mrp div{margin:2px 0}.mrrole{color:var(--gold);font-weight:700}
+.mrok,.mrbad,.mrwarn{font-size:18px;font-weight:700;padding:10px 12px;border-radius:10px;margin:10px 0}
+.mrok{background:#e3f4e8;color:#14532d}.mrbad{background:#fde8e8;color:#8a1c1c}.mrwarn{background:#fff4d6;color:#6b4800}
 .tabbed .panel{display:none}.tabbed .panel.show{display:block}.tabbed .notice.panel.show{display:block}
 </style>
 <header>
  <div class="wrap">
   <a class="brand" href="#about"><img src="emblem-sm.png?v=5" width="40" height="38" alt=""><span data-k="short">ITHA</span></a>
-  <nav aria-label="Sections"><a href="#about" data-k="n0"></a><a href="#aims" data-k="n1"></a><a href="#team" data-k="n2"></a><a href="#advisory" data-k="adv"></a><a href="#members" data-k="mem"></a><a href="#join" class="joinnav">📝 പുതിയ മെമ്പർഷിപ്പ്</a><a href="#events" data-k="ev"></a><a href="#notices" data-k="nts"></a><a href="#messages" data-k="ms"></a><a href="#meetings" data-k="mt"></a><a href="#contact" data-k="n3"></a><a href="#official" class="offnav">🔒 ഒഫിഷ്യൽ പേജ്</a></nav>
+  <nav aria-label="Sections"><a href="#about" data-k="n0"></a><a href="#aims" data-k="n1"></a><a href="#team" data-k="n2"></a><a href="#advisory" data-k="adv"></a><a href="#members" data-k="mem"></a><a href="#join" class="joinnav">📝 പുതിയ മെമ്പർഷിപ്പ്</a><a href="#events" data-k="ev"></a><a href="#notices" data-k="nts"></a><a href="#messages" data-k="ms"></a><a href="#meetings" data-k="mt"></a><a href="#mreg" class="mregnav" hidden>📋 മീറ്റിംഗ് രജിസ്ട്രേഷൻ</a><a href="#svc">🩺 സേവനങ്ങൾ</a><a href="#contact" data-k="n3"></a><a href="#official" class="offnav">🔒 ഒഫിഷ്യൽ പേജ്</a></nav>
   <label><span style="position:absolute;left:-9999px">Language</span>
   <select id="lang">
    <option value="ml">മലയാളം</option><option value="en">English</option><option value="ar">العربية</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="ur">اردو</option><option value="hi">हिन्दी</option>
@@ -375,6 +395,65 @@ body:not(.edit) .jadmin{display:none}
  </div>
 </section>
 
+<section id="mreg" class="panel" data-tab="mreg">
+ <div class="wrap">
+  <h2>📋 മീറ്റിംഗ് രജിസ്ട്രേഷൻ · ഹാജർ</h2>
+  <div id="mr_main">
+   <div class="mradm">
+    <h3 style="margin:4px 0">➕ പുതിയ മീറ്റിംഗ് (ഓഫീസ്)</h3>
+    <label>മീറ്റിംഗ് തരം<select id="mr_type"><option value="cab">ക്യാബിനറ്റ് (പ്രസിഡന്റ്, വൈ. പ്രസിഡന്റുമാർ, ജന. സെക്രട്ടറി, ജോ. സെക്രട്ടറിമാർ, ഖജാൻജി)</option><option value="exec">എക്സിക്യൂട്ടീവ് (എല്ലാ ഭാരവാഹികളും)</option><option value="gen">പൊതുയോഗം / ജനറൽ ബോഡി (എല്ലാ അംഗങ്ങളും)</option><option value="class">ക്ലാസ് (എല്ലാ അംഗങ്ങളും)</option><option value="adv">അഡ്വൈസറി ബോർഡ്</option></select></label>
+    <label>തീയതി<input id="mr_date" type="date"></label>
+    <label>സമയം<input id="mr_time" type="time"></label>
+    <label>സ്ഥലം / വിഷയം (ഇഷ്ടമെങ്കിൽ)<input id="mr_title" maxlength="120"></label>
+    <label class="ck"><input type="checkbox" id="mr_reg" checked> രജിസ്ട്രേഷൻ ഇപ്പോൾ തുറക്കുക</label>
+    <label class="ck"><input type="checkbox" id="mr_att"> ഹാജർ ഇപ്പോൾ തുറക്കുക</label>
+    <button class="mlink" id="mr_add" type="button">+ മീറ്റിംഗ് ചേർക്കുക</button>
+    <p class="status" id="mr_amsg"></p>
+   </div>
+   <div class="mradm" style="border-style:solid"><h3 style="margin:4px 0">⬇ എല്ലാ മീറ്റിംഗുകളുടെയും ഹാജർ (ഒറ്റ ഫയൽ)</h3><div class="mrbx"><button class="mlink" id="mr_allatt" type="button">⬇ മുഴുവൻ ഹാജർ ഡൗൺലോഡ്</button><button class="mlink" id="mr_allfull" type="button">⬇ മുഴുവൻ (രജിസ്ട്രേഷൻ + ഹാജർ + വരാത്തവർ)</button></div><p class="status" id="mr_allmsg"></p></div>
+   <p class="status" id="mr_none">വിവരങ്ങൾ വരുന്നു…</p>
+   <div id="mr_list"></div>
+  </div>
+  <div id="mr_scan" hidden>
+   <h3 id="mr_sh" style="margin:6px 0"></h3>
+   <p style="margin:4px 0 10px">അംഗത്തിന്റെ <b>മെമ്പർഷിപ്പ് കാർഡിലെ QR കോഡ്</b> സ്കാൻ ചെയ്യുക. ഹാജർ മുൻകൂട്ടി രജിസ്റ്റർ ചെയ്തവർക്ക് മാത്രം.</p>
+   <div class="jbtns"><button class="mlink" id="mr_cam" type="button">📷 ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക</button><label class="mlink" for="mr_gal">🖼 ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക</label></div>
+   <input type="file" id="mr_gal" accept="image/*" hidden><input type="file" id="mr_camf" accept="image/*" capture="environment" hidden>
+   <div id="mr_vbox" hidden><video id="mr_vid" playsinline muted autoplay></video><p style="margin:6px 0">QR കോഡ് ചതുരത്തിനുള്ളിൽ വരുന്ന രീതിയിൽ കാർഡ് പിടിക്കുക…</p><button class="mlink" id="mr_stop" type="button">✕ ക്യാമറ നിർത്തുക</button></div>
+   <div id="mr_res"></div>
+   <button class="mlink" id="mr_back" type="button" style="margin-top:16px;background:transparent;border:1px solid var(--gold);color:inherit">⬅ മീറ്റിംഗ് ലിസ്റ്റിലേക്ക്</button>
+  </div>
+ </div>
+</section>
+<section id="svc" class="panel" data-tab="svc">
+ <div class="wrap">
+  <h2>🩺 സേവനങ്ങൾ · Services</h2>
+  <p style="margin:0 0 12px">സംഘടനയുടെ സേവനങ്ങൾ ലഭിക്കാൻ അംഗങ്ങൾ അവരുടെ രേഖകൾ ഇവിടെ സമർപ്പിക്കുക. ആദ്യം നിങ്ങളുടെ മെമ്പർഷിപ്പ് കാർഡ് സ്കാൻ ചെയ്യുക, പിന്നെ രേഖകളുടെ ഫോട്ടോ ചേർത്ത് സേവ് ചെയ്യുക.</p>
+  <div id="sv_user">
+   <h3 style="margin:6px 0">1️⃣ നിങ്ങളുടെ മെമ്പർഷിപ്പ് കാർഡിലെ QR കോഡ് സ്കാൻ ചെയ്യുക</h3>
+   <div class="jbtns"><button class="mlink" id="sv_cam" type="button">📷 ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക</button><label class="mlink" for="sv_gal">🖼 ഗാലറിയിൽ നിന്ന് തിരഞ്ഞെടുക്കുക</label></div>
+   <input type="file" id="sv_gal" accept="image/*" hidden><input type="file" id="sv_camf" accept="image/*" capture="environment" hidden>
+   <div id="sv_vbox" hidden style="margin:12px 0;text-align:center"><video id="sv_vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)"></video><p style="margin:6px 0">QR കോഡ് ക്യാമറയുടെ നടുവിൽ വരുന്ന രീതിയിൽ കാർഡ് പിടിക്കുക…</p><button class="mlink" id="sv_stop" type="button">✕ ക്യാമറ നിർത്തുക</button></div>
+   <div id="sv_who"></div>
+   <div id="sv_step2" hidden>
+    <h3 style="margin:16px 0 6px">2️⃣ നിങ്ങളുടെ രേഖകളുടെ ഫോട്ടോ</h3>
+    <div class="jbtns"><label class="mlink" for="sv_pcam">📷 ഫോട്ടോ എടുക്കുക</label><label class="mlink" for="sv_pgal">🖼 ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക</label></div>
+    <input type="file" id="sv_pcam" accept="image/*" capture="environment" hidden><input type="file" id="sv_pgal" accept="image/*" multiple hidden>
+    <div class="svthumbs" id="sv_thumbs"></div>
+    <label>കുറിപ്പ് (ഇഷ്ടമെങ്കിൽ)<textarea id="sv_note" maxlength="500" placeholder="ഏത് രേഖ, ഏത് സേവനത്തിന് വേണ്ടി…"></textarea></label>
+    <p class="mrw" style="margin:8px 0">🔒 സേവ് ചെയ്യുന്ന രേഖകൾ ഓഫീസിന് മാത്രമേ കാണാനാവൂ.</p>
+    <button class="mlink" id="sv_save" type="button" disabled>💾 രേഖകൾ സമർപ്പിക്കുക (സേവ്)</button>
+    <p id="sv_msg"></p>
+   </div>
+  </div>
+  <div class="mradm" id="sv_admin" style="border-style:solid">
+   <h3 style="margin:4px 0">📂 അംഗങ്ങൾ സമർപ്പിച്ച രേഖകൾ (ഓഫീസ്)</h3>
+   <div class="mrbx"><button class="mlink" id="sv_csv" type="button">⬇ ലിസ്റ്റ് (Excel / CSV)</button><button class="mlink" id="sv_zipall" type="button">⬇ എല്ലാ ഫോട്ടോകളും (ZIP)</button></div>
+   <p class="status" id="sv_acount"></p>
+   <div id="sv_list"></div>
+  </div>
+ </div>
+</section>
 <section id="vgate" class="panel" data-tab="vgate">
  <div class="wrap"><h2>📱 ഈ ഫോണിന്റെ മൊബൈൽ നമ്പർ നൽകുക</h2><div class="vgate">
   <p>ഈ ഭാഗം കാണാൻ ഈ ഫോണിന്റെ മൊബൈൽ നമ്പർ നൽകുക.</p>
@@ -960,9 +1039,9 @@ $('codef').addEventListener('submit',async e=>{e.preventDefault();const c=$('cod
 })();
 let start='ml';
 try{const s=localStorage.getItem('itha-lang');if(s&&T[s])start=s}catch(e){}
-const TABS=['vgate','about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
+const TABS=['vgate','mreg','svc','about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
 document.body.classList.add('tabbed');
-const GATED=['team','advisory','members','events','notices','messages','meetings','join'];let VGT=null;
+const GATED=['team','advisory','members','events','notices','messages','meetings','join','mreg','svc'];let VGT=null;
 function vPhone(){try{return localStorage.getItem('ith-vphone')||''}catch(e){return ''}}
 function vLog(p,tab){try{if(!window.FB||!FB.fs)return;let k='ith-vlog-'+new Date().toDateString();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');FB.fs.collection('visits').add({p:p,t:Date.now(),tab:String(tab).slice(0,19),ua:String(navigator.userAgent||'').slice(0,190)}).catch(()=>{})}catch(e){}}
 function showTab(t,jump){
@@ -1115,6 +1194,7 @@ $('jf').addEventListener('submit',async e=>{
 let JUN=null,JA={};
 function onLockChange(locked){
  try{vlogWatch(locked)}catch(_){}
+ setTimeout(()=>{try{mrDraw()}catch(_){}try{svWatch(!document.body.classList.contains('edit'))}catch(_){}},0);
  if(!locked&&VGT){const t=VGT;VGT=null;try{showTab(t,false)}catch(_){}}
  if(locked){if(JUN){JUN();JUN=null}$('japps').textContent='';$('jacount').textContent='';return}
  if(!window.FB||!FB.fs||JUN)return;
@@ -1183,6 +1263,215 @@ jCheck();
 setTimeout(jShowMine,2000);
 
 document.addEventListener('blobready',()=>{clearTimeout(window.__br);window.__br=setTimeout(()=>render(cur),150)});
+
+/* ---- meeting registration & attendance ---- */
+const MRT={cab:'ക്യാബിനറ്റ്',exec:'എക്സിക്യൂട്ടീവ്',gen:'പൊതുയോഗം (ജനറൽ ബോഡി)',class:'ക്ലാസ്',adv:'അഡ്വൈസറി ബോർഡ്'};
+const MRE={cab:'Cabinet',exec:'Executive',gen:'General Body',class:'Class',adv:'Advisory'};
+const MRW={cab:'പ്രസിഡന്റ്, വൈസ് പ്രസിഡന്റുമാർ, ജനറൽ സെക്രട്ടറി, ജോയിന്റ് സെക്രട്ടറിമാർ, ഖജാൻജി എന്നിവർക്ക് മാത്രം',exec:'ഭാരവാഹികൾക്കും എക്സിക്യൂട്ടീവ് അംഗങ്ങൾക്കും മാത്രം',gen:'എല്ലാ അംഗങ്ങൾക്കും',class:'എല്ലാ അംഗങ്ങൾക്കും',adv:'അഡ്വൈസറി ബോർഡ് അംഗങ്ങൾക്ക് മാത്രം'};
+const MRCAB=['pres','sec','tre','vp1','vp2','vp3','js1','js2','js3'];
+function mrOK(type,id){const p=P[id];if(!p)return false;if(type==='gen'||type==='class')return true;if(type==='cab')return MRCAB.includes(id);if(type==='exec')return p.group==='slot';if(type==='adv')return p.group==='adv';return false}
+let MR={},MRUN=null,MRC=null,MRS=null;
+function mrTm(t){const a=String(t||'').split(':').map(Number);if(a.length<2||isNaN(a[0]))return t||'';return ((a[0]%12)||12)+':'+String(a[1]).padStart(2,'0')+(a[0]<12?' AM':' PM')}
+function mrWhen(m){const d=m.date?new Date(m.date+'T00:00'):null;return (d&&!isNaN(d)?d.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}):'')+(m.time?' · '+mrTm(m.time):'')}
+function mrTs(t){return t?new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}
+function mrStart(){if(MRUN||!window.FB||!FB.fs)return;MRUN=FB.fs.collection('mtgs').onSnapshot(s=>{MR={};s.docs.forEach(d=>{MR[d.id]=d.data()});mrDraw()},e=>{$('mr_none').textContent='മീറ്റിംഗ് വിവരം വായിക്കാനായില്ല: '+(e&&e.message||e)})}
+(function w(n){if(window.FB&&FB.fs)mrStart();else if(n<40)setTimeout(()=>w(n+1),500)})(0);
+async function mrGet(col,id){const s=await FB.fs.collection(col).where('m','==',id).get();const o={};s.docs.forEach(d=>{const x=d.data();o[x.p]=x.t});return o}
+function mrDraw(){
+ const edit=document.body.classList.contains('edit');
+ const ids=Object.keys(MR).sort((a,b)=>(MR[b].t||0)-(MR[a].t||0));
+ const open=ids.filter(i=>MR[i].reg||MR[i].att);
+ document.querySelectorAll('.mregnav').forEach(a=>{a.hidden=!(open.length||edit)});
+ const box=$('mr_list');box.textContent='';const show=edit?ids:open;
+ $('mr_none').textContent=show.length?'':(edit?'മീറ്റിംഗുകൾ ഒന്നും ചേർത്തിട്ടില്ല.':'ഇപ്പോൾ രജിസ്ട്രേഷനോ ഹാജരോ തുറന്ന മീറ്റിംഗ് ഇല്ല.');
+ show.forEach(id=>{const m=MR[id],c=el('div','mrc');
+  c.append(el('h3',null,'📅 '+(MRT[m.type]||m.type)+' മീറ്റിംഗ്'),el('p','mrd',mrWhen(m)+(m.title?' · '+m.title:'')),el('p','mrw','👥 '+(MRW[m.type]||'')));
+  const b=el('div','jbtns');
+  if(m.reg){const x=el('button','mlink','📝 രജിസ്റ്റർ ചെയ്യുക');x.type='button';x.onclick=()=>mrOpen(id,'reg');b.append(x)}
+  if(m.att){const x=el('button','mlink','✅ ഹാജർ രേഖപ്പെടുത്തുക');x.type='button';x.onclick=()=>mrOpen(id,'att');b.append(x)}
+  if(!m.reg&&!m.att)b.append(el('span','mrw','🔒 രജിസ്ട്രേഷനും ഹാജരും അടച്ചിരിക്കുന്നു (അംഗങ്ങൾക്ക് കാണില്ല)'));
+  c.append(b);
+  if(edit){const a=el('div','mrbx');
+   const tg=(k,on,off)=>{const x=el('button','eb',m[k]?on:off);x.type='button';x.onclick=async()=>{x.disabled=true;try{await FB.fs.doc('mtgs/'+id).update({[k]:!m[k]})}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}x.disabled=false};return x};
+   const dl=(w,label)=>{const x=el('button','eb',label);x.type='button';x.onclick=()=>mrCSV(id,w,x);return x};
+   const del=el('button','eb','🗑 ഈ മീറ്റിംഗ് നീക്കുക');del.type='button';del.onclick=async()=>{if(!confirm('ഈ മീറ്റിംഗും അതിലെ രജിസ്ട്രേഷൻ/ഹാജർ വിവരങ്ങളും നീക്കണോ?'))return;del.disabled=true;try{const R=await mrGet('mreg',id),A=await mrGet('matt',id),bt=FB.fs.batch();Object.keys(R).forEach(p=>bt.delete(FB.fs.doc('mreg/'+id+'_'+p)));Object.keys(A).forEach(p=>bt.delete(FB.fs.doc('matt/'+id+'_'+p)));bt.delete(FB.fs.doc('mtgs/'+id));await bt.commit()}catch(e){del.disabled=false;alert('ആയില്ല: '+(e&&e.message||e))}};
+   a.append(tg('reg','🔒 രജിസ്ട്രേഷൻ അടയ്ക്കുക','🔓 രജിസ്ട്രേഷൻ തുറക്കുക'),tg('att','🔒 ഹാജർ അടയ്ക്കുക','🔓 ഹാജർ തുറക്കുക'),dl('reg','⬇ രജിസ്റ്റർ ചെയ്തവരുടെ ലിസ്റ്റ്'),dl('att','⬇ ഹാജർ ലിസ്റ്റ്'),dl('all','⬇ മുഴുവൻ ലിസ്റ്റ് (വരാത്തവർ ഉൾപ്പെടെ)'),del);
+   const cnt=el('p','status','എണ്ണം നോക്കുന്നു…');c.append(a,cnt);
+   Promise.all([mrGet('mreg',id),mrGet('matt',id)]).then(([R,A])=>{cnt.textContent='രജിസ്റ്റർ ചെയ്തവർ: '+Object.keys(R).length+' · ഹാജർ: '+Object.keys(A).length+' · ആകെ യോഗ്യരായവർ: '+Object.keys(P).filter(i=>mrOK(m.type,i)).length}).catch(e=>{cnt.textContent='എണ്ണം വായിക്കാനായില്ല: '+(e&&e.message||e)});
+  }
+  box.append(c)});
+}
+async function mrCSV(id,w,btn){const m=MR[id];if(!m)return;btn.disabled=true;
+ try{const R=await mrGet('mreg',id),A=await mrGet('matt',id);
+  let ids=w==='reg'?Object.keys(R):w==='att'?Object.keys(A):[...new Set([...Object.keys(P).filter(i=>mrOK(m.type,i)),...Object.keys(R),...Object.keys(A)])];
+  ids.sort((a,b)=>String((P[a]&&P[a].no)||'zz').localeCompare(String((P[b]&&P[b].no)||'zz')));
+  const rows=[[(MRT[m.type]||'')+' മീറ്റിംഗ് · '+mrWhen(m)+(m.title?' · '+m.title:'')],[],['ക്രമം','മെമ്പർഷിപ്പ് നമ്പർ','പേര്','Name','സ്ഥാനം','ഫോൺ','സ്ഥലം','രജിസ്റ്റർ ചെയ്ത സമയം','ഹാജർ സമയം']];
+  ids.forEach((i,n)=>{const p=P[i]||{};rows.push([n+1,p.no||'',p.name||'',p.nameEn||'',roleOf(i,'ml'),p.phone||'',p.place||'',mrTs(R[i])||(w==='all'?'—':''),mrTs(A[i])||(w==='all'?'ഹാജരില്ല':'')])});
+  rows.push([],['ആകെ',ids.length]);
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const fn='ITH '+(MRE[m.type]||'Meeting')+' '+(m.date||'')+' '+(w==='reg'?'Registered':w==='att'?'Attendance':'Full list')+'.csv';
+  const d=await claude.use('downloads');await d.save({filename:fn,data:new Blob([csv],{type:'text/csv;charset=utf-8'})});
+ }catch(e){alert('ഡൗൺലോഡ് ആയില്ല: '+(e&&e.message||e))}btn.disabled=false}
+async function mrAll(full,btn){const msg=$('mr_allmsg');btn.disabled=true;msg.textContent='തയ്യാറാക്കുന്നു…';
+ try{const ga=async c=>{const s=await FB.fs.collection(c).get();const o={};s.docs.forEach(d=>{const x=d.data();(o[x.m]=o[x.m]||{})[x.p]=x.t});return o};
+  const R=await ga('mreg'),A=await ga('matt');
+  const ms=Object.keys(MR).sort((a,b)=>String(MR[a].date+MR[a].time).localeCompare(String(MR[b].date+MR[b].time)));
+  const rows=[['ITH — എല്ലാ മീറ്റിംഗുകളുടെയും '+(full?'രജിസ്ട്രേഷനും ഹാജരും':'ഹാജർ'),'ഡൗൺലോഡ്: '+mrTs(Date.now())],[],['ക്രമം','മീറ്റിംഗ്','തീയതി','സമയം','സ്ഥലം / വിഷയം','മെമ്പർഷിപ്പ് നമ്പർ','പേര്','Name','സ്ഥാനം','ഫോൺ','രജിസ്റ്റർ ചെയ്ത സമയം','ഹാജർ സമയം']];
+  const sum={};let n=0;
+  ms.forEach(mid=>{const m=MR[mid],r=R[mid]||{},a=A[mid]||{};
+   let ids=full?[...new Set([...Object.keys(P).filter(i=>mrOK(m.type,i)),...Object.keys(r),...Object.keys(a)])]:Object.keys(a);
+   ids.sort((x,y)=>String((P[x]&&P[x].no)||'zz').localeCompare(String((P[y]&&P[y].no)||'zz')));
+   ids.forEach(i=>{const p=P[i]||{};rows.push([++n,MRT[m.type]||m.type,m.date||'',mrTm(m.time),m.title||'',p.no||'',p.name||'',p.nameEn||'',roleOf(i,'ml'),p.phone||'',mrTs(r[i])||(full?'—':''),mrTs(a[i])||(full?'ഹാജരില്ല':'')]);
+    const k=p.no||i;sum[k]=sum[k]||{p,i,att:0,tot:0};sum[k].tot++;if(a[i])sum[k].att++})});
+  rows.push([],['അംഗം തിരിച്ചുള്ള ആകെ ഹാജർ'],['മെമ്പർഷിപ്പ് നമ്പർ','പേര്','സ്ഥാനം','ഹാജരായ മീറ്റിംഗുകൾ'].concat(full?['ആകെ യോഗ്യതയുള്ള മീറ്റിംഗുകൾ']:[]));
+  Object.keys(sum).sort().forEach(k=>{const x=sum[k];rows.push([x.p.no||'',x.p.name||'',roleOf(x.i,'ml'),x.att].concat(full?[x.tot]:[]))});
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const d=new Date(),fn='ITH All Meetings '+(full?'Full':'Attendance')+' '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
+  const dl=await claude.use('downloads');await dl.save({filename:fn,data:new Blob([csv],{type:'text/csv;charset=utf-8'})});msg.textContent='✓ ഡൗൺലോഡ് ചെയ്തു ('+ms.length+' മീറ്റിംഗുകൾ).';
+ }catch(e){msg.textContent='ഡൗൺലോഡ് ആയില്ല: '+(e&&e.message||e)}btn.disabled=false}
+$('mr_allatt').onclick=e=>mrAll(false,e.currentTarget);$('mr_allfull').onclick=e=>mrAll(true,e.currentTarget);
+$('mr_add').onclick=async()=>{const msg=$('mr_amsg'),d=$('mr_date').value,tm=$('mr_time').value;if(!d||!tm){msg.textContent='തീയതിയും സമയവും നൽകുക.';return}
+ if(!window.FB||!FB.fs){msg.textContent='Firebase ലഭ്യമല്ല.';return}
+ try{await FB.fs.doc('mtgs/g'+Date.now()).set({type:$('mr_type').value,date:d,time:tm,title:($('mr_title').value||'').trim().slice(0,120),reg:$('mr_reg').checked,att:$('mr_att').checked,t:Date.now()});msg.textContent='✓ മീറ്റിംഗ് ചേർത്തു. അംഗങ്ങൾക്ക് ഇപ്പോൾ കാണാം.';$('mr_title').value=''}catch(e){msg.textContent='ചേർക്കാനായില്ല: '+(e&&e.message||e)}};
+function mrOpen(id,mode){const m=MR[id];if(!m)return;MRC={id,mode};$('mr_main').hidden=true;$('mr_scan').hidden=false;$('mr_res').textContent='';
+ $('mr_sh').textContent=(mode==='reg'?'📝 രജിസ്ട്രേഷൻ':'✅ ഹാജർ')+' — '+(MRT[m.type]||'')+' · '+mrWhen(m);window.scrollTo(0,0)}
+function mrClose(){mrStopCam();MRC=null;$('mr_scan').hidden=true;$('mr_main').hidden=false}
+$('mr_back').onclick=mrClose;
+function mrStopCam(){if(MRS){try{MRS.getTracks().forEach(t=>t.stop())}catch(_){}MRS=null}const v=$('mr_vid');if(v)v.srcObject=null;$('mr_vbox').hidden=true}
+async function mrCam(){mrStopCam();$('mr_res').textContent='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('mr_camf').click();return}
+ try{MRS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false})}catch(e){$('mr_camf').click();return}
+ const v=$('mr_vid');v.srcObject=MRS;$('mr_vbox').hidden=false;try{await v.play()}catch(_){}
+ const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let bd=null;
+ if('BarcodeDetector' in window){try{bd=new BarcodeDetector({formats:['qr_code']})}catch(_){bd=null}}
+ const tick=async()=>{if(!MRS)return;
+  if(v.readyState>=2&&v.videoWidth){let t=null;
+   if(bd){try{const r=await bd.detect(v);if(r&&r[0]&&r[0].rawValue)t=r[0].rawValue}catch(_){}}
+   if(!t&&typeof jsQR==='function'){const s=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)t=r.data}
+   if(t){mrStopCam();try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}mrProcess(t);return}}
+  setTimeout(tick,250)};
+ tick()}
+$('mr_cam').onclick=mrCam;$('mr_stop').onclick=mrStopCam;
+['mr_gal','mr_camf'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;mrStopCam();const res=$('mr_res');res.textContent='QR കോഡ് വായിക്കുന്നു…';const u=URL.createObjectURL(f);let t=null;try{t=await readQR(u)}catch(_){}URL.revokeObjectURL(u);
+ if(!t){res.textContent='';res.append(el('p','mrbad','❌ ഈ ചിത്രത്തിൽ QR കോഡ് കണ്ടെത്താനായില്ല. കാർഡിലെ QR വ്യക്തമായി കാണുന്ന ചിത്രം എടുക്കുക.'));mrAgain(res);return}mrProcess(t)}));
+function mrAgain(res){const b=el('div','jbtns');const x=el('button','mlink','📷 അടുത്ത കാർഡ് സ്കാൻ ചെയ്യുക');x.type='button';x.onclick=mrCam;const g=el('label','mlink','🖼 ഗാലറിയിൽ നിന്ന്');g.htmlFor='mr_gal';b.append(x,g);res.append(b)}
+async function mrProcess(txt){const res=$('mr_res');res.textContent='';
+ const m=MRC&&MR[MRC.id];if(!m){res.append(el('p','mrbad','മീറ്റിംഗ് കണ്ടെത്താനായില്ല.'));return}
+ const raw=String(txt||''),mm=raw.match(/Membership No:\s*ITH\s*-?\s*(\d{1,6})/i),no=mm?'ITH-'+mm[1].padStart(4,'0'):null;
+ const id=no?Object.keys(P).find(i=>String(P[i].no||'').trim().toUpperCase()===no):null;
+ const nz=x=>String(x||'').toLowerCase().replace(/[\s.\-–,()]+/g,'');const lines=raw.split(/\r?\n/).map(nz);
+ const real=!!id&&/islamic traditional healers association/i.test(raw)&&[P[id].nameEn,P[id].name].some(n=>nz(n)&&lines.includes(nz(n)));
+ if(!real){res.append(el('p','mrbad','🚫 വ്യാജ ഐഡി കാർഡ് — ഇത് സംഘടനയുടെ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല. രജിസ്ട്രേഷനോ ഹാജരോ രേഖപ്പെടുത്തിയില്ല.'));
+  if(id){res.append(el('p','mrw','ഈ കാർഡിലെ നമ്പർ ('+no+') സൈറ്റിൽ ഉള്ളത് താഴെ കാണുന്ന അംഗത്തിന്റേതാണ്. ഒത്തുനോക്കുക:'));const c2=el('div','mrp');if(P[id].photoId){const im=el('img');im.src=blobSrc(P[id].photoId);im.alt='';c2.append(im)}const i2=el('div');i2.append(el('b',null,P[id].name||''),el('div',null,P[id].nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'📞 '+(P[id].phone||'—')));c2.append(i2);res.append(c2)}
+  mrAgain(res);return}
+ const p=P[id],card=el('div','mrp');
+ if(p.photoId){const im=el('img');im.src=blobSrc(p.photoId);im.alt='';card.append(im)}
+ const inf=el('div');inf.append(el('b',null,p.name||''),el('div',null,p.nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'🆔 '+(p.no||'')),el('div',null,'📍 '+(p.place||'—')),el('div',null,'📞 '+(p.phone||'—')));card.append(inf);res.append(card);
+ const st=el('p','mrwarn','പരിശോധിക്കുന്നു…');res.append(st);const reg=MRC.mode==='reg';
+ if(!mrOK(m.type,id)){st.className='mrbad';st.textContent='⛔ ഈ '+(MRT[m.type]||'')+' മീറ്റിംഗ് '+(MRW[m.type]||'')+'. ഈ അംഗത്തിന് '+(reg?'രജിസ്റ്റർ':'ഹാജർ')+' ചെയ്യാനാവില്ല.';mrAgain(res);return}
+ if(!(reg?m.reg:m.att)){st.className='mrbad';st.textContent='🔒 '+(reg?'രജിസ്ട്രേഷൻ':'ഹാജർ')+' ഇപ്പോൾ അടച്ചിരിക്കുന്നു.';mrAgain(res);return}
+ const ref=FB.fs.doc((reg?'mreg':'matt')+'/'+MRC.id+'_'+id);
+ try{if(!reg){const r0=await FB.fs.doc('mreg/'+MRC.id+'_'+id).get();if(!r0.exists){st.className='mrbad';st.textContent='❌ ഈ അംഗം ഈ മീറ്റിംഗിന് മുൻകൂട്ടി രജിസ്റ്റർ ചെയ്തിട്ടില്ല. ഹാജർ രേഖപ്പെടുത്താനാവില്ല.';mrAgain(res);return}}
+  const s=await ref.get();
+  if(s.exists){st.className='mrwarn';st.textContent=(reg?'ℹ️ ഈ അംഗം നേരത്തെ രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്':'ℹ️ ഈ അംഗത്തിന്റെ ഹാജർ നേരത്തെ എടുത്തിട്ടുണ്ട്')+(s.data().t?' — '+mrTs(s.data().t):'')}
+  else{await ref.set({m:MRC.id,p:id,t:Date.now()});st.className='mrok';st.textContent=reg?'✅ രജിസ്ട്രേഷൻ സേവ് ആയി':'✅ ഹാജർ രേഖപ്പെടുത്തി — സേവ് ആയി'}
+ }catch(e){st.className='mrbad';st.textContent='സേവ് ചെയ്യാനായില്ല: '+(e&&e.message||e)}
+ mrAgain(res)}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')!=='#mreg')mrClose()}));
+
+/* ---- services: member scans card, uploads patient photos; office downloads ---- */
+function idCheck(txt){const raw=String(txt||''),mm=raw.match(/Membership No:\s*ITH\s*-?\s*(\d{1,6})/i),no=mm?'ITH-'+mm[1].padStart(4,'0'):null;
+ const id=no?Object.keys(P).find(i=>String(P[i].no||'').trim().toUpperCase()===no):null;
+ const nz=x=>String(x||'').toLowerCase().replace(/[\s.\-–,()]+/g,''),lines=raw.split(/\r?\n/).map(nz);
+ const real=!!id&&/islamic traditional healers association/i.test(raw)&&[P[id].nameEn,P[id].name].some(n=>nz(n)&&lines.includes(nz(n)));return {id,no,real}}
+function personCard(id,full){const p=P[id]||{},c=el('div','mrp');if(p.photoId){const im=el('img');im.src=blobSrc(p.photoId);im.alt='';c.append(im)}
+ const i=el('div');i.append(el('b',null,p.name||''),el('div',null,p.nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'🆔 '+(p.no||'—')));
+ if(full){i.append(el('div',null,'📍 '+(p.place||'—')),el('div',null,'📞 '+(p.phone||'—')));if(p.occ)i.append(el('div',null,'💼 '+p.occ));if(p.details)i.append(el('div',null,'ℹ️ '+p.details))}
+ c.append(i);return c}
+let QRS=null;
+function qrStop(vb){if(QRS){try{QRS.getTracks().forEach(t=>t.stop())}catch(_){}QRS=null}document.querySelectorAll('video').forEach(v=>{if(v.srcObject)v.srcObject=null});if(vb)$(vb).hidden=true}
+async function qrCam(vb,vid,fb,cb){qrStop(vb);try{mrStopCam()}catch(_){}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$(fb).click();return}
+ try{QRS=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280}},audio:false})}catch(e){$(fb).click();return}
+ const v=$(vid);v.srcObject=QRS;$(vb).hidden=false;try{await v.play()}catch(_){}
+ const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});let bd=null;
+ if('BarcodeDetector' in window){try{bd=new BarcodeDetector({formats:['qr_code']})}catch(_){bd=null}}
+ const st=QRS,tick=async()=>{if(QRS!==st)return;
+  if(v.readyState>=2&&v.videoWidth){let t=null;
+   if(bd){try{const r=await bd.detect(v);if(r&&r[0]&&r[0].rawValue)t=r[0].rawValue}catch(_){}}
+   if(!t&&typeof jsQR==='function'){const s=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)t=r.data}
+   if(t){qrStop(vb);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}cb(t);return}}
+  setTimeout(tick,250)};tick()}
+let SV={id:null,imgs:[]};
+function svWho(txt){const box=$('sv_who');box.textContent='';SV.id=null;$('sv_step2').hidden=true;
+ const r=idCheck(txt);
+ if(!r.real){box.append(el('p','mrbad','🚫 വ്യാജ ഐഡി കാർഡ് — ഇത് സംഘടനയുടെ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല.'));if(r.id){box.append(el('p','mrw','ഈ നമ്പർ ('+r.no+') സൈറ്റിൽ ഉള്ളത് ഈ അംഗത്തിന്റേതാണ്:'),personCard(r.id,false))}return}
+ box.append(el('p','mrok','✅ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ്'),personCard(r.id,true));SV.id=r.id;$('sv_step2').hidden=false;svCheck()}
+$('sv_cam').onclick=()=>qrCam('sv_vbox','sv_vid','sv_camf',svWho);$('sv_stop').onclick=()=>qrStop('sv_vbox');
+['sv_gal','sv_camf'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;qrStop('sv_vbox');const box=$('sv_who');box.textContent='QR കോഡ് വായിക്കുന്നു…';const u=URL.createObjectURL(f);let t=null;try{t=await readQR(u)}catch(_){}URL.revokeObjectURL(u);
+ if(!t){box.textContent='';box.append(el('p','mrbad','❌ ഈ ചിത്രത്തിൽ QR കോഡ് കണ്ടെത്താനായില്ല. കാർഡിലെ QR വ്യക്തമായി കാണുന്ന ചിത്രം എടുക്കുക.'));return}svWho(t)}));
+async function svShrink(f){const u=URL.createObjectURL(f);try{const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=u});
+ let w=img.naturalWidth,h=img.naturalHeight,mx=1400,q=0.8,d='';
+ for(let i=0;i<6;i++){const s=Math.min(1,mx/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d;mx=Math.round(mx*0.8);q=Math.max(0.5,q-0.08)}
+ return d}finally{URL.revokeObjectURL(u)}}
+function svDrawThumbs(){const b=$('sv_thumbs');b.textContent='';SV.imgs.forEach((d,i)=>{const f=el('figure'),im=el('img'),x=el('button',null,'✕');im.src=d;im.alt='';x.type='button';x.title='നീക്കുക';x.onclick=()=>{SV.imgs.splice(i,1);svDrawThumbs()};f.append(im,x);b.append(f)});svCheck()}
+function svCheck(){$('sv_save').disabled=!(SV.id&&SV.imgs.length)}
+
+['sv_pcam','sv_pgal'].forEach(k=>$(k).addEventListener('change',async e=>{const fs=[...(e.target.files||[])];e.target.value='';const m=$('sv_msg');m.className='';
+ for(const f of fs){if(SV.imgs.length>=6){m.className='mrwarn';m.textContent='ഒരു തവണ പരമാവധി 6 ഫോട്ടോ.';break}try{SV.imgs.push(await svShrink(f))}catch(_){m.className='mrbad';m.textContent='ഒരു ചിത്രം എടുക്കാനായില്ല.'}}svDrawThumbs()}));
+$('sv_save').onclick=async()=>{const m=$('sv_msg'),b=$('sv_save');if(!SV.id||!SV.imgs.length)return;if(!window.FB||!FB.fs){m.className='mrbad';m.textContent='Firebase ലഭ്യമല്ല.';return}
+ b.disabled=true;m.className='mrwarn';m.textContent='സേവ് ചെയ്യുന്നു… (ഫോട്ടോകൾ അപ്‌ലോഡ് ആകുന്നു)';
+ const sid='s'+Date.now()+Math.random().toString(36).slice(2,6),t=Date.now(),imgs=SV.imgs.slice();
+ try{await FB.fs.doc('svc/'+sid).set({p:SV.id,no:String(P[SV.id].no||''),t,note:($('sv_note').value||'').trim().slice(0,500),n:imgs.length,ok:true});
+  for(let k=0;k<imgs.length;k++){m.textContent='ഫോട്ടോ '+(k+1)+' / '+imgs.length+' അപ്‌ലോഡ് ചെയ്യുന്നു…';await FB.fs.doc('svcimg/'+sid+'_'+k).set({s:sid,k,d:imgs[k],t})}
+  m.className='mrok';m.textContent='✅ സേവ് ആയി ('+imgs.length+' ഫോട്ടോ). വേറെ രേഖകൾ ഉണ്ടെങ്കിൽ ഇനിയും ചേർക്കാം.';SV.imgs=[];$('sv_note').value='';svDrawThumbs();
+ }catch(e){m.className='mrbad';m.textContent='സേവ് ചെയ്യാനായില്ല: '+(e&&e.message||e);b.disabled=false}};
+/* office side */
+let SVUN=null,SVR={};
+function svWatch(locked){if(locked){if(SVUN){SVUN();SVUN=null}SVR={};$('sv_list').textContent='';$('sv_acount').textContent='';return}
+ if(!window.FB||!FB.fs||SVUN)return;
+ SVUN=FB.fs.collection('svc').orderBy('t','desc').limit(500).onSnapshot(s=>{SVR={};s.docs.forEach(d=>{SVR[d.id]=d.data()});svDraw()},e=>{$('sv_acount').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)})}
+function svDraw(){const box=$('sv_list');box.textContent='';const ids=Object.keys(SVR).sort((a,b)=>(SVR[b].t||0)-(SVR[a].t||0));
+ $('sv_acount').textContent=ids.length?ids.length+' സമർപ്പണങ്ങൾ (പുതിയത് മുകളിൽ)':'ഇതുവരെ ഒന്നും ലഭിച്ചിട്ടില്ല.';
+ ids.forEach(sid=>{const r=SVR[sid],c=el('div','svrec');c.append(el('div','mrd','🗓 '+mrTs(r.t)+' · 📷 '+(r.n||0)+' ഫോട്ടോ'));
+  c.append(P[r.p]?personCard(r.p,false):el('p',null,'അംഗം: '+(r.no||r.p)));if(r.note)c.append(el('p',null,'📝 '+r.note));
+  const th=el('div','svthumbs'),bx=el('div','mrbx');
+  const sh=el('button','eb','👁 ഫോട്ടോകൾ കാണുക');sh.type='button';sh.onclick=async()=>{sh.disabled=true;th.textContent='വരുന്നു…';try{const L=await svImgs(sid);th.textContent='';L.forEach(d=>{const a=el('a');a.href=d;a.target='_blank';const im=el('img');im.src=d;im.alt='';const f=el('figure');a.append(im);f.append(a);th.append(f)})}catch(e){th.textContent='ആയില്ല: '+(e&&e.message||e)}sh.disabled=false};
+  const z=el('button','eb','⬇ രേഖകളുടെ ഫോട്ടോകൾ (ZIP)');z.type='button';z.onclick=()=>svZip([sid],z);
+  const mp=el('button','eb','⬇ അംഗത്തിന്റെ ഫോട്ടോ');mp.type='button';mp.onclick=async()=>{mp.disabled=true;try{const p=P[r.p];if(!p||!p.photoId)throw new Error('ഫോട്ടോ ഇല്ല');const b=await svPhotoBytes(p.photoId);const d=await claude.use('downloads');await d.save({filename:'ITH '+(p.no||'')+' '+svSafe(p.nameEn||p.name||'member')+'.jpg',data:new Blob([b],{type:'image/jpeg'})})}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}mp.disabled=false};
+  const del=el('button','eb','🗑 നീക്കുക');del.type='button';del.onclick=async()=>{if(!confirm('ഈ സേവന വിവരവും ഫോട്ടോകളും നീക്കണോ?'))return;del.disabled=true;try{const q=await FB.fs.collection('svcimg').where('s','==',sid).get(),bt=FB.fs.batch();q.docs.forEach(d=>bt.delete(FB.fs.doc('svcimg/'+d.id)));bt.delete(FB.fs.doc('svc/'+sid));await bt.commit()}catch(e){del.disabled=false;alert('ആയില്ല: '+(e&&e.message||e))}};
+  bx.append(sh,z,mp,del);c.append(bx,th);box.append(c)})}
+async function svImgs(sid){const q=await FB.fs.collection('svcimg').where('s','==',sid).get();return q.docs.map(d=>d.data()).sort((a,b)=>(a.k||0)-(b.k||0)).map(x=>x.d)}
+function svSafe(x){return String(x||'').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x'}
+function du8(d){const b=atob(String(d).split(',')[1]||''),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function svPhotoBytes(pid){let s=blobSrc(pid);if(/^data:image\/gif/.test(s)&&window.FB&&FB.fs){const d=await FB.fs.doc('blobs/'+pid).get();if(d.exists)s=d.data().d}
+ if(/^data:/.test(s))return du8(s);const r=await fetch(s);if(!r.ok)throw new Error('ഫോട്ടോ കിട്ടിയില്ല');return new Uint8Array(await r.arrayBuffer())}
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length}
+ const cl=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
+function svRows(ids){const rows=[['ക്രമം','തീയതി / സമയം','മെമ്പർഷിപ്പ് നമ്പർ','അംഗത്തിന്റെ പേര്','Name','സ്ഥാനം','ഫോൺ','ഫോട്ടോകളുടെ എണ്ണം','കുറിപ്പ്']];
+ ids.forEach((sid,n)=>{const r=SVR[sid],p=P[r.p]||{};rows.push([n+1,mrTs(r.t),r.no||p.no||'',p.name||'',p.nameEn||'',roleOf(r.p,'ml'),p.phone||'',r.n||0,r.note||''])});
+ return '﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function svStamp(t){const d=new Date(t||Date.now()),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())}
+async function svZip(ids,btn){btn.disabled=true;const old=btn.textContent;
+ try{const files=[{name:'list.csv',data:new TextEncoder().encode(svRows(ids))}],done={};
+  for(let i=0;i<ids.length;i++){const sid=ids[i],r=SVR[sid],p=P[r.p]||{};btn.textContent='⏳ '+(i+1)+' / '+ids.length;
+   const dir=svStamp(r.t)+' '+(r.no||p.no||'')+' '+svSafe(p.nameEn||p.name||r.p)+'/';
+   const L=await svImgs(sid);L.forEach((d,k)=>files.push({name:dir+'document-'+(k+1)+'.jpg',data:du8(d)}));
+   if(p.photoId){try{const b=done[p.photoId]||(done[p.photoId]=await svPhotoBytes(p.photoId));files.push({name:dir+'member-photo.jpg',data:b})}catch(_){}}
+   if(r.note)files.push({name:dir+'note.txt',data:new TextEncoder().encode(r.note)})}
+  const d=await claude.use('downloads');await d.save({filename:'ITH Services '+(ids.length===1?svStamp(SVR[ids[0]].t)+' '+svSafe((P[SVR[ids[0]].p]||{}).nameEn||''):svStamp())+'.zip',data:makeZip(files)});
+ }catch(e){alert('ZIP ആയില്ല: '+(e&&e.message||e))}btn.textContent=old;btn.disabled=false}
+$('sv_csv').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const ids=Object.keys(SVR).sort((a,c)=>(SVR[c].t||0)-(SVR[a].t||0));const d=await claude.use('downloads');await d.save({filename:'ITH Services '+svStamp()+'.csv',data:new Blob([svRows(ids)],{type:'text/csv;charset=utf-8'})})}catch(err){alert('ആയില്ല: '+(err&&err.message||err))}b.disabled=false};
+$('sv_zipall').onclick=e=>{const ids=Object.keys(SVR).sort((a,c)=>(SVR[c].t||0)-(SVR[a].t||0));if(!ids.length){alert('ഒന്നുമില്ല.');return}svZip(ids,e.currentTarget)};
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')!=='#svc')qrStop('sv_vbox')}));
 }
 </script>
 </body>
