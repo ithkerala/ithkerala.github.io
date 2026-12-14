@@ -19,6 +19,10 @@ h1,h2,h3{font-family:"Noto Serif","Noto Serif Malayalam","Noto Naskh Arabic","No
 section{padding:64px 0}html{scroll-padding-top:72px}
 h2{font-size:clamp(26px,4vw,36px);color:light-dark(var(--g),#9fd3bb)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.vgate{max-width:460px;margin:24px auto;padding:22px;border:1px solid var(--gold);border-radius:14px;background:rgba(0,0,0,.18);text-align:center}
+.vgate h2{margin:0 0 8px}.vgate p{margin:6px 0}.vgate input{width:100%;box-sizing:border-box;min-height:48px;margin:12px 0 4px;padding:0 12px;font:inherit;font-size:20px;letter-spacing:1px;text-align:center;border-radius:8px;border:1px solid var(--gold);background:#0d1a14;color:#fff}
+.vgate .mlink{width:100%;justify-content:center;font-size:17px}.vgate small{opacity:.8}
+.vlog{margin:14px 0 22px}.vlog table{width:100%;border-collapse:collapse;font-size:14px}.vlog td,.vlog th{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left}.vlog a{color:inherit}
 </style>
 </head>
 <body>
@@ -371,10 +375,20 @@ body:not(.edit) .jadmin{display:none}
  </div>
 </section>
 
+<section id="vgate" class="panel" data-tab="vgate">
+ <div class="wrap"><h2>📱 ഈ ഫോണിന്റെ മൊബൈൽ നമ്പർ നൽകുക</h2><div class="vgate">
+  <p>ഈ ഭാഗം കാണാൻ ഈ ഫോണിന്റെ മൊബൈൽ നമ്പർ നൽകുക.</p>
+  <p><small>Enter this phone's mobile number to view this section. നമ്പർ ഓഫീസിന് മാത്രമേ കാണാനാവൂ.</small></p>
+  <form id="vgf"><input id="vgp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="ഈ ഫോണിന്റെ 10 അക്ക നമ്പർ" maxlength="16">
+  <button class="mlink" type="submit">തുറക്കുക · Open</button></form>
+  <p id="vgm" class="status"></p>
+ </div></div>
+</section>
 <section id="official" class="panel" data-tab="official">
  <div class="wrap">
   <h2>🔒 ഒഫിഷ്യൽ പേജ് · Official Page</h2>
   <button id="impbtn" class="eb" type="button">📥 പഴയ സൈറ്റിലെ വിവരങ്ങൾ ഇറക്കുക (ഒരിക്കൽ മാത്രം)</button><p id="impmsg" class="status"></p>
+  <div class="offc vlog"><h3 style="margin:8px 0">👥 സന്ദർശകർ · Visitors</h3><p id="vlc" class="status"></p><div id="vlb"></div></div>
   <p class="offlock">🔒 ഈ പേജ് കാണാൻ മുകളിലെ "കോഡ് നൽകി തുറക്കുക" ബട്ടണിൽ അമർത്തി കോഡ് നൽകുക.</p>
   <div class="offc">
    <h3 style="margin:8px 0">ലെറ്റർ ഹെഡ് · Letterhead (A4)</h3>
@@ -946,10 +960,14 @@ $('codef').addEventListener('submit',async e=>{e.preventDefault();const c=$('cod
 })();
 let start='ml';
 try{const s=localStorage.getItem('itha-lang');if(s&&T[s])start=s}catch(e){}
-const TABS=['about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
+const TABS=['vgate','about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
 document.body.classList.add('tabbed');
+const GATED=['team','advisory','members','events','notices','messages','meetings','join'];let VGT=null;
+function vPhone(){try{return localStorage.getItem('ith-vphone')||''}catch(e){return ''}}
+function vLog(p,tab){try{if(!window.FB||!FB.fs)return;let k='ith-vlog-'+new Date().toDateString();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');FB.fs.collection('visits').add({p:p,t:Date.now(),tab:String(tab).slice(0,19),ua:String(navigator.userAgent||'').slice(0,190)}).catch(()=>{})}catch(e){}}
 function showTab(t,jump){
  if(!TABS.includes(t))t='about';
+ if(GATED.includes(t)&&!document.body.classList.contains('edit')){const p=vPhone();if(!p){VGT=t;t='vgate'}else vLog(p,t)}
  {const sec=document.getElementById(t),h=sec.querySelector('h2'),bar=document.querySelector('.bar');if(h&&bar&&bar.previousElementSibling!==h)h.after(bar)}
  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('show',x.dataset.tab===t));
  document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -960,6 +978,23 @@ window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
 showTab(location.hash.slice(1),false);
 render(start);
 sel.addEventListener('change',()=>{render(sel.value);try{localStorage.setItem('itha-lang',sel.value)}catch(e){}});
+
+$('vgf').addEventListener('submit',e=>{e.preventDefault();let v=($('vgp').value||'').replace(/\D/g,'');if(v.length>10&&v.startsWith('91'))v=v.slice(2);if(v.length>10&&v.startsWith('0'))v=v.slice(1);
+ if(!/^[6-9][0-9]{9}$/.test(v)){$('vgm').textContent='ഈ ഫോണിന്റെ ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.';return}
+ try{localStorage.setItem('ith-vphone',v)}catch(_){}$('vgm').textContent='';const t=VGT||'members';VGT=null;try{history.replaceState(null,'','#'+t)}catch(_){}showTab(t,true);
+ try{const jp=$('j_phone');if(jp&&!jp.value)jp.value=v}catch(_){}});
+let VUN=null;
+function vlogWatch(locked){if(locked){if(VUN){VUN();VUN=null}$('vlb').textContent='';$('vlc').textContent='';return}
+ if(!window.FB||!FB.fs||VUN)return;
+ VUN=FB.fs.collection('visits').orderBy('t','desc').limit(500).onSnapshot(s=>{const by={};s.docs.forEach(d=>{const x=d.data();(by[x.p]=by[x.p]||[]).push(x)});
+  const ps=Object.keys(by),box=$('vlb');box.textContent='';$('vlc').textContent=ps.length+' നമ്പറുകൾ · '+s.size+' സന്ദർശനങ്ങൾ (പുതിയത് മുകളിൽ)';
+  const tb=document.createElement('table');tb.innerHTML='<tr><th>ഫോൺ</th><th>അവസാനം</th><th>തവണ</th><th>പേര്</th></tr>';
+  const nm={};try{for(const id in P){const ph=String((P[id]&&P[id].phone)||'').replace(/\D/g,'').slice(-10);if(ph)nm[ph]=P[id].name||P[id].nameEn||''}}catch(_){}
+  ps.forEach(p=>{const l=by[p][0],tr=document.createElement('tr'),d=new Date(l.t);
+   const a=document.createElement('a');a.href='tel:'+p;a.textContent=p;const c1=document.createElement('td');c1.append(a);
+   const c2=document.createElement('td');c2.textContent=d.toLocaleDateString('en-IN')+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+   const c3=document.createElement('td');c3.textContent=by[p].length;const c4=document.createElement('td');c4.textContent=nm[p]||'—';
+   tr.append(c1,c2,c3,c4);tb.append(tr)});box.append(tb)},err=>{$('vlc').textContent='സന്ദർശകരെ വായിക്കാനായില്ല: '+(err&&err.message||err)})}
 /* ---- New membership applications (Firebase) ---- */
 const JP={photo:null,pay:null,refCard:null};
 let JV=null; /* referrer verification result */
@@ -1079,6 +1114,8 @@ $('jf').addEventListener('submit',async e=>{
 /* admin side */
 let JUN=null,JA={};
 function onLockChange(locked){
+ try{vlogWatch(locked)}catch(_){}
+ if(!locked&&VGT){const t=VGT;VGT=null;try{showTab(t,false)}catch(_){}}
  if(locked){if(JUN){JUN();JUN=null}$('japps').textContent='';$('jacount').textContent='';return}
  if(!window.FB||!FB.fs||JUN)return;
  JUN=FB.fs.collection('applications').orderBy('t','desc').onSnapshot(s=>{JA={};s.docs.forEach(d=>{JA[d.id]=d.data()});drawApps()},err=>{$('jacount').textContent='അപേക്ഷകൾ വായിക്കാനായില്ല: '+(err&&err.message||err)});
