@@ -2,6 +2,11 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="ith-ver" content="15">
+<script>
+(function(){var V='15';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ഇസ്ലാമിക് ട്രഡീഷണൽ ഹീലേഴ്സ് അസോസിയേഷൻ</title>
 <meta name="claude:search" content="A multilingual website for a Kerala association of traditional Islamic healers, with a language switcher for Malayalam, English, Arabic, Kannada, Tamil, Urdu and Hindi. It presents the association, its twenty objectives, a medical-safety notice, office bearers and address. Deep green and gold design with an Islamic geometric rosette, like an organisation homepage or society microsite.">
@@ -325,6 +330,7 @@ footer{background:#082b20;color:#b9cfc3;font-size:14px;padding:18px 0;text-align
 .jpick.ok{border-style:solid;border-color:#2e7d4f}
 .jpick b{font-size:15px}
 .jprev{min-height:0}.jprev img{display:block;max-width:180px;max-height:180px;border-radius:8px;border:1px solid var(--line)}
+.jpays{display:flex;flex-wrap:wrap;gap:8px}.jpays .jpt{position:relative}.jpays .jpt img{max-width:120px;max-height:150px}.jpays .jpt button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#b3261e;color:#fff;font-weight:700;cursor:pointer}
 .jbtns{display:flex;gap:10px;flex-wrap:wrap}.jbtns .mlink{margin:0}
 .jbtns input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .jsec{font-weight:700;color:var(--g);margin-top:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
@@ -380,8 +386,8 @@ body:not(.edit) .jadmin{display:none}
    </div>
    <div class="jpick" data-jk="photo" data-max="700"><b>1. നിങ്ങളുടെ ഫോട്ടോ *</b><div class="jprev"></div>
     <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" accept="image/*" capture="user"></label><label class="mlink">🖼 ഗാലറി<input type="file" accept="image/*"></label></div></div>
-   <div class="jpick" data-jk="pay" data-max="1100"><b>2. മെമ്പർഷിപ്പ് ഫീസ് ₹3000 അയച്ചതിന്റെ സ്ക്രീൻഷോട്ട് *</b><div class="jprev"></div>
-    <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" accept="image/*" capture="environment"></label><label class="mlink">🖼 ഗാലറി<input type="file" accept="image/*"></label></div></div>
+   <div class="jpick" id="jpay" data-jk="pay"><b>2. മെമ്പർഷിപ്പ് ഫീസ് ₹3000 അടച്ചതിന്റെ രസീത് / Google Pay / PhonePe സ്ക്രീൻഷോട്ട് *</b><small>ഗഡുക്കളായി അടച്ചവർക്ക് 6 എണ്ണം വരെ ചേർക്കാം.</small><div class="jprev jpays"></div>
+    <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" accept="image/*" capture="environment"></label><label class="mlink">🖼 ഗാലറി<input type="file" accept="image/*" multiple></label></div><small id="jpayn"></small></div>
    <div class="jsec">പരിചയപ്പെടുത്തിയ അംഗം</div>
    <div class="jrow">
     <label class="f">അംഗത്തിന്റെ പേര് *<input id="j_refName"></label>
@@ -397,6 +403,7 @@ body:not(.edit) .jadmin{display:none}
   <div class="jadmin">
    <h3>📥 ലഭിച്ച അപേക്ഷകൾ (ഓഫീസ്)</h3>
    <p id="jacount" class="status"></p>
+   <div class="jbtns" style="margin-bottom:12px"><button type="button" class="mlink" id="ja_zip">⬇ എല്ലാ അപേക്ഷകളുടെയും രേഖകൾ (ZIP)</button><button type="button" class="mlink" id="ja_csv">⬇ അപേക്ഷകളുടെ പട്ടിക (Excel/CSV)</button></div>
    <div id="japps"></div>
   </div>
  </div>
@@ -442,6 +449,27 @@ body:not(.edit) .jadmin{display:none}
    <input type="file" id="sv_gal" accept="image/*" hidden><input type="file" id="sv_camf" accept="image/*" capture="environment" hidden>
    <div id="sv_vbox" hidden style="margin:12px 0;text-align:center"><video id="sv_vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)"></video><p style="margin:6px 0">QR കോഡ് ക്യാമറയുടെ നടുവിൽ വരുന്ന രീതിയിൽ കാർഡ് പിടിക്കുക…</p><button class="mlink" id="sv_stop" type="button">✕ ക്യാമറ നിർത്തുക</button></div>
    <div id="sv_who"></div>
+   <div class="svnewbox">
+    <button class="mlink" id="sv_newbtn" type="button">🆕 പുതിയ അംഗം / കാർഡ് ഇല്ലാത്തവർ — വിവരങ്ങൾ ടൈപ്പ് ചെയ്ത് ചേർക്കുക</button>
+    <div id="sv_new" hidden class="jf" style="margin-top:12px">
+     <div class="jpick svpick" id="sv_nph"><b>ഫോട്ടോ *</b><div class="jprev" id="sv_nprev"></div>
+      <div class="jbtns"><label class="mlink" for="sv_nphc">📷 ക്യാമറ</label><label class="mlink" for="sv_nphg">🖼 ഗാലറി</label></div>
+      <input type="file" id="sv_nphc" accept="image/*" capture="user" hidden><input type="file" id="sv_nphg" accept="image/*" hidden></div>
+     <label class="f">പേര് *<input id="sv_nname" maxlength="100" autocomplete="name"></label>
+     <label class="f">വീട്ടുപേര് / അഡ്രസ് *<textarea id="sv_naddr" rows="2" maxlength="300"></textarea></label>
+     <div class="jrow">
+      <label class="f">സ്ഥലം *<input id="sv_nplace" maxlength="80"></label>
+      <label class="f">ജില്ല *<input id="sv_ndist" maxlength="60"></label>
+     </div>
+     <div class="jrow">
+      <label class="f">സംസ്ഥാനം *<input id="sv_nstate" maxlength="60"></label>
+      <label class="f">പിൻകോഡ് (PIN) *<input id="sv_npin" inputmode="numeric" maxlength="6"></label>
+     </div>
+     <label class="f">ഫോൺ നമ്പർ *<input id="sv_nphone" type="tel" inputmode="numeric" maxlength="10"></label>
+     <button class="mlink" id="sv_nok" type="button">✔ തുടരുക — രേഖകൾ ചേർക്കാൻ</button>
+     <p id="sv_nmsg"></p>
+    </div>
+   </div>
    <div id="sv_step2" hidden>
     <h3 style="margin:16px 0 6px">2️⃣ നിങ്ങളുടെ രേഖകളുടെ ഫോട്ടോ</h3>
     <div class="jbtns"><label class="mlink" for="sv_pcam">📷 ഫോട്ടോ എടുക്കുക</label><label class="mlink" for="sv_pgal">🖼 ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക</label></div>
@@ -566,6 +594,10 @@ body:not(.edit) .jadmin{display:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
+<script>
+/* auto-update: load the newest page even when the phone cached an old one */
+(function(){var B='11';try{if(location.protocol.indexOf('http')!==0)return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){var k='ith-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();
+</script>
 <script>
 (function(){
  var C=window.FIREBASE_CONFIG,ok=!!(window.firebase&&C&&C.apiKey&&C.apiKey.indexOf('PASTE')<0);
@@ -1103,7 +1135,7 @@ function jMissing(){
 function jCheck(){const m=jMissing();$('jsub').disabled=m.length>0;return m}
 JF.concat(['j_wa']).forEach(id=>$(id).addEventListener('input',jCheck));
 ['j_refNo','j_refName'].forEach(id=>$(id).addEventListener('input',()=>{JV=null;$('j_verr').textContent='';jCheck()}));
-document.querySelectorAll('.jpick').forEach(box=>{
+document.querySelectorAll('.jpick:not(#jpay):not(.svpick)').forEach(box=>{
  const k=box.dataset.jk,max=+box.dataset.max||900,pv=box.querySelector('.jprev');
  box.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener('change',async()=>{
   const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
@@ -1111,23 +1143,56 @@ document.querySelectorAll('.jpick').forEach(box=>{
   if(k==='refCard'){JV=null;$('j_verr').textContent='';JP.refRaw=null}
   try{
    const d=await shrinkImg(f,max,0.72);JP[k]=d;
-   if(k==='refCard')JP.refRaw=await shrinkImg(f,1600,0.92);
+   if(k==='refCard')JP.refRaw=await shrinkImg(f,2400,0.92);
    pv.textContent='';const im=el('img');im.src=d;im.alt='';pv.append(im);box.classList.add('ok');
   }catch(e){JP[k]=null;box.classList.remove('ok');pv.textContent='ഈ ചിത്രം എടുക്കാനായില്ല. മറ്റൊന്ന് ശ്രമിക്കുക.'}
   jCheck();
  }));
 });
+/* fee receipts: up to 6 */
+const PAYMAX=6;JP.payF=[];JP.pays=[];
+function payDraw(){const box=$('jpay'),pv=box.querySelector('.jpays');pv.textContent='';
+ JP.pays.forEach((d,i)=>{const w=el('div','jpt'),im=el('img');im.src=d;im.alt='';const x=el('button',null,'✕');x.type='button';x.title='നീക്കുക';
+  x.onclick=()=>{JP.pays.splice(i,1);JP.payF.splice(i,1);payDraw();jCheck()};w.append(im,x);pv.append(w)});
+ JP.pay=JP.pays[0]||null;box.classList.toggle('ok',JP.pays.length>0);
+ $('jpayn').textContent=JP.pays.length?(JP.pays.length+' / '+PAYMAX+' ചേർത്തു'+(JP.pays.length<PAYMAX?' — കൂടുതൽ ഉണ്ടെങ്കിൽ വീണ്ടും ക്യാമറ/ഗാലറി അമർത്തുക':'')):'';
+ box.querySelectorAll('input[type=file]').forEach(i=>i.disabled=JP.pays.length>=PAYMAX)}
+$('jpay').querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener('change',async()=>{
+ const fs=[...(inp.files||[])];inp.value='';if(!fs.length)return;
+ const room=PAYMAX-JP.pays.length;$('jpayn').textContent='ചിത്രം തയ്യാറാക്കുന്നു…';
+ for(const f of fs.slice(0,room)){try{JP.pays.push(await shrinkImg(f,1100,0.72));JP.payF.push(f)}catch(e){}}
+ payDraw();if(fs.length>room)$('jpayn').textContent+=' (പരമാവധി '+PAYMAX+' എണ്ണം മാത്രം)';jCheck()}));
 /* read the QR code printed on a membership card photo */
-async function readQR(src){
+async function readQR(src,noTap){
  const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=src});
- if('BarcodeDetector' in window){try{const bd=new BarcodeDetector({formats:['qr_code']});const r=await bd.detect(img);if(r&&r[0]&&r[0].rawValue)return r[0].rawValue}catch(e){}}
- if(typeof jsQR!=='function')return null;
- for(const sz of [1400,1000,700]){
-  const s=Math.min(1,sz/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
-  c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
-  const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data;
- }
- return null;
+ const W=img.naturalWidth,H=img.naturalHeight;
+ const bd=('BarcodeDetector' in window)?(()=>{try{return new BarcodeDetector({formats:['qr_code']})}catch(e){return null}})():null;
+ const tryCanvas=async(sx,sy,sw,sh,out)=>{sx=Math.max(0,Math.round(sx));sy=Math.max(0,Math.round(sy));sw=Math.min(W-sx,Math.round(sw));sh=Math.min(H-sy,Math.round(sh));
+  const s=out/Math.max(sw,sh),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*s));c.height=Math.max(1,Math.round(sh*s));
+  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);
+  if(bd){try{const r=await bd.detect(c);if(r&&r[0]&&r[0].rawValue)return r[0].rawValue}catch(e){}}
+  if(typeof jsQR==='function'){try{const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)return r.data}catch(e){}}
+  return null};
+ if(bd){try{const r=await bd.detect(img);if(r&&r[0]&&r[0].rawValue)return r[0].rawValue}catch(e){}}
+ for(const sz of [Math.min(2000,Math.max(W,H)),1200]){const v=await tryCanvas(0,0,W,H,sz);if(v)return v}
+ /* zoom into overlapping parts (small QR on a full card photo/screenshot); lower-right first, where our cards carry the QR */
+ const m=Math.min(W,H);
+ for(const [f,out,lim] of [[0.6,1200,10],[0.42,1000,10]]){const w=Math.round(m*f),st=Math.max(1,Math.round(w/3));
+  const xs=[],ys=[];for(let x=0;;x+=st){if(x+w>=W){xs.push(Math.max(0,W-w));break}xs.push(x)}for(let y=0;;y+=st){if(y+w>=H){ys.push(Math.max(0,H-w));break}ys.push(y)}
+  const cells=[];ys.forEach(y=>xs.forEach(x=>cells.push([x,y])));cells.sort((a,b)=>(b[0]+b[1]*2)-(a[0]+a[1]*2));
+  for(const [x,y] of cells.slice(0,lim)){const v=await tryCanvas(x,y,w,w,out);if(v)return v}}
+ if(noTap)return null;
+ /* last resort: let the person tap on the QR code, then zoom there */
+ return await new Promise(done=>{
+  const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px;gap:10px;overflow:auto';
+  const t=el('div',null,'👆 ചിത്രത്തിലെ QR കോഡിന്റെ നടുവിൽ തൊടുക');t.style.cssText='color:#fff;font-weight:700;font-size:18px;text-align:center';
+  const pic=el('img');pic.src=src;pic.alt='';pic.style.cssText='max-width:100%;max-height:72vh;touch-action:manipulation;cursor:crosshair;border:2px solid #c9973a';
+  const msg=el('div');msg.style.cssText='color:#f3dfb4;min-height:1.3em;text-align:center';
+  const cx=el('button','mlink','✕ റദ്ദാക്കുക');cx.type='button';cx.onclick=()=>{ov.remove();done(null)};
+  pic.onclick=async e=>{const r=pic.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,py=(e.clientY-r.top)/r.height*H;msg.textContent='⏳ നോക്കുന്നു…';
+   for(const f of [0.34,0.45,0.26,0.6]){const w=m*f;for(const out of [1100,800,1500]){const v=await tryCanvas(px-w/2,py-w/2,w,w,out);if(v){ov.remove();done(v);return}}}
+   msg.textContent='QR കിട്ടിയില്ല. QR കോഡിന്റെ നടുവിൽ കൃത്യമായി വീണ്ടും തൊടുക, അല്ലെങ്കിൽ QR മാത്രം അടുത്ത് നിന്ന് ഫോട്ടോ എടുക്കുക.'};
+  ov.append(t,pic,msg,cx);document.body.append(ov)});
 }
 $('j_ver').onclick=async()=>{
  const out=$('j_verr');out.textContent='';const line=(cls,t)=>out.append(el('div',cls,t));
@@ -1186,14 +1251,17 @@ $('jf').addEventListener('submit',async e=>{
  const btn=$('jsub');btn.disabled=true;msg.textContent='സമർപ്പിക്കുന്നു…';
  const t=Date.now(),id='a'+t.toString(36)+Math.random().toString(36).slice(2,7),phone=jv('j_phone');
  const rec={name:jv('j_name'),nameEn:jv('j_nameEn'),phone:phone,wa:jv('j_wa'),house:jv('j_house'),addr:jv('j_addr'),dist:jv('j_dist'),state:jv('j_state'),pin:jv('j_pin'),
-  refName:jv('j_refName'),refNo:JV.no,refId:JV.refId,refCard:JP.refCard,refCheck:JV.card||'none',photo:JP.photo,pay:JP.pay,fee:3000,status:'pending',t:t};
+  refName:jv('j_refName'),refNo:JV.no,refId:JV.refId,refCard:JP.refCard,refCheck:JV.card||'none',photo:JP.photo,pay:JP.pays[0],fee:3000,status:'pending',t:t};
+ if(JP.pays.length>1)rec.payMore=JP.pays.slice(1);
+ for(const [mx,q] of [[900,0.65],[750,0.6],[600,0.55],[480,0.5]]){if(JSON.stringify(rec).length<=950000)break;
+  const ps=[];for(const f of JP.payF){try{ps.push(await shrinkImg(f,mx,q))}catch(e){}}if(ps.length===JP.pays.length){rec.pay=ps[0];if(ps.length>1)rec.payMore=ps.slice(1)}}
  if(JSON.stringify(rec).length>950000){msg.textContent='ചിത്രങ്ങൾ വളരെ വലുതാണ്. ചെറിയ ചിത്രങ്ങൾ എടുത്ത് വീണ്ടും ശ്രമിക്കുക.';btn.disabled=false;return}
  try{
   try{await FB.fs.doc('status/'+phone).set({status:'pending',t:t,app:id})}
   catch(e){msg.textContent='ഈ മൊബൈൽ നമ്പറിൽ ഇതിനകം ഒരു അപേക്ഷയുണ്ട്. മുകളിലെ "നില നോക്കുക" ഉപയോഗിക്കുക.';btn.disabled=false;return}
   await FB.fs.doc('applications/'+id).set(rec);
   const mine=jMine().filter(x=>x.phone!==phone);mine.push({phone:phone,name:rec.name});try{localStorage.setItem(JKEY,JSON.stringify(mine))}catch(_){}
-  $('jf').reset();JP.photo=JP.pay=JP.refCard=JP.refRaw=null;JV=null;$('j_verr').textContent='';
+  $('jf').reset();JP.photo=JP.pay=JP.refCard=JP.refRaw=null;JP.pays=[];JP.payF=[];payDraw();JV=null;$('j_verr').textContent='';
   document.querySelectorAll('.jpick').forEach(b=>{b.classList.remove('ok');b.querySelector('.jprev').textContent=''});
   msg.textContent='✅ അപേക്ഷ ലഭിച്ചു. ഓഫീസ് പരിശോധിച്ച് അംഗീകരിക്കും. ഈ പേജിൽ തന്നെ നില കാണാം.';jCheck();jShowMine();
  }catch(err){msg.textContent='സമർപ്പിക്കാനായില്ല: '+(err&&err.message||err);btn.disabled=false}
@@ -1217,7 +1285,8 @@ function drawApps(){
   const st=a.status==='approved'?['jb-a','✅ അപ്രൂവ് ചെയ്തു · Approved'+(a.no?' · '+a.no:'')]:a.status==='rejected'?['jb-r','❌ നിരസിച്ചു']:['jb-p','⏳ പരിശോധിക്കാനുണ്ട്'];
   const hd=el('div');hd.append(el('b',null,(a.name||'')+' / '+(a.nameEn||'')+'  '));hd.append(el('span','jbadge '+st[0],st[1]));c.append(hd);
   const im=el('div','jimgs');
-  [['photo','ഫോട്ടോ'],['pay','ഫീസ് അയച്ചത്'],['refCard','പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ കാർഡ്']].forEach(([k,l])=>{if(!a[k])return;const f=el('figure');const i=el('img');i.src=a[k];i.alt=l;i.onclick=()=>zoom(a[k]);f.append(i,el('figcaption',null,l));im.append(f)});
+  const _pm=[a.pay].concat(a.payMore||[]).filter(Boolean);
+  [['photo','ഫോട്ടോ',a.photo]].concat(_pm.map((d,i)=>['pay','ഫീസ് രസീത്'+(_pm.length>1?' '+(i+1)+'/'+_pm.length:''),d])).concat([['refCard','പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ കാർഡ്',a.refCard]]).forEach(([k,l,d])=>{if(!d)return;const f=el('figure');const i=el('img');i.src=d;i.alt=l;i.onclick=()=>zoom(d);f.append(i,el('figcaption',null,l));im.append(f)});
   c.append(im);
   const rp=a.refId&&P[a.refId];
   const chk=a.refCheck==='ok'?'✓ അംഗം ഉണ്ട്, കാർഡ് QR ഒത്തു':a.refCheck==='noqr'?'✓ അംഗം ഉണ്ട് · ⚠ കാർഡ് QR വായിക്കാനായില്ല, നേരിട്ട് നോക്കുക':'—';
@@ -1228,6 +1297,7 @@ function drawApps(){
   if(a.reason)row('നിരസിച്ച കാരണം',a.reason);
   c.append(dl);
   const bt=el('div','jbtns');
+  {const zb=el('button','mlink','⬇ ഈ അപേക്ഷയുടെ രേഖകൾ (ZIP)');zb.type='button';zb.onclick=()=>jaZip([id],zb);bt.append(zb)}
   if(a.status!=='approved'){const ap=el('button','mlink','✅ അപ്രൂവ് ചെയ്യുക');ap.type='button';ap.onclick=()=>jApprove(id,ap);bt.append(ap)}
   if(a.status==='pending'){
    const rs=el('textarea');rs.rows=2;rs.placeholder='നിരസിക്കുന്നതിന്റെ കാരണം (അപേക്ഷകന് കാണാം)';c.append(rs);
@@ -1410,8 +1480,8 @@ async function qrCam(vb,vid,fb,cb){qrStop(vb);try{mrStopCam()}catch(_){}
    if(!t&&typeof jsQR==='function'){const s=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*s);c.height=Math.round(v.videoHeight*s);x.drawImage(v,0,0,c.width,c.height);const r=jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(r&&r.data)t=r.data}
    if(t){qrStop(vb);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}cb(t);return}}
   setTimeout(tick,250)};tick()}
-let SV={id:null,imgs:[]};
-function svWho(txt){const box=$('sv_who');box.textContent='';SV.id=null;$('sv_step2').hidden=true;
+let SV={id:null,imgs:[],nw:null,nph:null};
+function svWho(txt){const box=$('sv_who');box.textContent='';SV.id=null;SV.nw=null;$('sv_new').hidden=true;$('sv_step2').hidden=true;
  const r=idCheck(txt);
  if(!r.real){box.append(el('p','mrbad','🚫 വ്യാജ ഐഡി കാർഡ് — ഇത് സംഘടനയുടെ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല.'));if(r.id){box.append(el('p','mrw','ഈ നമ്പർ ('+r.no+') സൈറ്റിൽ ഉള്ളത് ഈ അംഗത്തിന്റേതാണ്:'),personCard(r.id,false))}return}
  box.append(el('p','mrok','✅ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ്'),personCard(r.id,true));SV.id=r.id;$('sv_step2').hidden=false;svCheck()}
@@ -1423,14 +1493,29 @@ async function svShrink(f){const u=URL.createObjectURL(f);try{const img=new Imag
  for(let i=0;i<6;i++){const s=Math.min(1,mx/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d;mx=Math.round(mx*0.8);q=Math.max(0.5,q-0.08)}
  return d}finally{URL.revokeObjectURL(u)}}
 function svDrawThumbs(){const b=$('sv_thumbs');b.textContent='';SV.imgs.forEach((d,i)=>{const f=el('figure'),im=el('img'),x=el('button',null,'✕');im.src=d;im.alt='';x.type='button';x.title='നീക്കുക';x.onclick=()=>{SV.imgs.splice(i,1);svDrawThumbs()};f.append(im,x);b.append(f)});svCheck()}
-function svCheck(){$('sv_save').disabled=!(SV.id&&SV.imgs.length)}
+function svCheck(){$('sv_save').disabled=!((SV.id||SV.nw)&&SV.imgs.length)}
+/* new member / no card: type the details */
+const SVNF=[['sv_nname','പേര്'],['sv_naddr','അഡ്രസ്'],['sv_nplace','സ്ഥലം'],['sv_ndist','ജില്ല'],['sv_nstate','സംസ്ഥാനം'],['sv_npin','പിൻകോഡ്'],['sv_nphone','ഫോൺ നമ്പർ']];
+$('sv_newbtn').onclick=()=>{const n=$('sv_new');n.hidden=!n.hidden;if(!n.hidden){qrStop('sv_vbox');$('sv_who').textContent='';SV.id=null;$('sv_step2').hidden=true;SV.nw=null;n.scrollIntoView({behavior:'smooth',block:'start'})}};
+['sv_nphc','sv_nphg'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const pv=$('sv_nprev');pv.textContent='ചിത്രം തയ്യാറാക്കുന്നു…';
+ try{let d=await shrinkImg(f,800,0.75);if(d.length>380000)d=await shrinkImg(f,560,0.65);SV.nph=d;pv.textContent='';const im=el('img');im.src=d;im.alt='';pv.append(im);$('sv_nph').classList.add('ok')}
+ catch(_){SV.nph=null;$('sv_nph').classList.remove('ok');pv.textContent='ഈ ചിത്രം എടുക്കാനായില്ല. മറ്റൊന്ന് ശ്രമിക്കുക.'}}));
+SVNF.forEach(([id])=>$(id).addEventListener('input',()=>{if(SV.nw){SV.nw=null;$('sv_step2').hidden=true;svCheck()}}));
+$('sv_nok').onclick=()=>{const m=$('sv_nmsg'),v=id=>($(id).value||'').trim();m.className='mrbad';
+ const miss=SVNF.filter(([id])=>!v(id)).map(x=>x[1]);if(!SV.nph)miss.unshift('ഫോട്ടോ');
+ if(miss.length){m.textContent='ഇനി ചേർക്കാനുള്ളത്: '+miss.join(', ');return}
+ const ph=v('sv_nphone').replace(/\D/g,'');if(!/^\d{10}$/.test(ph)){m.textContent='ഫോൺ നമ്പർ 10 അക്കം ആയിരിക്കണം.';return}
+ if(!/^\d{6}$/.test(v('sv_npin'))){m.textContent='പിൻകോഡ് 6 അക്കം ആയിരിക്കണം.';return}
+ SV.id=null;SV.nw={name:v('sv_nname'),addr:v('sv_naddr'),place:v('sv_nplace'),dist:v('sv_ndist'),state:v('sv_nstate'),pin:v('sv_npin'),phone:ph,photo:SV.nph};
+ m.className='mrok';m.textContent='✅ വിവരങ്ങൾ ശരിയാണ്. ഇനി താഴെ രേഖകളുടെ ഫോട്ടോ ചേർക്കുക.';$('sv_step2').hidden=false;svCheck();$('sv_step2').scrollIntoView({behavior:'smooth',block:'start'})};
 
 ['sv_pcam','sv_pgal'].forEach(k=>$(k).addEventListener('change',async e=>{const fs=[...(e.target.files||[])];e.target.value='';const m=$('sv_msg');m.className='';
  for(const f of fs){if(SV.imgs.length>=6){m.className='mrwarn';m.textContent='ഒരു തവണ പരമാവധി 6 ഫോട്ടോ.';break}try{SV.imgs.push(await svShrink(f))}catch(_){m.className='mrbad';m.textContent='ഒരു ചിത്രം എടുക്കാനായില്ല.'}}svDrawThumbs()}));
-$('sv_save').onclick=async()=>{const m=$('sv_msg'),b=$('sv_save');if(!SV.id||!SV.imgs.length)return;if(!window.FB||!FB.fs){m.className='mrbad';m.textContent='Firebase ലഭ്യമല്ല.';return}
+$('sv_save').onclick=async()=>{const m=$('sv_msg'),b=$('sv_save');if(!(SV.id||SV.nw)||!SV.imgs.length)return;if(!window.FB||!FB.fs){m.className='mrbad';m.textContent='Firebase ലഭ്യമല്ല.';return}
  b.disabled=true;m.className='mrwarn';m.textContent='സേവ് ചെയ്യുന്നു… (ഫോട്ടോകൾ അപ്‌ലോഡ് ആകുന്നു)';
  const sid='s'+Date.now()+Math.random().toString(36).slice(2,6),t=Date.now(),imgs=SV.imgs.slice();
- try{await FB.fs.doc('svc/'+sid).set({p:SV.id,no:String(P[SV.id].no||''),t,note:($('sv_note').value||'').trim().slice(0,500),n:imgs.length,ok:true});
+ const note=($('sv_note').value||'').trim().slice(0,500);
+ try{await FB.fs.doc('svc/'+sid).set(SV.nw?{t,note,n:imgs.length,ok:true,nw:SV.nw}:{p:SV.id,no:String(P[SV.id].no||''),t,note,n:imgs.length,ok:true});
   for(let k=0;k<imgs.length;k++){m.textContent='ഫോട്ടോ '+(k+1)+' / '+imgs.length+' അപ്‌ലോഡ് ചെയ്യുന്നു…';await FB.fs.doc('svcimg/'+sid+'_'+k).set({s:sid,k,d:imgs[k],t})}
   m.className='mrok';m.textContent='✅ സേവ് ആയി ('+imgs.length+' ഫോട്ടോ). വേറെ രേഖകൾ ഉണ്ടെങ്കിൽ ഇനിയും ചേർക്കാം.';SV.imgs=[];$('sv_note').value='';svDrawThumbs();
  }catch(e){m.className='mrbad';m.textContent='സേവ് ചെയ്യാനായില്ല: '+(e&&e.message||e);b.disabled=false}};
@@ -1442,15 +1527,17 @@ function svWatch(locked){if(locked){if(SVUN){SVUN();SVUN=null}SVR={};$('sv_list'
 function svDraw(){const box=$('sv_list');box.textContent='';const ids=Object.keys(SVR).sort((a,b)=>(SVR[b].t||0)-(SVR[a].t||0));
  $('sv_acount').textContent=ids.length?ids.length+' സമർപ്പണങ്ങൾ (പുതിയത് മുകളിൽ)':'ഇതുവരെ ഒന്നും ലഭിച്ചിട്ടില്ല.';
  ids.forEach(sid=>{const r=SVR[sid],c=el('div','svrec');c.append(el('div','mrd','🗓 '+mrTs(r.t)+' · 📷 '+(r.n||0)+' ഫോട്ടോ'));
-  c.append(P[r.p]?personCard(r.p,false):el('p',null,'അംഗം: '+(r.no||r.p)));if(r.note)c.append(el('p',null,'📝 '+r.note));
+  if(r.nw){const w=r.nw,nb=el('div','svnwc');nb.append(el('p','mrwarn','🆕 പുതിയ അംഗം / കാർഡ് ഇല്ല'));if(w.photo){const im=el('img');im.src=w.photo;im.alt='';im.style.cssText='max-width:120px;border-radius:8px;cursor:pointer';im.onclick=()=>zoom(w.photo);nb.append(im)}
+   nb.append(el('p',null,'👤 '+(w.name||'')),el('p',null,'🏠 '+[w.addr,w.place,w.dist,w.state,w.pin].filter(Boolean).join(', ')),el('p',null,'📞 '+(w.phone||'')));c.append(nb)}
+  else c.append(P[r.p]?personCard(r.p,false):el('p',null,'അംഗം: '+(r.no||r.p)));if(r.note)c.append(el('p',null,'📝 '+r.note));
   const th=el('div','svthumbs'),bx=el('div','mrbx');
   const sh=el('button','eb','👁 ഫോട്ടോകൾ കാണുക');sh.type='button';sh.onclick=async()=>{sh.disabled=true;th.textContent='വരുന്നു…';try{const L=await svImgs(sid);th.textContent='';L.forEach(d=>{const a=el('a');a.href=d;a.target='_blank';const im=el('img');im.src=d;im.alt='';const f=el('figure');a.append(im);f.append(a);th.append(f)})}catch(e){th.textContent='ആയില്ല: '+(e&&e.message||e)}sh.disabled=false};
   const z=el('button','eb','⬇ രേഖകളുടെ ഫോട്ടോകൾ (ZIP)');z.type='button';z.onclick=()=>svZip([sid],z);
-  const mp=el('button','eb','⬇ അംഗത്തിന്റെ ഫോട്ടോ');mp.type='button';mp.onclick=async()=>{mp.disabled=true;try{const p=P[r.p];if(!p||!p.photoId)throw new Error('ഫോട്ടോ ഇല്ല');const b=await svPhotoBytes(p.photoId);const d=await claude.use('downloads');await d.save({filename:'ITH '+(p.no||'')+' '+svSafe(p.nameEn||p.name||'member')+'.jpg',data:new Blob([b],{type:'image/jpeg'})})}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}mp.disabled=false};
+  const mp=el('button','eb','⬇ അംഗത്തിന്റെ ഫോട്ടോ');mp.type='button';mp.onclick=async()=>{mp.disabled=true;try{if(r.nw&&r.nw.photo){const d=await claude.use('downloads');await d.save({filename:'ITH new '+svSafe(r.nw.name)+'.jpg',data:new Blob([du8(r.nw.photo)],{type:'image/jpeg'})});mp.disabled=false;return}const p=P[r.p];if(!p||!p.photoId)throw new Error('ഫോട്ടോ ഇല്ല');const b=await svPhotoBytes(p.photoId);const d=await claude.use('downloads');await d.save({filename:'ITH '+(p.no||'')+' '+svSafe(p.nameEn||p.name||'member')+'.jpg',data:new Blob([b],{type:'image/jpeg'})})}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}mp.disabled=false};
   const del=el('button','eb','🗑 നീക്കുക');del.type='button';del.onclick=async()=>{if(!confirm('ഈ സേവന വിവരവും ഫോട്ടോകളും നീക്കണോ?'))return;del.disabled=true;try{const q=await FB.fs.collection('svcimg').where('s','==',sid).get(),bt=FB.fs.batch();q.docs.forEach(d=>bt.delete(FB.fs.doc('svcimg/'+d.id)));bt.delete(FB.fs.doc('svc/'+sid));await bt.commit()}catch(e){del.disabled=false;alert('ആയില്ല: '+(e&&e.message||e))}};
   bx.append(sh,z,mp,del);c.append(bx,th);box.append(c)})}
 async function svImgs(sid){const q=await FB.fs.collection('svcimg').where('s','==',sid).get();return q.docs.map(d=>d.data()).sort((a,b)=>(a.k||0)-(b.k||0)).map(x=>x.d)}
-function svSafe(x){return String(x||'').replace(/[^\p{L}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x'}
+function svSafe(x){return String(x||'').replace(/[^\p{L}\p{M}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x'}
 function du8(d){const b=atob(String(d).split(',')[1]||''),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function svPhotoBytes(pid){let s=blobSrc(pid);if(/^data:image\/gif/.test(s)&&window.FB&&FB.fs){const d=await FB.fs.doc('blobs/'+pid).get();if(d.exists)s=d.data().d}
  if(/^data:/.test(s))return du8(s);const r=await fetch(s);if(!r.ok)throw new Error('ഫോട്ടോ കിട്ടിയില്ല');return new Uint8Array(await r.arrayBuffer())}
@@ -1465,19 +1552,39 @@ function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
  const cl=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);
  return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
 function svRows(ids){const rows=[['ക്രമം','തീയതി / സമയം','മെമ്പർഷിപ്പ് നമ്പർ','അംഗത്തിന്റെ പേര്','Name','സ്ഥാനം','ഫോൺ','ഫോട്ടോകളുടെ എണ്ണം','കുറിപ്പ്']];
- ids.forEach((sid,n)=>{const r=SVR[sid],p=P[r.p]||{};rows.push([n+1,mrTs(r.t),r.no||p.no||'',p.name||'',p.nameEn||'',roleOf(r.p,'ml'),p.phone||'',r.n||0,r.note||''])});
+ ids.forEach((sid,n)=>{const r=SVR[sid],p=P[r.p]||{},w=r.nw;rows.push(w?[n+1,mrTs(r.t),'പുതിയ അംഗം',w.name||'','',[w.addr,w.place,w.dist,w.state,w.pin].filter(Boolean).join(', '),w.phone||'',r.n||0,r.note||'']:[n+1,mrTs(r.t),r.no||p.no||'',p.name||'',p.nameEn||'',roleOf(r.p,'ml'),p.phone||'',r.n||0,r.note||''])});
  return '﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
 function svStamp(t){const d=new Date(t||Date.now()),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())}
 async function svZip(ids,btn){btn.disabled=true;const old=btn.textContent;
  try{const files=[{name:'list.csv',data:new TextEncoder().encode(svRows(ids))}],done={};
   for(let i=0;i<ids.length;i++){const sid=ids[i],r=SVR[sid],p=P[r.p]||{};btn.textContent='⏳ '+(i+1)+' / '+ids.length;
-   const dir=svStamp(r.t)+' '+(r.no||p.no||'')+' '+svSafe(p.nameEn||p.name||r.p)+'/';
+   const dir=svStamp(r.t)+' '+(r.nw?'NEW '+svSafe(r.nw.name):(r.no||p.no||'')+' '+svSafe(p.nameEn||p.name||r.p))+'/';
    const L=await svImgs(sid);L.forEach((d,k)=>files.push({name:dir+'document-'+(k+1)+'.jpg',data:du8(d)}));
-   if(p.photoId){try{const b=done[p.photoId]||(done[p.photoId]=await svPhotoBytes(p.photoId));files.push({name:dir+'member-photo.jpg',data:b})}catch(_){}}
+   if(r.nw){if(r.nw.photo)files.push({name:dir+'member-photo.jpg',data:du8(r.nw.photo)});const w=r.nw;files.push({name:dir+'details.txt',data:new TextEncoder().encode('\ufeff'+['പേര്: '+w.name,'അഡ്രസ്: '+w.addr,'സ്ഥലം: '+w.place,'ജില്ല: '+w.dist,'സംസ്ഥാനം: '+w.state,'പിൻകോഡ്: '+w.pin,'ഫോൺ: '+w.phone].join('\r\n'))})}
+   else if(p.photoId){try{const b=done[p.photoId]||(done[p.photoId]=await svPhotoBytes(p.photoId));files.push({name:dir+'member-photo.jpg',data:b})}catch(_){}}
    if(r.note)files.push({name:dir+'note.txt',data:new TextEncoder().encode(r.note)})}
-  const d=await claude.use('downloads');await d.save({filename:'ITH Services '+(ids.length===1?svStamp(SVR[ids[0]].t)+' '+svSafe((P[SVR[ids[0]].p]||{}).nameEn||''):svStamp())+'.zip',data:makeZip(files)});
+  const d=await claude.use('downloads');await d.save({filename:'ITH Services '+(ids.length===1?svStamp(SVR[ids[0]].t)+' '+svSafe(SVR[ids[0]].nw?SVR[ids[0]].nw.name:((P[SVR[ids[0]].p]||{}).nameEn||'')):svStamp())+'.zip',data:makeZip(files)});
  }catch(e){alert('ZIP ആയില്ല: '+(e&&e.message||e))}btn.textContent=old;btn.disabled=false}
 $('sv_csv').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{const ids=Object.keys(SVR).sort((a,c)=>(SVR[c].t||0)-(SVR[a].t||0));const d=await claude.use('downloads');await d.save({filename:'ITH Services '+svStamp()+'.csv',data:new Blob([svRows(ids)],{type:'text/csv;charset=utf-8'})})}catch(err){alert('ആയില്ല: '+(err&&err.message||err))}b.disabled=false};
+/* membership application documents download */
+function jaSort(){return Object.keys(JA).sort((a,c)=>(JA[c].t||0)-(JA[a].t||0))}
+function jaStat(a){return a.status==='approved'?'Approved':a.status==='rejected'?'Rejected':'Pending'}
+function jaRows(ids){const rows=[['ക്രമം','തീയതി / സമയം','നില','മെമ്പർഷിപ്പ് നമ്പർ','പേര്','Name','മൊബൈൽ','WhatsApp','വീട്ടുപേര്','വിലാസം','ജില്ല','സംസ്ഥാനം','പിൻകോഡ്','പരിചയപ്പെടുത്തിയത്','അവരുടെ നമ്പർ','ഫീസ്','രസീതുകളുടെ എണ്ണം','നിരസിച്ച കാരണം']];
+ ids.forEach((id,n)=>{const a=JA[id];rows.push([n+1,mrTs(a.t),jaStat(a),a.no||'',a.name||'',a.nameEn||'',a.phone||'',a.wa||'',a.house||'',a.addr||'',a.dist||'',a.state||'',a.pin||'',a.refName||'',a.refNo||'',a.fee||3000,[a.pay].concat(a.payMore||[]).filter(Boolean).length,a.reason||''])});
+ return '﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+async function jaZip(ids,btn){btn.disabled=true;const old=btn.textContent;
+ try{const enc=new TextEncoder(),files=[{name:'list.csv',data:enc.encode(jaRows(ids))}];
+  ids.forEach((id,i)=>{const a=JA[id];btn.textContent='⏳ '+(i+1)+' / '+ids.length;
+   const dir=svStamp(a.t)+' '+(a.no?a.no+' ':'')+svSafe(a.nameEn||a.name||a.phone||id)+'/';
+   const add=(n,d)=>{if(d&&/^data:/.test(d))files.push({name:dir+n,data:du8(d)})};
+   add('photo.jpg',a.photo);[a.pay].concat(a.payMore||[]).filter(Boolean).forEach((d,k)=>add('fee-receipt-'+(k+1)+'.jpg',d));add('reference-member-card.jpg',a.refCard);
+   const t=['പേര്: '+(a.name||''),'Name: '+(a.nameEn||''),'നില: '+jaStat(a)+(a.no?' ('+a.no+')':''),'മൊബൈൽ: '+(a.phone||''),'WhatsApp: '+(a.wa||''),'വീട്ടുപേര്: '+(a.house||''),'വിലാസം: '+[a.addr,a.dist,a.state,a.pin].filter(Boolean).join(', '),'പരിചയപ്പെടുത്തിയത്: '+(a.refName||'')+' ('+(a.refNo||'')+')','ഫീസ്: ₹'+(a.fee||3000),'തീയതി: '+mrTs(a.t)].concat(a.reason?['നിരസിച്ച കാരണം: '+a.reason]:[]);
+   files.push({name:dir+'details.txt',data:enc.encode('﻿'+t.join('\r\n'))})});
+  const one=ids.length===1?JA[ids[0]]:null;
+  const d=await claude.use('downloads');await d.save({filename:'ITH Membership '+(one?svStamp(one.t)+' '+svSafe(one.nameEn||one.name||''):svStamp())+'.zip',data:makeZip(files)});
+ }catch(e){alert('ZIP ആയില്ല: '+(e&&e.message||e))}btn.textContent=old;btn.disabled=false}
+$('ja_zip').onclick=e=>{const ids=jaSort();if(!ids.length){alert('അപേക്ഷകൾ ഒന്നുമില്ല.');return}jaZip(ids,e.currentTarget)};
+$('ja_csv').onclick=async e=>{const ids=jaSort();if(!ids.length){alert('അപേക്ഷകൾ ഒന്നുമില്ല.');return}const b=e.currentTarget;b.disabled=true;try{const d=await claude.use('downloads');await d.save({filename:'ITH Membership Applications '+svStamp()+'.csv',data:new Blob([jaRows(ids)],{type:'text/csv;charset=utf-8'})})}catch(err){alert(err&&err.message||err)}b.disabled=false};
 $('sv_zipall').onclick=e=>{const ids=Object.keys(SVR).sort((a,c)=>(SVR[c].t||0)-(SVR[a].t||0));if(!ids.length){alert('ഒന്നുമില്ല.');return}svZip(ids,e.currentTarget)};
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')!=='#svc')qrStop('sv_vbox')}));
 }
