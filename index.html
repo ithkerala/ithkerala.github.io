@@ -260,12 +260,15 @@ body:not(.edit) .eb{display:none}
   <label>ഫോട്ടോ</label>
   <div class="phw"><span id="pv"></span><div class="pick"><button type="button" id="rmph" class="glink" style="margin:0 0 8px">✕ ഫോട്ടോ നീക്കുക</button><br><label class="pbtn" for="fphc" style="margin:0 6px 6px 0!important">📷 ക്യാമറ</label><label class="pbtn" for="fph" style="margin:0 0 6px!important">🖼 ഗാലറി</label><input type="file" id="fphc" accept="image/*" capture="environment" hidden><input type="file" id="fph" accept="image/*" hidden></div></div>
   <div id="pz" class="pz" contenteditable="true" aria-label="ഫോട്ടോ ഇവിടെ പേസ്റ്റ് ചെയ്യുക">അല്ലെങ്കിൽ: ഗാലറിയിൽ ഫോട്ടോ "Copy" ചെയ്ത് ഇവിടെ അമർത്തിപ്പിടിച്ച് "Paste" ചെയ്യുക</div>
-  <label for="fn">പേര് (മലയാളം)</label><input id="fn" required>
+  <label for="fn">പേര് (മാതൃഭാഷയിൽ)</label><input id="fn" required>
   <label for="fe">പേര് (English) — മറ്റ് ഭാഷകളിൽ ഇത് കാണിക്കും</label><input id="fe">
   <label for="fno" id="lno">മെമ്പർഷിപ്പ് നമ്പർ (ഒഴിച്ചിട്ടാൽ അടുത്ത നമ്പർ തനിയെ നൽകും)</label><input id="fno">
   <label for="frl" id="lrl">സ്ഥാനം (ഇംഗ്ലീഷിൽ — ഉദാ: Advisory Board Chair)</label><input id="frl">
   <label for="foc">തൊഴിൽ (ഒഴിച്ചിട്ടാൽ: Islamic Traditional Healing / ഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ)</label><input id="foc">
+  <label for="fhs">വീട്ടുപേര്</label><input id="fhs">
   <label for="fpl">സ്ഥലം / ജില്ല</label><input id="fpl">
+  <label for="fst">സംസ്ഥാനം</label><input id="fst">
+  <label for="fpn">പിൻകോഡ് (PIN)</label><input id="fpn" inputmode="numeric" maxlength="6">
   <label for="fpo">ഫോൺ (സൈറ്റിൽ എല്ലാവർക്കും കാണാം — വേണ്ടെങ്കിൽ ഒഴിവാക്കുക)</label><input id="fpo" type="tel">
   <label for="fd">മറ്റ് വിവരങ്ങൾ</label><textarea id="fd"></textarea>
   <div class="fq"><div id="fqr"></div><p>QR കോഡ് — പേര് എഴുതുമ്പോൾ തന്നെ ഇവിടെ വരും. സേവ് ചെയ്താൽ കാർഡിലും കാണാം.</p></div>
@@ -359,7 +362,7 @@ body:not(.edit) .jadmin{display:none}
   <form id="jf" class="jf" novalidate>
    <div class="jsec">അപേക്ഷകന്റെ വിവരങ്ങൾ</div>
    <div class="jrow">
-    <label class="f">പേര് (മലയാളം) *<input id="j_name" autocomplete="name"></label>
+    <label class="f">പേര് (മാതൃഭാഷയിൽ) *<input id="j_name" autocomplete="name"></label>
     <label class="f">Name (English) *<input id="j_nameEn"></label>
    </div>
    <div class="jrow">
@@ -371,7 +374,10 @@ body:not(.edit) .jadmin{display:none}
     <label class="f">പിൻകോഡ് (PIN) *<input id="j_pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
    </div>
    <label class="f">വിലാസം (പോസ്റ്റ് ഓഫീസ്, സ്ഥലം) *<textarea id="j_addr" rows="2"></textarea></label>
-   <label class="f">ജില്ല *<input id="j_dist"></label>
+   <div class="jrow">
+    <label class="f">ജില്ല *<input id="j_dist"></label>
+    <label class="f">സംസ്ഥാനം *<input id="j_state" autocomplete="address-level1"></label>
+   </div>
    <div class="jpick" data-jk="photo" data-max="700"><b>1. നിങ്ങളുടെ ഫോട്ടോ *</b><div class="jprev"></div>
     <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" accept="image/*" capture="user"></label><label class="mlink">🖼 ഗാലറി<input type="file" accept="image/*"></label></div></div>
    <div class="jpick" data-jk="pay" data-max="1100"><b>2. മെമ്പർഷിപ്പ് ഫീസ് ₹3000 അയച്ചതിന്റെ സ്ക്രീൻഷോട്ട് *</b><div class="jprev"></div>
@@ -783,7 +789,7 @@ let F=null,newBlob=null,delArm=false;
 function openF(id,role,p,isMem,roleEn,group){
  F={id,isMem,p,roleEn:roleEn||'Member',group:group||(p&&p.group)};newBlob=null;delArm=false;
  $('dt').textContent=(p?'എഡിറ്റ്: ':'ചേർക്കുക: ')+(role||'അംഗം');
- $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?.place||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
+ $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?.place||'';$('fhs').value=p?.house||'';$('fst').value=p?.state||'';$('fpn').value=p?.pin||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
  
  $('fph').value='';$('fphc').value='';$('pz').textContent=PZ0;$('ferr').textContent='';$('fdl').textContent='നീക്കം ചെയ്യുക';$('fdl').style.display=p?'':'none';
  const pv=$('pv');pv.innerHTML=PH;if(p?.photoId){const im=el('img');im.src=blobSrc(p.photoId);pv.textContent='';pv.append(im)}
@@ -813,6 +819,7 @@ fm.addEventListener('submit',async e=>{
   const id=F.id||('m'+Date.now());
   const rec={group:F.group||(F.isMem?'mem':'slot'),name:$('fn').value.trim(),nameEn:$('fe').value.trim(),place:$('fpl').value.trim(),phone:$('fpo').value.trim(),details:$('fd').value.trim(),photoId,t:F.p?.t||Date.now()};
   rec.no=$('fno').value.trim()||nextNo();
+  {const h=$('fhs').value.trim(),st=$('fst').value.trim(),pn=$('fpn').value.trim();if(h)rec.house=h;if(st)rec.state=st;if(pn)rec.pin=pn}
   {const o=$('foc').value.trim();if(o)rec.occ=o}
   if(rec.group==='adv'){const r=$('frl').value.trim();if(r)rec.role=r}else if(F.p&&F.p.role)rec.role=F.p.role;
   await db.doc('people/'+id).set(rec);
@@ -1078,12 +1085,12 @@ function vlogWatch(locked){if(locked){if(VUN){VUN();VUN=null}$('vlb').textConten
 /* ---- New membership applications (Firebase) ---- */
 const JP={photo:null,pay:null,refCard:null};
 let JV=null; /* referrer verification result */
-const JF=['j_name','j_nameEn','j_phone','j_house','j_addr','j_dist','j_pin','j_refName','j_refNo'];
+const JF=['j_name','j_nameEn','j_phone','j_house','j_addr','j_dist','j_state','j_pin','j_refName','j_refNo'];
 const jv=id=>$(id).value.trim();
 const normNo=v=>{v=String(v||'').toUpperCase().replace(/\s+/g,'');const d=v.replace(/\D/g,'');return d?'ITH-'+d.padStart(4,'0'):''};
 function jMissing(){
  const m=[];
- const lab={j_name:'പേര് (മലയാളം)',j_nameEn:'Name (English)',j_phone:'മൊബൈൽ നമ്പർ',j_house:'വീട്ടുപേര്',j_addr:'വിലാസം',j_dist:'ജില്ല',j_pin:'പിൻകോഡ്',j_refName:'പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ പേര്',j_refNo:'അംഗത്തിന്റെ മെമ്പർഷിപ്പ് നമ്പർ'};
+ const lab={j_name:'പേര് (മാതൃഭാഷയിൽ)',j_nameEn:'Name (English)',j_phone:'മൊബൈൽ നമ്പർ',j_house:'വീട്ടുപേര്',j_addr:'വിലാസം',j_dist:'ജില്ല',j_state:'സംസ്ഥാനം',j_pin:'പിൻകോഡ്',j_refName:'പരിചയപ്പെടുത്തിയ അംഗത്തിന്റെ പേര്',j_refNo:'അംഗത്തിന്റെ മെമ്പർഷിപ്പ് നമ്പർ'};
  JF.forEach(id=>{if(!jv(id))m.push(lab[id])});
  if(jv('j_phone')&&!/^\d{10}$/.test(jv('j_phone')))m.push('മൊബൈൽ നമ്പർ 10 അക്കം വേണം');
  if(jv('j_pin')&&!/^\d{6}$/.test(jv('j_pin')))m.push('പിൻകോഡ് 6 അക്കം വേണം');
@@ -1178,7 +1185,7 @@ $('jf').addEventListener('submit',async e=>{
  if(!window.FB||!FB.fs){msg.textContent='ഇപ്പോൾ അപേക്ഷ സ്വീകരിക്കാനാവില്ല. പിന്നീട് ശ്രമിക്കുക.';return}
  const btn=$('jsub');btn.disabled=true;msg.textContent='സമർപ്പിക്കുന്നു…';
  const t=Date.now(),id='a'+t.toString(36)+Math.random().toString(36).slice(2,7),phone=jv('j_phone');
- const rec={name:jv('j_name'),nameEn:jv('j_nameEn'),phone:phone,wa:jv('j_wa'),house:jv('j_house'),addr:jv('j_addr'),dist:jv('j_dist'),pin:jv('j_pin'),
+ const rec={name:jv('j_name'),nameEn:jv('j_nameEn'),phone:phone,wa:jv('j_wa'),house:jv('j_house'),addr:jv('j_addr'),dist:jv('j_dist'),state:jv('j_state'),pin:jv('j_pin'),
   refName:jv('j_refName'),refNo:JV.no,refId:JV.refId,refCard:JP.refCard,refCheck:JV.card||'none',photo:JP.photo,pay:JP.pay,fee:3000,status:'pending',t:t};
  if(JSON.stringify(rec).length>950000){msg.textContent='ചിത്രങ്ങൾ വളരെ വലുതാണ്. ചെറിയ ചിത്രങ്ങൾ എടുത്ത് വീണ്ടും ശ്രമിക്കുക.';btn.disabled=false;return}
  try{
@@ -1215,7 +1222,7 @@ function drawApps(){
   const rp=a.refId&&P[a.refId];
   const chk=a.refCheck==='ok'?'✓ അംഗം ഉണ്ട്, കാർഡ് QR ഒത്തു':a.refCheck==='noqr'?'✓ അംഗം ഉണ്ട് · ⚠ കാർഡ് QR വായിക്കാനായില്ല, നേരിട്ട് നോക്കുക':'—';
   const dl=el('dl');const row=(k,v)=>{if(!v)return;dl.append(el('dt',null,k),el('dd',null,v))};
-  row('മൊബൈൽ',a.phone);row('WhatsApp',a.wa);row('വീട്ടുപേര്',a.house);row('വിലാസം',[a.addr,a.dist,a.pin].filter(Boolean).join(', '));
+  row('മൊബൈൽ',a.phone);row('WhatsApp',a.wa);row('വീട്ടുപേര്',a.house);row('വിലാസം',[a.addr,a.dist,a.state,a.pin].filter(Boolean).join(', '));
   row('പരിചയപ്പെടുത്തിയത്',(a.refName||'')+' ('+(a.refNo||'')+')'+(rp?' — സൈറ്റിൽ: '+(rp.name||rp.nameEn||''):''));
   row('പരിശോധന',chk);row('ഫീസ്','₹'+(a.fee||3000));row('തീയതി',new Date(a.t).toLocaleString('en-IN'));
   if(a.reason)row('നിരസിച്ച കാരണം',a.reason);
@@ -1241,7 +1248,7 @@ async function jApprove(id,btn){
   const b=FB.fs.batch();
   b.set(FB.fs.doc('blobs/'+bid),{d:a.photo,t:t});
   b.set(FB.fs.doc('people/'+mid),{group:'mem',name:a.name,nameEn:a.nameEn,no:no,phone:a.phone,
-   place:[a.house,a.addr,a.dist,a.pin].filter(Boolean).join(', '),details:'',photoId:bid,approved:true,appId:id,t:t});
+   place:[a.house,a.addr,a.dist,a.state,a.pin].filter(Boolean).join(', '),house:a.house||'',pin:a.pin||'',state:a.state||'',details:'',photoId:bid,approved:true,appId:id,t:t});
   b.update(FB.fs.doc('applications/'+id),{status:'approved',no:no,memberId:mid});
   b.set(FB.fs.doc('status/'+a.phone),{status:'approved',no:no,member:mid,t:a.t,app:id});
   await b.commit();
