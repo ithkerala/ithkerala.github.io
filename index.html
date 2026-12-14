@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="15">
+<meta name="ith-ver" content="16">
 <script>
-(function(){var V='15';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='16';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,6 +44,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:
 @media(max-width:760px){header .wrap{gap:8px;padding-top:8px}.brand{font-size:14px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:10px}nav a{justify-content:center;white-space:normal;text-align:center;font-size:14px;padding:6px 6px;min-height:40px}}
 
 .mregnav[hidden]{display:none!important}
+.svcat{border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 10px}.svcat b{display:block;margin-bottom:6px}.svcat.ok{border-style:solid;background:rgba(201,151,58,.08)}.svcat .svcp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.svcat .svcp img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--gold)}
 .svthumbs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.svthumbs figure{position:relative;margin:0}.svthumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--gold);display:block}
 .svthumbs button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#8a1c1c;color:#fff;font-size:15px;cursor:pointer}
 #sv_note{width:100%;box-sizing:border-box;min-height:70px;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink)}
@@ -449,30 +450,14 @@ body:not(.edit) .jadmin{display:none}
    <input type="file" id="sv_gal" accept="image/*" hidden><input type="file" id="sv_camf" accept="image/*" capture="environment" hidden>
    <div id="sv_vbox" hidden style="margin:12px 0;text-align:center"><video id="sv_vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)"></video><p style="margin:6px 0">QR കോഡ് ക്യാമറയുടെ നടുവിൽ വരുന്ന രീതിയിൽ കാർഡ് പിടിക്കുക…</p><button class="mlink" id="sv_stop" type="button">✕ ക്യാമറ നിർത്തുക</button></div>
    <div id="sv_who"></div>
-   <div class="svnewbox">
-    <button class="mlink" id="sv_newbtn" type="button">🆕 പുതിയ അംഗം / കാർഡ് ഇല്ലാത്തവർ — വിവരങ്ങൾ ടൈപ്പ് ചെയ്ത് ചേർക്കുക</button>
-    <div id="sv_new" hidden class="jf" style="margin-top:12px">
-     <div class="jpick svpick" id="sv_nph"><b>ഫോട്ടോ *</b><div class="jprev" id="sv_nprev"></div>
-      <div class="jbtns"><label class="mlink" for="sv_nphc">📷 ക്യാമറ</label><label class="mlink" for="sv_nphg">🖼 ഗാലറി</label></div>
-      <input type="file" id="sv_nphc" accept="image/*" capture="user" hidden><input type="file" id="sv_nphg" accept="image/*" hidden></div>
-     <label class="f">പേര് *<input id="sv_nname" maxlength="100" autocomplete="name"></label>
-     <label class="f">വീട്ടുപേര് / അഡ്രസ് *<textarea id="sv_naddr" rows="2" maxlength="300"></textarea></label>
-     <div class="jrow">
-      <label class="f">സ്ഥലം *<input id="sv_nplace" maxlength="80"></label>
-      <label class="f">ജില്ല *<input id="sv_ndist" maxlength="60"></label>
-     </div>
-     <div class="jrow">
-      <label class="f">സംസ്ഥാനം *<input id="sv_nstate" maxlength="60"></label>
-      <label class="f">പിൻകോഡ് (PIN) *<input id="sv_npin" inputmode="numeric" maxlength="6"></label>
-     </div>
-     <label class="f">ഫോൺ നമ്പർ *<input id="sv_nphone" type="tel" inputmode="numeric" maxlength="10"></label>
-     <button class="mlink" id="sv_nok" type="button">✔ തുടരുക — രേഖകൾ ചേർക്കാൻ</button>
-     <p id="sv_nmsg"></p>
-    </div>
-   </div>
    <div id="sv_step2" hidden>
-    <h3 style="margin:16px 0 6px">2️⃣ നിങ്ങളുടെ രേഖകളുടെ ഫോട്ടോ</h3>
-    <div class="jbtns"><label class="mlink" for="sv_pcam">📷 ഫോട്ടോ എടുക്കുക</label><label class="mlink" for="sv_pgal">🖼 ഗാലറിയിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക</label></div>
+    <h3 style="margin:16px 0 6px">2️⃣ നിങ്ങളുടെ രേഖകൾ</h3>
+    <p class="mrw" style="margin:0 0 10px">താഴെയുള്ളവയെല്ലാം ഇഷ്ടമുള്ളവ മാത്രം (Optional) — ഉള്ള രേഖകൾ ക്യാമറ / ഗാലറി വഴി ചേർക്കുക.</p>
+    <div id="sv_cats"></div>
+    <label class="f">ചികിത്സാ സ്ഥാപനത്തിന്റെ പേര്<input id="sv_inst" maxlength="150"></label>
+    <label class="f">ചികിത്സ നടത്തുന്ന സ്ഥലത്തെ അഡ്രസ്<textarea id="sv_iaddr" rows="2" maxlength="400"></textarea></label>
+    <h4 style="margin:14px 0 6px">📎 മറ്റ് രേഖകൾ (ഉണ്ടെങ്കിൽ, 6 വരെ)</h4>
+    <div class="jbtns"><label class="mlink" for="sv_pcam">📷 ക്യാമറ</label><label class="mlink" for="sv_pgal">🖼 ഗാലറി</label></div>
     <input type="file" id="sv_pcam" accept="image/*" capture="environment" hidden><input type="file" id="sv_pgal" accept="image/*" multiple hidden>
     <div class="svthumbs" id="sv_thumbs"></div>
     <label>കുറിപ്പ് (ഇഷ്ടമെങ്കിൽ)<textarea id="sv_note" maxlength="500" placeholder="ഏത് രേഖ, ഏത് സേവനത്തിന് വേണ്ടി…"></textarea></label>
@@ -1481,7 +1466,7 @@ async function qrCam(vb,vid,fb,cb){qrStop(vb);try{mrStopCam()}catch(_){}
    if(t){qrStop(vb);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}cb(t);return}}
   setTimeout(tick,250)};tick()}
 let SV={id:null,imgs:[],nw:null,nph:null};
-function svWho(txt){const box=$('sv_who');box.textContent='';SV.id=null;SV.nw=null;$('sv_new').hidden=true;$('sv_step2').hidden=true;
+function svWho(txt){const box=$('sv_who');box.textContent='';SV.id=null;$('sv_step2').hidden=true;
  const r=idCheck(txt);
  if(!r.real){box.append(el('p','mrbad','🚫 വ്യാജ ഐഡി കാർഡ് — ഇത് സംഘടനയുടെ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല.'));if(r.id){box.append(el('p','mrw','ഈ നമ്പർ ('+r.no+') സൈറ്റിൽ ഉള്ളത് ഈ അംഗത്തിന്റേതാണ്:'),personCard(r.id,false))}return}
  box.append(el('p','mrok','✅ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ്'),personCard(r.id,true));SV.id=r.id;$('sv_step2').hidden=false;svCheck()}
@@ -1493,31 +1478,33 @@ async function svShrink(f){const u=URL.createObjectURL(f);try{const img=new Imag
  for(let i=0;i<6;i++){const s=Math.min(1,mx/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length<850000)return d;mx=Math.round(mx*0.8);q=Math.max(0.5,q-0.08)}
  return d}finally{URL.revokeObjectURL(u)}}
 function svDrawThumbs(){const b=$('sv_thumbs');b.textContent='';SV.imgs.forEach((d,i)=>{const f=el('figure'),im=el('img'),x=el('button',null,'✕');im.src=d;im.alt='';x.type='button';x.title='നീക്കുക';x.onclick=()=>{SV.imgs.splice(i,1);svDrawThumbs()};f.append(im,x);b.append(f)});svCheck()}
-function svCheck(){$('sv_save').disabled=!((SV.id||SV.nw)&&SV.imgs.length)}
-/* new member / no card: type the details */
-const SVNF=[['sv_nname','പേര്'],['sv_naddr','അഡ്രസ്'],['sv_nplace','സ്ഥലം'],['sv_ndist','ജില്ല'],['sv_nstate','സംസ്ഥാനം'],['sv_npin','പിൻകോഡ്'],['sv_nphone','ഫോൺ നമ്പർ']];
-$('sv_newbtn').onclick=()=>{const n=$('sv_new');n.hidden=!n.hidden;if(!n.hidden){qrStop('sv_vbox');$('sv_who').textContent='';SV.id=null;$('sv_step2').hidden=true;SV.nw=null;n.scrollIntoView({behavior:'smooth',block:'start'})}};
-['sv_nphc','sv_nphg'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const pv=$('sv_nprev');pv.textContent='ചിത്രം തയ്യാറാക്കുന്നു…';
- try{let d=await shrinkImg(f,800,0.75);if(d.length>380000)d=await shrinkImg(f,560,0.65);SV.nph=d;pv.textContent='';const im=el('img');im.src=d;im.alt='';pv.append(im);$('sv_nph').classList.add('ok')}
- catch(_){SV.nph=null;$('sv_nph').classList.remove('ok');pv.textContent='ഈ ചിത്രം എടുക്കാനായില്ല. മറ്റൊന്ന് ശ്രമിക്കുക.'}}));
-SVNF.forEach(([id])=>$(id).addEventListener('input',()=>{if(SV.nw){SV.nw=null;$('sv_step2').hidden=true;svCheck()}}));
-$('sv_nok').onclick=()=>{const m=$('sv_nmsg'),v=id=>($(id).value||'').trim();m.className='mrbad';
- const miss=SVNF.filter(([id])=>!v(id)).map(x=>x[1]);if(!SV.nph)miss.unshift('ഫോട്ടോ');
- if(miss.length){m.textContent='ഇനി ചേർക്കാനുള്ളത്: '+miss.join(', ');return}
- const ph=v('sv_nphone').replace(/\D/g,'');if(!/^\d{10}$/.test(ph)){m.textContent='ഫോൺ നമ്പർ 10 അക്കം ആയിരിക്കണം.';return}
- if(!/^\d{6}$/.test(v('sv_npin'))){m.textContent='പിൻകോഡ് 6 അക്കം ആയിരിക്കണം.';return}
- SV.id=null;SV.nw={name:v('sv_nname'),addr:v('sv_naddr'),place:v('sv_nplace'),dist:v('sv_ndist'),state:v('sv_nstate'),pin:v('sv_npin'),phone:ph,photo:SV.nph};
- m.className='mrok';m.textContent='✅ വിവരങ്ങൾ ശരിയാണ്. ഇനി താഴെ രേഖകളുടെ ഫോട്ടോ ചേർക്കുക.';$('sv_step2').hidden=false;svCheck();$('sv_step2').scrollIntoView({behavior:'smooth',block:'start'})};
+function svCheck(){const any=SV.imgs.length||Object.keys(SV.cat||{}).length||($('sv_inst').value||'').trim()||($('sv_iaddr').value||'').trim();$('sv_save').disabled=!(SV.id&&any)}
+/* document categories (all optional) */
+const SVC=[['photo','ഫോട്ടോ'],['aadhaar','ആധാർ കാർഡ്'],['letter','മെമ്പറുടെ കത്ത്'],['welfare','ക്ഷേമനിധി കാർഡ്'],['license','സ്ഥാപന ലൈസൻസ്'],['edu','ഭൗതിക വിദ്യാഭ്യാസ രേഖ'],['relig','മത വിദ്യാഭ്യാസ രേഖ']];
+const SVCF={photo:'photo',aadhaar:'aadhaar',letter:'member-letter',welfare:'welfare-card',license:'institution-license',edu:'education-certificate',relig:'religious-education-certificate',x:'document'};
+const SVCL=Object.fromEntries(SVC.concat([['x','മറ്റ് രേഖ']]));
+SV.cat={};
+(function(){const box=$('sv_cats');SVC.forEach(([k,l],i)=>{const d=el('div','svcat');d.id='svc_'+k;d.append(el('b',null,(i+1)+'. '+l));
+ const pv=el('div','svcp'),bt=el('div','jbtns');
+ const mk=(t,cap)=>{const lb=el('label','mlink',t),inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(cap)inp.setAttribute('capture','environment');inp.hidden=true;lb.append(inp);
+  inp.addEventListener('change',async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;pv.textContent='ചിത്രം തയ്യാറാക്കുന്നു…';try{SV.cat[k]=await svShrink(f)}catch(_){delete SV.cat[k]}draw()});return lb};
+ const draw=()=>{pv.textContent='';d.classList.toggle('ok',!!SV.cat[k]);if(SV.cat[k]){const im=el('img');im.src=SV.cat[k];im.alt=l;const x=el('button','mlink','✕ നീക്കുക');x.type='button';x.onclick=()=>{delete SV.cat[k];draw()};pv.append(im,x)}svCheck()};
+ bt.append(mk('📷 ക്യാമറ',true),mk('🖼 ഗാലറി',false));d.append(bt,pv);box.append(d)})})();
+function svReset(){SV.cat={};SV.imgs=[];document.querySelectorAll('#sv_cats .svcat').forEach(d=>{d.classList.remove('ok');d.querySelector('.svcp').textContent=''});$('sv_inst').value='';$('sv_iaddr').value='';$('sv_note').value='';svDrawThumbs()}
+['sv_inst','sv_iaddr'].forEach(id=>$(id).addEventListener('input',()=>svCheck()));
 
 ['sv_pcam','sv_pgal'].forEach(k=>$(k).addEventListener('change',async e=>{const fs=[...(e.target.files||[])];e.target.value='';const m=$('sv_msg');m.className='';
  for(const f of fs){if(SV.imgs.length>=6){m.className='mrwarn';m.textContent='ഒരു തവണ പരമാവധി 6 ഫോട്ടോ.';break}try{SV.imgs.push(await svShrink(f))}catch(_){m.className='mrbad';m.textContent='ഒരു ചിത്രം എടുക്കാനായില്ല.'}}svDrawThumbs()}));
-$('sv_save').onclick=async()=>{const m=$('sv_msg'),b=$('sv_save');if(!(SV.id||SV.nw)||!SV.imgs.length)return;if(!window.FB||!FB.fs){m.className='mrbad';m.textContent='Firebase ലഭ്യമല്ല.';return}
- b.disabled=true;m.className='mrwarn';m.textContent='സേവ് ചെയ്യുന്നു… (ഫോട്ടോകൾ അപ്‌ലോഡ് ആകുന്നു)';
- const sid='s'+Date.now()+Math.random().toString(36).slice(2,6),t=Date.now(),imgs=SV.imgs.slice();
- const note=($('sv_note').value||'').trim().slice(0,500);
- try{await FB.fs.doc('svc/'+sid).set(SV.nw?{t,note,n:imgs.length,ok:true,nw:SV.nw}:{p:SV.id,no:String(P[SV.id].no||''),t,note,n:imgs.length,ok:true});
-  for(let k=0;k<imgs.length;k++){m.textContent='ഫോട്ടോ '+(k+1)+' / '+imgs.length+' അപ്‌ലോഡ് ചെയ്യുന്നു…';await FB.fs.doc('svcimg/'+sid+'_'+k).set({s:sid,k,d:imgs[k],t})}
-  m.className='mrok';m.textContent='✅ സേവ് ആയി ('+imgs.length+' ഫോട്ടോ). വേറെ രേഖകൾ ഉണ്ടെങ്കിൽ ഇനിയും ചേർക്കാം.';SV.imgs=[];$('sv_note').value='';svDrawThumbs();
+$('sv_save').onclick=async()=>{const m=$('sv_msg'),b=$('sv_save');if(!SV.id)return;if(!window.FB||!FB.fs){m.className='mrbad';m.textContent='Firebase ലഭ്യമല്ല.';return}
+ const L=SVC.filter(([k])=>SV.cat[k]).map(([k])=>({c:k,d:SV.cat[k]})).concat(SV.imgs.map(d=>({c:'x',d})));
+ const inst=($('sv_inst').value||'').trim().slice(0,150),iaddr=($('sv_iaddr').value||'').trim().slice(0,400),note=($('sv_note').value||'').trim().slice(0,500);
+ if(!L.length&&!inst&&!iaddr){m.className='mrwarn';m.textContent='ഒരു രേഖയെങ്കിലും / വിവരമെങ്കിലും ചേർക്കുക.';return}
+ b.disabled=true;m.className='mrwarn';m.textContent='സേവ് ചെയ്യുന്നു…';
+ const sid='s'+Date.now()+Math.random().toString(36).slice(2,6),t=Date.now();
+ try{const rec={p:SV.id,no:String(P[SV.id].no||''),t,note,n:L.length,ok:true};if(inst)rec.inst=inst;if(iaddr)rec.iaddr=iaddr;
+  await FB.fs.doc('svc/'+sid).set(rec);
+  for(let k=0;k<L.length;k++){m.textContent='ഫോട്ടോ '+(k+1)+' / '+L.length+' അപ്‌ലോഡ് ചെയ്യുന്നു…';await FB.fs.doc('svcimg/'+sid+'_'+k).set({s:sid,k,d:L[k].d,t,c:L[k].c})}
+  m.className='mrok';m.textContent='✅ സേവ് ആയി'+(L.length?' ('+L.length+' ഫോട്ടോ)':'')+'. വേറെ രേഖകൾ ഉണ്ടെങ്കിൽ ഇനിയും ചേർക്കാം.';svReset();
  }catch(e){m.className='mrbad';m.textContent='സേവ് ചെയ്യാനായില്ല: '+(e&&e.message||e);b.disabled=false}};
 /* office side */
 let SVUN=null,SVR={};
@@ -1529,14 +1516,14 @@ function svDraw(){const box=$('sv_list');box.textContent='';const ids=Object.key
  ids.forEach(sid=>{const r=SVR[sid],c=el('div','svrec');c.append(el('div','mrd','🗓 '+mrTs(r.t)+' · 📷 '+(r.n||0)+' ഫോട്ടോ'));
   if(r.nw){const w=r.nw,nb=el('div','svnwc');nb.append(el('p','mrwarn','🆕 പുതിയ അംഗം / കാർഡ് ഇല്ല'));if(w.photo){const im=el('img');im.src=w.photo;im.alt='';im.style.cssText='max-width:120px;border-radius:8px;cursor:pointer';im.onclick=()=>zoom(w.photo);nb.append(im)}
    nb.append(el('p',null,'👤 '+(w.name||'')),el('p',null,'🏠 '+[w.addr,w.place,w.dist,w.state,w.pin].filter(Boolean).join(', ')),el('p',null,'📞 '+(w.phone||'')));c.append(nb)}
-  else c.append(P[r.p]?personCard(r.p,false):el('p',null,'അംഗം: '+(r.no||r.p)));if(r.note)c.append(el('p',null,'📝 '+r.note));
+  else c.append(P[r.p]?personCard(r.p,false):el('p',null,'അംഗം: '+(r.no||r.p)));if(r.inst)c.append(el('p',null,'🏥 സ്ഥാപനം: '+r.inst));if(r.iaddr)c.append(el('p',null,'📍 ചികിത്സാ സ്ഥലം: '+r.iaddr));if(r.note)c.append(el('p',null,'📝 '+r.note));
   const th=el('div','svthumbs'),bx=el('div','mrbx');
-  const sh=el('button','eb','👁 ഫോട്ടോകൾ കാണുക');sh.type='button';sh.onclick=async()=>{sh.disabled=true;th.textContent='വരുന്നു…';try{const L=await svImgs(sid);th.textContent='';L.forEach(d=>{const a=el('a');a.href=d;a.target='_blank';const im=el('img');im.src=d;im.alt='';const f=el('figure');a.append(im);f.append(a);th.append(f)})}catch(e){th.textContent='ആയില്ല: '+(e&&e.message||e)}sh.disabled=false};
+  const sh=el('button','eb','👁 ഫോട്ടോകൾ കാണുക');sh.type='button';sh.onclick=async()=>{sh.disabled=true;th.textContent='വരുന്നു…';try{const L=await svImgs(sid);th.textContent='';L.forEach(x=>{const a=el('a');a.href=x.d;a.target='_blank';const im=el('img');im.src=x.d;im.alt='';const f=el('figure');a.append(im);f.append(a,el('figcaption',null,SVCL[x.c]||SVCL.x));th.append(f)})}catch(e){th.textContent='ആയില്ല: '+(e&&e.message||e)}sh.disabled=false};
   const z=el('button','eb','⬇ രേഖകളുടെ ഫോട്ടോകൾ (ZIP)');z.type='button';z.onclick=()=>svZip([sid],z);
   const mp=el('button','eb','⬇ അംഗത്തിന്റെ ഫോട്ടോ');mp.type='button';mp.onclick=async()=>{mp.disabled=true;try{if(r.nw&&r.nw.photo){const d=await claude.use('downloads');await d.save({filename:'ITH new '+svSafe(r.nw.name)+'.jpg',data:new Blob([du8(r.nw.photo)],{type:'image/jpeg'})});mp.disabled=false;return}const p=P[r.p];if(!p||!p.photoId)throw new Error('ഫോട്ടോ ഇല്ല');const b=await svPhotoBytes(p.photoId);const d=await claude.use('downloads');await d.save({filename:'ITH '+(p.no||'')+' '+svSafe(p.nameEn||p.name||'member')+'.jpg',data:new Blob([b],{type:'image/jpeg'})})}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}mp.disabled=false};
   const del=el('button','eb','🗑 നീക്കുക');del.type='button';del.onclick=async()=>{if(!confirm('ഈ സേവന വിവരവും ഫോട്ടോകളും നീക്കണോ?'))return;del.disabled=true;try{const q=await FB.fs.collection('svcimg').where('s','==',sid).get(),bt=FB.fs.batch();q.docs.forEach(d=>bt.delete(FB.fs.doc('svcimg/'+d.id)));bt.delete(FB.fs.doc('svc/'+sid));await bt.commit()}catch(e){del.disabled=false;alert('ആയില്ല: '+(e&&e.message||e))}};
   bx.append(sh,z,mp,del);c.append(bx,th);box.append(c)})}
-async function svImgs(sid){const q=await FB.fs.collection('svcimg').where('s','==',sid).get();return q.docs.map(d=>d.data()).sort((a,b)=>(a.k||0)-(b.k||0)).map(x=>x.d)}
+async function svImgs(sid){const q=await FB.fs.collection('svcimg').where('s','==',sid).get();return q.docs.map(d=>d.data()).sort((a,b)=>(a.k||0)-(b.k||0)).map(x=>({d:x.d,c:x.c||'x'}))}
 function svSafe(x){return String(x||'').replace(/[^\p{L}\p{M}\p{N} ._-]+/gu,' ').replace(/\s+/g,' ').trim().slice(0,40)||'x'}
 function du8(d){const b=atob(String(d).split(',')[1]||''),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 async function svPhotoBytes(pid){let s=blobSrc(pid);if(/^data:image\/gif/.test(s)&&window.FB&&FB.fs){const d=await FB.fs.doc('blobs/'+pid).get();if(d.exists)s=d.data().d}
@@ -1551,15 +1538,16 @@ function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
   cd.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length}
  const cl=cd.reduce((a,b)=>a+b.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cl,true);z.setUint32(16,off,true);
  return new Blob([...parts,...cd,new Uint8Array(z.buffer)],{type:'application/zip'})}
-function svRows(ids){const rows=[['ക്രമം','തീയതി / സമയം','മെമ്പർഷിപ്പ് നമ്പർ','അംഗത്തിന്റെ പേര്','Name','സ്ഥാനം','ഫോൺ','ഫോട്ടോകളുടെ എണ്ണം','കുറിപ്പ്']];
- ids.forEach((sid,n)=>{const r=SVR[sid],p=P[r.p]||{},w=r.nw;rows.push(w?[n+1,mrTs(r.t),'പുതിയ അംഗം',w.name||'','',[w.addr,w.place,w.dist,w.state,w.pin].filter(Boolean).join(', '),w.phone||'',r.n||0,r.note||'']:[n+1,mrTs(r.t),r.no||p.no||'',p.name||'',p.nameEn||'',roleOf(r.p,'ml'),p.phone||'',r.n||0,r.note||''])});
+function svRows(ids){const rows=[['ക്രമം','തീയതി / സമയം','മെമ്പർഷിപ്പ് നമ്പർ','അംഗത്തിന്റെ പേര്','Name','സ്ഥാനം','ഫോൺ','ഫോട്ടോകളുടെ എണ്ണം','ചികിത്സാ സ്ഥാപനം','ചികിത്സാ സ്ഥലത്തെ അഡ്രസ്','കുറിപ്പ്']];
+ ids.forEach((sid,n)=>{const r=SVR[sid],p=P[r.p]||{},w=r.nw;rows.push(w?[n+1,mrTs(r.t),'പുതിയ അംഗം',w.name||'','',[w.addr,w.place,w.dist,w.state,w.pin].filter(Boolean).join(', '),w.phone||'',r.n||0,'','',r.note||'']:[n+1,mrTs(r.t),r.no||p.no||'',p.name||'',p.nameEn||'',roleOf(r.p,'ml'),p.phone||'',r.n||0,r.inst||'',r.iaddr||'',r.note||''])});
  return '﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
 function svStamp(t){const d=new Date(t||Date.now()),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes())}
 async function svZip(ids,btn){btn.disabled=true;const old=btn.textContent;
  try{const files=[{name:'list.csv',data:new TextEncoder().encode(svRows(ids))}],done={};
   for(let i=0;i<ids.length;i++){const sid=ids[i],r=SVR[sid],p=P[r.p]||{};btn.textContent='⏳ '+(i+1)+' / '+ids.length;
    const dir=svStamp(r.t)+' '+(r.nw?'NEW '+svSafe(r.nw.name):(r.no||p.no||'')+' '+svSafe(p.nameEn||p.name||r.p))+'/';
-   const L=await svImgs(sid);L.forEach((d,k)=>files.push({name:dir+'document-'+(k+1)+'.jpg',data:du8(d)}));
+   const L=await svImgs(sid),cn={};L.forEach(x=>{const b=SVCF[x.c]||'document';cn[b]=(cn[b]||0)+1;files.push({name:dir+b+(x.c==='x'||cn[b]>1?'-'+cn[b]:'')+'.jpg',data:du8(x.d)})});
+   if(r.inst||r.iaddr)files.push({name:dir+'institution.txt',data:new TextEncoder().encode('\ufeff'+['ചികിത്സാ സ്ഥാപനം: '+(r.inst||''),'ചികിത്സാ സ്ഥലത്തെ അഡ്രസ്: '+(r.iaddr||'')].join('\r\n'))});
    if(r.nw){if(r.nw.photo)files.push({name:dir+'member-photo.jpg',data:du8(r.nw.photo)});const w=r.nw;files.push({name:dir+'details.txt',data:new TextEncoder().encode('\ufeff'+['പേര്: '+w.name,'അഡ്രസ്: '+w.addr,'സ്ഥലം: '+w.place,'ജില്ല: '+w.dist,'സംസ്ഥാനം: '+w.state,'പിൻകോഡ്: '+w.pin,'ഫോൺ: '+w.phone].join('\r\n'))})}
    else if(p.photoId){try{const b=done[p.photoId]||(done[p.photoId]=await svPhotoBytes(p.photoId));files.push({name:dir+'member-photo.jpg',data:b})}catch(_){}}
    if(r.note)files.push({name:dir+'note.txt',data:new TextEncoder().encode(r.note)})}
