@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="16">
+<meta name="ith-ver" content="22">
 <script>
-(function(){var V='16';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='22';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,6 +24,7 @@ h1,h2,h3{font-family:"Noto Serif","Noto Serif Malayalam","Noto Naskh Arabic","No
 section{padding:64px 0}html{scroll-padding-top:72px}
 h2{font-size:clamp(26px,4vw,36px);color:light-dark(var(--g),#9fd3bb)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ctl .ctp{border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 10px}.ctl .ctp b{display:block}.ctl .ctp span{display:block;font-size:1.15em;margin:2px 0 6px;letter-spacing:.5px}.ctl .wa{background:#1f8b4c!important;color:#fff!important}.inbx input,.inbx textarea{width:100%;box-sizing:border-box}#in_s1{display:flex;gap:8px;flex-wrap:wrap}#in_s1 input{flex:1;min-width:180px}
 .vgate{max-width:460px;margin:24px auto;padding:22px;border:1px solid var(--gold);border-radius:14px;background:rgba(0,0,0,.18);text-align:center}
 .vgate h2{margin:0 0 8px}.vgate p{margin:6px 0}.vgate input{width:100%;box-sizing:border-box;min-height:48px;margin:12px 0 4px;padding:0 12px;font:inherit;font-size:20px;letter-spacing:1px;text-align:center;border-radius:8px;border:1px solid var(--gold);background:#0d1a14;color:#fff}
 .vgate .mlink{width:100%;justify-content:center;font-size:17px}.vgate small{opacity:.8}
@@ -317,7 +318,7 @@ body:not(.edit) .eb{display:none}
 .addr p{margin:0;color:#e3efe8}
 @media(max-width:760px){.addr{grid-template-columns:1fr}}
 .qrbox{margin:22px auto 0;max-width:340px;text-align:center;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}.qrbox small{display:block;font-weight:700;color:#1d5b2c;margin-bottom:8px}.qrbox img{width:100%;height:auto;border-radius:8px;display:block}.qrbox p{margin:8px 0 0;font-size:14px;color:#333}.qrmsg{min-height:1em}
-body:not(.edit) #official .offc{display:none}body.edit .offlock{display:none}.offimg{display:block;width:100%;max-width:520px;margin:0 auto 14px;border:1px solid #ccc;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+body:not(.edit):not(.bear) #official .offc{display:none}body.bear:not(.edit) #official .offc:not(.bearok){display:none}body.bear:not(.edit) .admonly{display:none}body:not(.edit):not(.ced) .canedit{display:none}body:not(.edit):not(.ced) .edonly{display:none}#official .offp:not(.on){display:none!important}body.edit .offauth,body.bear .offauth{display:none}body:not(.bear) .offbear,body.edit .offbear{display:none}.offmenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 16px}.offbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border:1px solid var(--gold);border-radius:14px;background:rgba(201,151,58,.12);color:inherit;font:inherit;font-size:1.6em;cursor:pointer}.offbtn span{font-size:.55em;font-weight:700}.offbtn.on{background:var(--gold);color:#10261c}.fcat{border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 12px}.fcat h4{margin:0 0 8px}.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-top:1px dashed rgba(201,151,58,.5)}.frow b{flex:1 1 100%;overflow-wrap:anywhere}.frow .mlink{font-size:.85em;padding:6px 10px}.fpend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fpend span{border:1px solid var(--gold);border-radius:8px;padding:4px 8px;font-size:.85em}.fpend button{margin-left:4px;border:0;background:#b3261e;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}.acsum{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.acsum div{flex:1;min-width:110px;border:1px solid var(--gold);border-radius:10px;padding:8px 10px}.acsum b{display:block;font-size:1.2em}.acform{border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 12px}.acform input,.acform select,.acform textarea{width:100%;box-sizing:border-box}.acin{color:#1f8b4c}.acout{color:#b3261e}.offimg{display:block;width:100%;max-width:520px;margin:0 auto 14px;border:1px solid #ccc;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .mlink{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;margin-top:8px;border-radius:8px;background:var(--gold);color:#1b1306;text-decoration:none;font:inherit;font-size:15px;font-weight:600;border:0;cursor:pointer}
 footer{background:#082b20;color:#b9cfc3;font-size:14px;padding:18px 0;text-align:center}
 </style>
@@ -483,38 +484,84 @@ body:not(.edit) .jadmin{display:none}
   <p id="vgm" class="status"></p>
  </div></div>
 </section>
+<section id="cgate" class="panel" data-tab="cgate">
+ <div class="wrap"><h2>🪪 മെമ്പർഷിപ്പ് കാർഡ് ചേർക്കുക</h2><div class="vgate">
+  <p>ഈ ഭാഗം സംഘടനയിലെ അംഗങ്ങൾക്ക് മാത്രമാണ്. നിങ്ങളുടെ മെമ്പർഷിപ്പ് (ഐഡി) കാർഡിലെ QR കോഡ് ക്യാമറ വഴി സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ കാർഡിന്റെ ഫോട്ടോ ഗാലറിയിൽ നിന്ന് ചേർക്കുക.</p>
+  <p><small>Members only — scan or upload your ITH membership card. ഒരിക്കൽ ചേർത്താൽ ഈ ഫോണിൽ വീണ്ടും ചോദിക്കില്ല.</small></p>
+  <div class="jbtns" style="justify-content:center"><button class="mlink" id="cg_cam" type="button">📷 ക്യാമറ</button><label class="mlink" for="cg_gal">🖼 ഗാലറി</label></div>
+  <input type="file" id="cg_gal" accept="image/*" hidden><input type="file" id="cg_camf" accept="image/*" capture="environment" hidden>
+  <div id="cg_vbox" hidden style="margin:12px 0;text-align:center"><video id="cg_vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)"></video><p style="margin:6px 0">QR കോഡ് ക്യാമറയുടെ നടുവിൽ വരുന്ന രീതിയിൽ കാർഡ് പിടിക്കുക.</p><button class="mlink" id="cg_stop" type="button">✕ നിർത്തുക</button></div>
+  <div id="cg_msg"></div>
+ </div></div>
+</section>
 <section id="official" class="panel" data-tab="official">
  <div class="wrap">
   <h2>🔒 ഒഫിഷ്യൽ പേജ് · Official Page</h2>
-  <button id="impbtn" class="eb" type="button">📥 പഴയ സൈറ്റിലെ വിവരങ്ങൾ ഇറക്കുക (ഒരിക്കൽ മാത്രം)</button><p id="impmsg" class="status"></p>
-  <div class="offc vlog"><h3 style="margin:8px 0">👥 സന്ദർശകർ · Visitors</h3><p id="vlc" class="status"></p><div id="vlb"></div></div>
-  <p class="offlock">🔒 ഈ പേജ് കാണാൻ മുകളിലെ "കോഡ് നൽകി തുറക്കുക" ബട്ടണിൽ അമർത്തി കോഡ് നൽകുക.</p>
-  <div class="offc">
-   <h3 style="margin:8px 0">ലെറ്റർ ഹെഡ് · Letterhead (A4)</h3>
-   <img src="letterhead.png?v=4" alt="ITH Letterhead" class="offimg">
-   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-    <button type="button" class="mlink" data-off="letterhead.pdf|ITH Letterhead.pdf|application/pdf">⬇ PDF ഡൗൺലോഡ് (പ്രിന്റിന്)</button>
-    <button type="button" class="mlink" data-off="letterhead.png|ITH Letterhead.png|image/png">⬇ ചിത്രം (PNG) ഡൗൺലോഡ്</button>
+  <div class="offauth vgate" style="max-width:520px">
+   <p><b>🔒 ഈ പേജ് തുറക്കാൻ</b></p>
+   <button class="mlink" id="of_code" type="button">🔑 കോഡ് നൽകി തുറക്കുക (ഓഫീസ്)</button>
+   <p style="margin:16px 0 6px"><b>💰 വരവ്-ചെലവ് / 📜 തീരുമാനങ്ങൾ — ക്യാബിനറ്റ് അംഗങ്ങൾക്ക്</b><br><small>ഐഡി കാർഡ് + ഫോൺ നമ്പർ + PIN. പ്രസിഡന്റ്, ജനറൽ സെക്രട്ടറി, ട്രഷറർ എന്നിവർക്ക് ചേർക്കാനും മാറ്റാനും; മറ്റ് ക്യാബിനറ്റ് അംഗങ്ങൾക്ക് കാണാൻ മാത്രം.</small></p>
+   <div class="jbtns" style="justify-content:center"><button class="mlink" id="of_cam" type="button">📷 ക്യാമറ</button><label class="mlink" for="of_gal">🖼 ഗാലറി</label></div>
+   <input type="file" id="of_gal" accept="image/*" hidden><input type="file" id="of_camf" accept="image/*" capture="environment" hidden>
+   <div id="of_vbox" hidden style="margin:12px 0;text-align:center"><video id="of_vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover;border:3px solid var(--gold)"></video><button class="mlink" id="of_stop" type="button">✕ നിർത്തുക</button></div>
+   <div id="of_who"></div>
+   <div id="of_pinb" hidden>
+    <input id="of_ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="നിങ്ങളുടെ ഫോൺ നമ്പർ" maxlength="16" style="max-width:240px;margin:4px 0">
+    <input id="of_pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="നിങ്ങളുടെ PIN" maxlength="20" style="max-width:240px;margin:4px 0">
+    <br><button class="mlink" id="of_go" type="button">തുറക്കുക</button></div>
+   <p id="of_msg" class="status"></p>
+  </div>
+  <div class="offbear vgate" style="max-width:520px">
+   <p id="ob_who"></p>
+   <div class="jbtns" style="justify-content:center"><button class="mlink" id="ob_pin" type="button">🔢 എന്റെ PIN മാറ്റുക</button><button class="mlink" id="ob_lock" type="button">🔒 ലോക്ക് ചെയ്യുക</button></div>
+   <div id="ob_pinb" hidden><input id="ob_new" type="password" inputmode="numeric" placeholder="പുതിയ PIN (കുറഞ്ഞത് 6 അക്കം)" maxlength="20" style="max-width:240px"> <button class="mlink" id="ob_save" type="button">സേവ്</button></div>
+   <p id="ob_msg" class="status"></p>
+  </div>
+  <div class="offc bearok offmenu" id="offmenu">
+   <button type="button" class="offbtn admonly" data-op="vis">👥<span>സന്ദർശകർ</span></button>
+   <button type="button" class="offbtn admonly" data-op="inb">📨<span>ലഭിച്ച സന്ദേശങ്ങൾ</span></button>
+   <button type="button" class="offbtn admonly" data-op="pdf">📄<span>PDF / രേഖകൾ</span></button>
+   <button type="button" class="offbtn" data-op="ac">💰<span>വരവ് - ചെലവ് കണക്ക്</span></button>
+   <button type="button" class="offbtn" data-op="dc">📜<span>സംഘടനാ തീരുമാനങ്ങൾ</span></button>
+   <button type="button" class="offbtn admonly" data-op="pin">🔢<span>ഭാരവാഹികളുടെ PIN</span></button>
+   <button type="button" class="offbtn admonly" data-op="imp">📥<span>പഴയ വിവരങ്ങൾ ഇറക്കുക</span></button>
+  </div>
+  <div class="offc offp" data-op="vis"><h3>👥 സന്ദർശകർ · Visitors</h3><p id="vlc" class="status"></p><div id="vlb"></div></div>
+  <div class="offc offp" data-op="inb"><h3>📨 സംഘടനയ്ക്ക് ലഭിച്ച സന്ദേശങ്ങൾ</h3><p id="inc" class="status"></p><button class="mlink" id="in_csv" type="button" style="margin-bottom:10px">⬇ സന്ദേശങ്ങളുടെ പട്ടിക (Excel/CSV)</button><div id="inb"></div></div>
+  <div class="offc offp" data-op="pin"><h3>🔢 ഭാരവാഹികളുടെ PIN ഉണ്ടാക്കുക</h3>
+   <p class="mrw">ഓരോ ഭാരവാഹിക്കും ഒരു രഹസ്യ PIN (കുറഞ്ഞത് 6 അക്കം) നൽകി "ഉണ്ടാക്കുക" അമർത്തുക. ആ PIN ആ ആളിന് മാത്രം നേരിട്ട് നൽകുക. അവർക്ക് പിന്നീട് സ്വയം മാറ്റാം.</p>
+   <div id="pin_list"></div>
+  </div>
+  <div class="offc offp" data-op="imp"><button id="impbtn" class="eb" type="button">📥 പഴയ സൈറ്റിലെ വിവരങ്ങൾ ഇറക്കുക (ഒരിക്കൽ മാത്രം)</button><p id="impmsg" class="status"></p></div>
+  <div class="offc offp" data-op="pdf"><h3>📄 PDF / രേഖകൾ</h3>
+   <p class="mrw">ഓരോ രേഖയിലും: 👁 തുറക്കുക · ⬇ ഡൗൺലോഡ് · 📤 അയക്കുക (ഷെയർ) · ✎ പേര് മാറ്റുക · 🗑 നീക്കുക. പുതിയ ഫയൽ ക്യാമറ / ഗാലറി / ഫയൽ വഴി ചേർക്കാം.</p>
+   <div id="pdf_cats"></div><p id="offmsg" class="status"></p>
+  </div>
+  <div class="offc bearok offp" data-op="ac"><h3>💰 വരവ് - ചെലവ് കണക്ക്</h3>
+   <div id="ac_sum" class="acsum"></div>
+   <div class="acform canedit">
+    <p id="ac_mode" class="mrw"></p>
+    <div class="jrow"><label class="f">തീയതി<input id="ac_d" type="date"></label><label class="f">ഇനം<select id="ac_k"><option value="in">➕ വരവ്</option><option value="out">➖ ചെലവ്</option></select></label></div>
+    <label class="f">തുക (₹)<input id="ac_amt" type="number" inputmode="decimal" min="0" step="0.01"></label>
+    <label class="f">വിവരണം<textarea id="ac_desc" rows="2" maxlength="500" placeholder="എന്തിന്, ആരിൽ നിന്ന് / ആർക്ക്…"></textarea></label>
+    <p style="margin:6px 0 2px"><b>രസീത് / ബിൽ / ഫയൽ (ഇഷ്ടമെങ്കിൽ)</b></p>
+    <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" data-fin="ac" accept="image/*" capture="environment" hidden></label><label class="mlink">🖼 ഗാലറി<input type="file" data-fin="ac" accept="image/*" multiple hidden></label><label class="mlink">📁 ഫയൽ / ഡൗൺലോഡ്സ്<input type="file" data-fin="ac" multiple hidden></label></div><div class="fpend" id="fp_ac"></div>
+    <button class="mlink" id="ac_save" type="button">💾 സേവ് ചെയ്യുക</button> <button class="mlink" id="ac_cancel" type="button" hidden>✕ മാറ്റം റദ്ദാക്കുക</button> <button class="mlink" id="ac_csv" type="button">⬇ Excel/CSV</button>
+    <p id="ac_msg" class="status"></p>
    </div>
-   <h3 style="margin:26px 0 8px">രസീത് · Receipt</h3>
-   <img src="receipt.png?v=4" alt="ITH Receipt" class="offimg">
-   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-    <button type="button" class="mlink" data-off="receipt.pdf|ITH Receipt.pdf|application/pdf">⬇ രസീത് PDF (15 × 10 cm)</button>
-    <button type="button" class="mlink" data-off="receipt.png|ITH Receipt.png|image/png">⬇ രസീത് PNG</button>
+   <div id="ac_list"></div>
+  </div>
+  <div class="offc bearok offp" data-op="dc"><h3>📜 സംഘടനാ തീരുമാനങ്ങൾ</h3>
+   <div class="acform canedit">
+    <p id="dc_mode" class="mrw"></p>
+    <div class="jrow"><label class="f">തീയതി<input id="dc_d" type="date"></label><label class="f">യോഗം<input id="dc_mtg" maxlength="120" placeholder="ഉദാ: എക്സിക്യൂട്ടീവ് യോഗം"></label></div>
+    <label class="f">തീരുമാനം<textarea id="dc_text" rows="4" maxlength="3000"></textarea></label>
+    <p style="margin:6px 0 2px"><b>മിനിറ്റ്സ് / ഫയൽ (ഇഷ്ടമെങ്കിൽ)</b></p>
+    <div class="jbtns"><label class="mlink">📷 ക്യാമറ<input type="file" data-fin="dc" accept="image/*" capture="environment" hidden></label><label class="mlink">🖼 ഗാലറി<input type="file" data-fin="dc" accept="image/*" multiple hidden></label><label class="mlink">📁 ഫയൽ / ഡൗൺലോഡ്സ്<input type="file" data-fin="dc" multiple hidden></label></div><div class="fpend" id="fp_dc"></div>
+    <button class="mlink" id="dc_save" type="button">💾 സേവ് ചെയ്യുക</button> <button class="mlink" id="dc_cancel" type="button" hidden>✕ മാറ്റം റദ്ദാക്കുക</button> <button class="mlink" id="dc_csv" type="button">⬇ Excel/CSV</button>
+    <p id="dc_msg" class="status"></p>
    </div>
-   <h3 style="margin:26px 0 8px">വൗച്ചർ · Payment Voucher</h3>
-   <img src="voucher.png?v=3" alt="ITH Payment Voucher" class="offimg">
-   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-    <button type="button" class="mlink" data-off="voucher.pdf|ITH Voucher.pdf|application/pdf">⬇ വൗച്ചർ PDF (20 × 15 cm)</button>
-    <button type="button" class="mlink" data-off="voucher.png|ITH Voucher.png|image/png">⬇ വൗച്ചർ PNG</button>
-   </div>
-   <h3 style="margin:26px 0 8px">എംബ്ലം · Emblem</h3>
-   <img src="emblem.webp?v=5" alt="ITH Emblem" style="display:block;width:200px;max-width:60%;margin:0 auto 14px">
-   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
-    <button type="button" class="mlink" data-off="emblem.pdf|ITH Emblem.pdf|application/pdf">⬇ എംബ്ലം PDF ഡൗൺലോഡ്</button>
-    <button type="button" class="mlink" data-off="emblem.png|ITH Emblem.png|image/png">⬇ എംബ്ലം PNG (പശ്ചാത്തലമില്ലാതെ)</button>
-   </div>
-   <p id="offmsg" class="qrmsg" style="text-align:center"></p>
+   <div id="dc_list"></div>
   </div>
  </div>
 </section>
@@ -528,6 +575,24 @@ body:not(.edit) .jadmin{display:none}
    <div><small data-k="lr"></small><p data-k="kerala"></p></div>
    <div><small data-k="lw"></small><p data-k="web" style="overflow-wrap:anywhere"></p></div>
    <div><small data-k="lm"></small><p style="overflow-wrap:anywhere"><span data-k="mail"></span></p><a id="mailbtn" class="mlink">✉ <span data-k="lm2"></span></a> <button type="button" id="mailcp" class="mlink">⧉</button></div>
+  </div>
+  <div class="ctl">
+   <h3 style="color:#f3dfb4;margin:18px 0 10px">📞 ഫോൺ / WhatsApp വഴി ബന്ധപ്പെടുക</h3>
+   <div class="ctp"><b>അഡ്വക്കേറ്റ്</b><span>95673 93617</span><div class="jbtns"><a class="mlink" href="tel:+919567393617">📞 വിളിക്കുക</a><a class="mlink wa" href="https://wa.me/919567393617" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+   <div class="ctp"><b>പ്രസിഡന്റ്</b><span>92079 09760</span><div class="jbtns"><a class="mlink" href="tel:+919207909760">📞 വിളിക്കുക</a><a class="mlink wa" href="https://wa.me/919207909760" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+   <div class="ctp"><b>ജനറൽ സെക്രട്ടറി</b><span>98474 35412</span><div class="jbtns"><a class="mlink" href="tel:+919847435412">📞 വിളിക്കുക</a><a class="mlink wa" href="https://wa.me/919847435412" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>
+  </div>
+  <div class="inbx">
+   <h3 style="color:#f3dfb4;margin:22px 0 8px">✉ സംഘടനയ്ക്ക് സന്ദേശം അയക്കുക</h3>
+   <p style="margin:0 0 8px">അംഗങ്ങൾക്കും അല്ലാത്തവർക്കും സന്ദേശം അയക്കാം. ആദ്യം ഈ ഫോണിന്റെ മൊബൈൽ നമ്പർ നൽകി തുറക്കുക.</p>
+   <div id="in_s1"><input id="in_ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="ഈ ഫോണിന്റെ 10 അക്ക നമ്പർ" maxlength="16"> <button class="mlink" id="in_open" type="button">തുറക്കുക</button></div>
+   <div id="in_s2" hidden>
+    <p class="mrw" id="in_who"></p>
+    <label class="f">നിങ്ങളുടെ പേര് *<input id="in_name" maxlength="100" autocomplete="name"></label>
+    <label class="f">സന്ദേശം *<textarea id="in_msg" rows="4" maxlength="2000"></textarea></label>
+    <button class="mlink" id="in_send" type="button">📨 സന്ദേശം അയക്കുക</button>
+   </div>
+   <p id="in_m" class="status"></p>
   </div>
   <div class="qrbox">
    <small>WEBSITE QR CODE · വെബ്സൈറ്റ് QR കോഡ്</small>
@@ -562,7 +627,6 @@ body:not(.edit) .jadmin{display:none}
  <form class="dlg" id="gfm">
   <h4 id="gdt"></h4>
   <div id="gfields"></div>
-  <p class="hint">Claude ആപ്പിനുള്ളിൽ ഫയൽ തിരഞ്ഞെടുക്കാൻ കഴിഞ്ഞില്ലെങ്കിൽ, ഫോണിലെ Chrome-ൽ സൈറ്റ് തുറന്ന് ചേർക്കുക.</p>
   <p class="err" id="gerr"></p>
   <div class="acts"><button class="sv" type="submit" id="gsv">സേവ് ചെയ്യുക</button><button type="button" id="gcn">റദ്ദാക്കുക</button><button type="button" class="dl" id="gdl">നീക്കം ചെയ്യുക</button></div>
  </form>
@@ -887,7 +951,7 @@ $('trs').onclick=async()=>{
 const FEEDS={
  events:{add:'പരിപാടി',f:[['title','പരിപാടിയുടെ പേര്','i'],['date','തീയതി','date'],['place','സ്ഥലം','i'],['body','വിവരങ്ങൾ','t'],['photos','ഫോട്ടോകൾ (ഒന്നിലധികം തിരഞ്ഞെടുക്കാം)','photos']]},
  notices:{add:'നോട്ടീസ്',f:[['title','തലക്കെട്ട്','i'],['date','തീയതി','date'],['body','നോട്ടീസ്','t'],['file','നോട്ടീസിന്റെ ചിത്രം അല്ലെങ്കിൽ PDF','file']]},
- messages:{add:'സന്ദേശം',f:[['title','വിഷയം','i'],['date','തീയതി','date'],['body','സന്ദേശം','t']]},
+ messages:{add:'സന്ദേശം',f:[['title','വിഷയം','i'],['date','തീയതി','date'],['body','സന്ദേശം','t'],['photos','ഫോട്ടോകൾ (ഇഷ്ടമെങ്കിൽ, ഒന്നിലധികം)','photos']]},
  meetings:{add:'മീറ്റിംഗ്',f:[['title','മീറ്റിംഗിന്റെ പേര്','i'],['when','തീയതിയും സമയവും','dt'],['link','മീറ്റിംഗ് ലിങ്ക് (Google Meet / Zoom — https:// ൽ തുടങ്ങണം)','url'],['body','വിവരങ്ങൾ (അജണ്ട, ID, പാസ്‌വേഡ് മുതലായവ)','t']]}};
 const FD={events:{},notices:{},messages:{},meetings:{}},FL={};let lastNew='';
 const jitsi=()=>{const a=new Uint8Array(8);crypto.getRandomValues(a);return 'https://meet.jit.si/ITHA-Meeting-'+[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,12)};
@@ -906,7 +970,7 @@ function drawFeed(k){
  else items.sort((a,b)=>String(b[1].date||'').localeCompare(String(a[1].date||''))||(b[1].t||0)-(a[1].t||0));
  items.forEach(it=>{const [id,v]=it,d=el('article','item'+(id===lastNew?' new':''));d.id='it-'+id;
   if(k==='meetings')d.append(el('span','badge'+(it.up?'':' old'),it.up?t.up:t.past));
-  if(k==='events'&&v.photos&&v.photos.length){const g=el('div','pics');v.photos.forEach(pid=>{const im=el('img');im.src=blob(pid);im.alt='';im.loading='lazy';im.onclick=()=>zoom(im.src);g.append(im)});d.append(g)}
+  if((k==='events'||k==='messages')&&v.photos&&v.photos.length){const g=el('div','pics');v.photos.forEach(pid=>{const im=el('img');im.src=blob(pid);im.alt='';im.loading='lazy';im.onclick=()=>zoom(im.src);g.append(im)});d.append(g)}
   d.append(el('h4',null,v.title||''));
   const meta=[k==='meetings'?fdt(v.when):fdt(v.date),v.place].filter(Boolean).join(' · ');if(meta)d.append(el('div','meta',meta));
   if(v.body)d.append(el('p','txt',v.body));
@@ -933,7 +997,9 @@ function openG(k,id){
  $('gdt').textContent=(rec?'എഡിറ്റ്: ':'ചേർക്കുക: ')+FEEDS[k].add;
  const box=$('gfields');box.textContent='';
  FEEDS[k].f.forEach(([f,lab,ty])=>{const l=el('label',null,lab);box.append(l);
-  if(ty==='photos'||ty==='file'){const w=el('div','gpics');w.id='gp-'+f;const inp=el('input');inp.type='file';inp.id='gf-'+f;if(ty==='photos'){inp.multiple=true;inp.accept='image/*'}else inp.accept='image/*,application/pdf,.pdf';inp.onchange=()=>gAdd(ty,[...inp.files]);l.htmlFor=inp.id;box.append(w,inp)}
+  if(ty==='photos'||ty==='file'){const w=el('div','gpics');w.id='gp-'+f;const bt=el('div','jbtns');
+   const mk=(txt,acc,cap,multi)=>{const lb=el('label','mlink',txt),inp=document.createElement('input');inp.type='file';inp.accept=acc;if(cap)inp.setAttribute('capture','environment');if(multi)inp.multiple=true;inp.onchange=()=>{const fs=[...inp.files];inp.value='';gAdd(ty,fs)};lb.append(inp);return lb};
+   bt.append(mk('📷 ക്യാമറ','image/*',true,false),mk('🖼 ഗാലറി','image/*',false,ty==='photos'));if(ty==='file')bt.append(mk('📄 PDF ഫയൽ','application/pdf,.pdf',false,false));box.append(bt,w)}
   else{const inp=el(ty==='t'?'textarea':'input');inp.id='gf-'+f;l.htmlFor=inp.id;if(ty==='date')inp.type='date';if(ty==='dt')inp.type='datetime-local';if(ty==='url'){inp.type='url';inp.placeholder='https://';inp.value=rec&&rec[f]||'';const gb=el('button','glink','🎥 പുതിയ മീറ്റിംഗ് ലിങ്ക് ഉണ്ടാക്കുക (Jitsi)');gb.type='button';gb.onclick=()=>{inp.value=jitsi()};box.append(inp,gb);return}if(ty==='t')inp.style.minHeight='140px';inp.value=rec&&rec[f]||(ty==='date'?today():'');box.append(inp)}});
  gPics();$('gerr').textContent='';$('gdl').style.display=rec?'':'none';$('gdl').textContent='നീക്കം ചെയ്യുക';$('gov').classList.add('on');
 }
@@ -1064,14 +1130,17 @@ $('codef').addEventListener('submit',async e=>{e.preventDefault();const c=$('cod
 })();
 let start='ml';
 try{const s=localStorage.getItem('itha-lang');if(s&&T[s])start=s}catch(e){}
-const TABS=['vgate','mreg','svc','about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
+const TABS=['vgate','cgate','mreg','svc','about','aims','team','advisory','members','events','notices','messages','meetings','contact','official','join'];
 document.body.classList.add('tabbed');
-const GATED=['team','advisory','members','events','notices','messages','meetings','join','mreg','svc'];let VGT=null;
+const GATED=['team','advisory','members','join'];let VGT=null;
+const CGATED=['events','notices','messages','meetings','mreg','svc'];
+function vCard(){try{const c=JSON.parse(localStorage.getItem('ith-vcard')||'null');return c&&c.id?c:null}catch(e){return null}}
 function vPhone(){try{return localStorage.getItem('ith-vphone')||''}catch(e){return ''}}
-function vLog(p,tab){try{if(!window.FB||!FB.fs)return;let k='ith-vlog-'+new Date().toDateString();if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');FB.fs.collection('visits').add({p:p,t:Date.now(),tab:String(tab).slice(0,19),ua:String(navigator.userAgent||'').slice(0,190)}).catch(()=>{})}catch(e){}}
+function vLog(p,tab){try{if(!window.FB||!FB.fs)return;let k='ith-vlog-'+new Date().toDateString()+'-'+tab;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');FB.fs.collection('visits').add({p:p,t:Date.now(),tab:String(tab).slice(0,19),ua:String(navigator.userAgent||'').slice(0,190)}).catch(()=>{})}catch(e){}}
 function showTab(t,jump){
  if(!TABS.includes(t))t='about';
  if(GATED.includes(t)&&!document.body.classList.contains('edit')){const p=vPhone();if(!p){VGT=t;t='vgate'}else vLog(p,t)}
+ else if(CGATED.includes(t)&&!document.body.classList.contains('edit')){const c=vCard();if(!c){VGT=t;t='cgate'}else{const ph=String(c.ph||vPhone()||'');if(/^[6-9][0-9]{9}$/.test(ph))vLog(ph,t)}}
  {const sec=document.getElementById(t),h=sec.querySelector('h2'),bar=document.querySelector('.bar');if(h&&bar&&bar.previousElementSibling!==h)h.after(bar)}
  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('show',x.dataset.tab===t));
  document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1087,18 +1156,199 @@ $('vgf').addEventListener('submit',e=>{e.preventDefault();let v=($('vgp').value|
  if(!/^[6-9][0-9]{9}$/.test(v)){$('vgm').textContent='ഈ ഫോണിന്റെ ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.';return}
  try{localStorage.setItem('ith-vphone',v)}catch(_){}$('vgm').textContent='';const t=VGT||'members';VGT=null;try{history.replaceState(null,'','#'+t)}catch(_){}showTab(t,true);
  try{const jp=$('j_phone');if(jp&&!jp.value)jp.value=v}catch(_){}});
+/* member card gate */
+function cgDone(txt){const m=$('cg_msg');m.textContent='';const r=idCheck(txt);
+ if(!r.real){m.append(el('p','mrbad','🚫 ഇത് സംഘടനയുടെ യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല. നിങ്ങളുടെ ITH കാർഡിലെ QR സ്കാൻ ചെയ്യുക.'));return}
+ const p=P[r.id]||{},ph=String(p.phone||'').replace(/\D/g,'').slice(-10);
+ try{localStorage.setItem('ith-vcard',JSON.stringify({id:r.id,no:p.no||'',ph:/^[6-9][0-9]{9}$/.test(ph)?ph:''}))}catch(_){}
+ m.append(el('p','mrok','✅ സ്വാഗതം, '+(p.name||p.nameEn||'')+' ('+(p.no||'')+')'));
+ const t=VGT||'events';VGT=null;setTimeout(()=>{try{history.replaceState(null,'','#'+t)}catch(_){}showTab(t,true);m.textContent=''},700)}
+$('cg_cam').onclick=()=>qrCam('cg_vbox','cg_vid','cg_camf',cgDone);$('cg_stop').onclick=()=>qrStop('cg_vbox');
+['cg_gal','cg_camf'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;qrStop('cg_vbox');const m=$('cg_msg');m.textContent='QR കോഡ് വായിക്കുന്നു…';const u=URL.createObjectURL(f);let t=null;try{t=await readQR(u)}catch(_){}URL.revokeObjectURL(u);
+ if(!t){m.textContent='';m.append(el('p','mrbad','❌ ഈ ചിത്രത്തിൽ QR കോഡ് കണ്ടെത്താനായില്ല. കാർഡിലെ QR വ്യക്തമായി കാണുന്ന ചിത്രം എടുക്കുക.'));return}cgDone(t)}));
+/* messages to the organisation (inbox) */
+function inPh(v){v=String(v||'').replace(/\D/g,'');if(v.length>10&&v.startsWith('91'))v=v.slice(2);if(v.length>10&&v.startsWith('0'))v=v.slice(1);return v}
+if(vPhone())$('in_ph').value=vPhone();
+$('in_open').onclick=()=>{const v=inPh($('in_ph').value),m=$('in_m');m.className='status';
+ if(!/^[6-9][0-9]{9}$/.test(v)){m.className='status mrbad';m.textContent='ഈ ഫോണിന്റെ ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.';return}
+ try{localStorage.setItem('ith-vphone',v)}catch(_){}m.textContent='';$('in_s1').hidden=true;$('in_s2').hidden=false;$('in_who').textContent='📱 '+v+' എന്ന നമ്പറിൽ നിന്ന്';
+ try{const c=vCard();if(c&&P[c.id]&&!$('in_name').value)$('in_name').value=P[c.id].name||P[c.id].nameEn||''}catch(_){}};
+$('in_send').onclick=async()=>{const m=$('in_m'),b=$('in_send'),p=inPh($('in_ph').value),name=($('in_name').value||'').trim(),msg=($('in_msg').value||'').trim();m.className='status mrbad';
+ if(!name){m.textContent='നിങ്ങളുടെ പേര് നൽകുക.';return}if(!msg){m.textContent='സന്ദേശം എഴുതുക.';return}
+ if(!window.FB||!FB.fs){m.textContent='ഇപ്പോൾ അയക്കാനാവുന്നില്ല. ഇന്റർനെറ്റ് പരിശോധിക്കുക.';return}
+ b.disabled=true;m.className='status';m.textContent='അയക്കുന്നു…';
+ try{await FB.fs.collection('inbox').add({p,name:name.slice(0,100),msg:msg.slice(0,2000),t:Date.now()});m.className='status mrok';m.textContent='✅ സന്ദേശം അയച്ചു. നന്ദി!';$('in_msg').value=''}
+ catch(e){m.className='status mrbad';m.textContent='അയക്കാനായില്ല: '+(e&&e.message||e)}b.disabled=false};
+let INUN=null,INR=[];
+function inWatch(locked){if(locked){if(INUN){INUN();INUN=null}INR=[];$('inb').textContent='';$('inc').textContent='';return}
+ if(!window.FB||!FB.fs||INUN)return;
+ INUN=FB.fs.collection('inbox').orderBy('t','desc').limit(500).onSnapshot(s=>{INR=s.docs.map(d=>Object.assign({id:d.id},d.data()));const box=$('inb');box.textContent='';
+  $('inc').textContent=INR.length?INR.length+' സന്ദേശങ്ങൾ (പുതിയത് മുകളിൽ)':'ഇതുവരെ സന്ദേശങ്ങളൊന്നും ഇല്ല.';
+  const nm={};try{for(const id in P){const ph=String((P[id]&&P[id].phone)||'').replace(/\D/g,'').slice(-10);if(ph)nm[ph]=(P[id].no?P[id].no+' ':'')+(P[id].name||P[id].nameEn||'')}}catch(_){}
+  INR.forEach(r=>{const c=el('div','svrec');c.append(el('div','mrd','🗓 '+mrTs(r.t)+(nm[r.p]?' · 🪪 അംഗം: '+nm[r.p]:' · അംഗമല്ല / കാർഡ് ഇല്ല')));
+   c.append(el('p',null,'👤 '+(r.name||'')+' · 📱 '+(r.p||'')),el('p','txt',r.msg||''));
+   const bx=el('div','jbtns'),a1=el('a','mlink','📞 വിളിക്കുക'),a2=el('a','mlink','💬 WhatsApp');a1.href='tel:+91'+r.p;a2.href='https://wa.me/91'+r.p;a2.target='_blank';a2.rel='noopener';
+   const del=el('button','mlink','🗑 നീക്കുക');del.type='button';del.onclick=async()=>{if(!confirm('ഈ സന്ദേശം നീക്കണോ?'))return;try{await FB.fs.doc('inbox/'+r.id).delete()}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}};
+   bx.append(a1,a2,del);c.append(bx);box.append(c)})},e=>{$('inc').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)})}
+$('in_csv').onclick=async e=>{const b=e.currentTarget;if(!INR.length){alert('സന്ദേശങ്ങൾ ഒന്നുമില്ല.');return}b.disabled=true;
+ try{const rows=[['ക്രമം','തീയതി / സമയം','പേര്','മൊബൈൽ','സന്ദേശം']].concat(INR.map((r,i)=>[i+1,mrTs(r.t),r.name||'',r.p||'',r.msg||'']));
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const d=await claude.use('downloads');await d.save({filename:'ITH Messages '+svStamp()+'.csv',data:new Blob([csv],{type:'text/csv;charset=utf-8'})})}catch(err){alert(err&&err.message||err)}b.disabled=false};
+/* ---- cabinet login: ID card + phone + PIN ---- */
+const BEAR=['pres','vp1','vp2','vp3','sec','js1','js2','js3','tre'],EDS=['pres','sec','tre'];
+function bearMail(id){return 'ith-'+id+'@ithkerala.org'}
+let OB={id:null},BEARON=false,OFFOP=null;
+function isAdm(){return document.body.classList.contains('edit')}
+function canEd(){return isAdm()||(BEARON&&EDS.includes(OB.id))}
+function offWho(){if(!isAdm()&&BEARON&&OB.id&&P[OB.id])return (P[OB.id].name||P[OB.id].nameEn||'')+' ('+roleOf(OB.id,'ml')+')';return 'ഓഫീസ്'}
+function offOpen(op){OFFOP=op;document.querySelectorAll('#official .offp').forEach(x=>x.classList.toggle('on',x.dataset.op===op));document.querySelectorAll('#offmenu .offbtn').forEach(b=>b.classList.toggle('on',b.dataset.op===op));
+ if(op){const t=document.querySelector('#official .offp[data-op="'+op+'"]');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),50)}}
+document.querySelectorAll('#offmenu .offbtn').forEach(b=>b.onclick=()=>offOpen(OFFOP===b.dataset.op?null:b.dataset.op));
+function bearUI(){const on=BEARON&&!isAdm();document.body.classList.toggle('bear',on);document.body.classList.toggle('ced',canEd());
+ if(on){const p=P[OB.id]||{};$('ob_who').textContent='🪪 '+(p.name||p.nameEn||'')+' — '+roleOf(OB.id,'ml')+(EDS.includes(OB.id)?' · ചേർക്കാനും മാറ്റാനും കഴിയും':' · കാണാൻ മാത്രം')}
+ const any=on||isAdm();offWatch(!any);pdfWatch(!isAdm());
+ ['ac_mode','dc_mode'].forEach(k=>$(k).textContent=canEd()?'✍ '+offWho()+' ആയി ചേർക്കുന്നു':'');
+ if(!any||(on&&OFFOP&&!['ac','dc'].includes(OFFOP)))offOpen(null);
+ try{acDraw();dcDraw()}catch(_){}try{if(isAdm())pinDraw()}catch(_){}}
+function ofCard(txt){const w=$('of_who'),m=$('of_msg');w.textContent='';m.textContent='';$('of_pinb').hidden=true;OB.id=null;const r=idCheck(txt);
+ if(!r.real){w.append(el('p','mrbad','🚫 യഥാർത്ഥ മെമ്പർഷിപ്പ് കാർഡ് അല്ല.'));return}
+ if(!BEAR.includes(r.id)){w.append(el('p','mrbad','⛔ '+((P[r.id]||{}).name||'')+' — ഈ ഭാഗം ക്യാബിനറ്റ് അംഗങ്ങൾക്ക് മാത്രം.'));return}
+ OB.id=r.id;w.append(el('p','mrok','✅ '+(P[r.id].name||P[r.id].nameEn||'')+' — '+roleOf(r.id,'ml')));$('of_pinb').hidden=false;$('of_ph').value='';$('of_pin').value='';$('of_ph').focus()}
+$('of_code').onclick=()=>{const b=$('editbtn');b.scrollIntoView({behavior:'smooth',block:'center'});if($('codef').hidden)b.click()};
+$('of_cam').onclick=()=>qrCam('of_vbox','of_vid','of_camf',ofCard);$('of_stop').onclick=()=>qrStop('of_vbox');
+['of_gal','of_camf'].forEach(k=>$(k).addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;qrStop('of_vbox');$('of_msg').textContent='QR കോഡ് വായിക്കുന്നു…';const u=URL.createObjectURL(f);let t=null;try{t=await readQR(u)}catch(_){}URL.revokeObjectURL(u);$('of_msg').textContent='';
+ if(!t){$('of_who').textContent='';$('of_who').append(el('p','mrbad','❌ QR കോഡ് കണ്ടെത്താനായില്ല.'));return}ofCard(t)}));
+$('of_go').onclick=async()=>{const m=$('of_msg'),pin=($('of_pin').value||'').trim(),ph=inPh($('of_ph').value);m.className='status mrbad';if(!OB.id)return;
+ if(!/^[6-9][0-9]{9}$/.test(ph)){m.textContent='ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക.';return}
+ const reg=String((P[OB.id]||{}).phone||'').replace(/\D/g,'').slice(-10);if(/^[6-9][0-9]{9}$/.test(reg)&&reg!==ph){m.textContent='ഇത് ഈ ഭാരവാഹിയുടെ സൈറ്റിൽ ചേർത്ത ഫോൺ നമ്പർ അല്ല.';return}
+ if(!pin){m.textContent='PIN നൽകുക.';return}if(!FB.ok){m.textContent='Firebase ലഭ്യമല്ല.';return}
+ m.className='status';m.textContent='പരിശോധിക്കുന്നു…';
+ try{await FB.auth.signInWithEmailAndPassword(bearMail(OB.id),pin);m.textContent='';$('of_pin').value='';$('of_who').textContent='';$('of_pinb').hidden=true;BEARON=true;
+  try{FB.fs.collection('visits').add({p:ph,t:Date.now(),tab:'ac:'+OB.id,ua:String(navigator.userAgent||'').slice(0,190)}).catch(()=>{})}catch(_){}
+  bearUI();offOpen('ac')}
+ catch(err){const k=(err&&err.code)||'';m.className='status mrbad';m.textContent=k.includes('too-many')?'പല തവണ തെറ്റി. 10–15 മിനിറ്റ് കഴിഞ്ഞ് ശ്രമിക്കുക.':k.includes('network')?'ഇന്റർനെറ്റ് പരിശോധിക്കുക.':(k.includes('user-not-found')||k.includes('invalid-credential')||k.includes('wrong-password')||k.includes('invalid-login'))?'PIN തെറ്റാണ്, അല്ലെങ്കിൽ ഇതുവരെ PIN ഉണ്ടാക്കിയിട്ടില്ല (ഓഫീസുമായി ബന്ധപ്പെടുക).':'തുറക്കാനായില്ല ('+k+')'}};
+$('ob_lock').onclick=()=>{BEARON=false;OB.id=null;try{FB.auth.signOut()}catch(_){}bearUI()};
+$('ob_pin').onclick=()=>{$('ob_pinb').hidden=!$('ob_pinb').hidden;$('ob_msg').textContent=''};
+$('ob_save').onclick=async()=>{const v=($('ob_new').value||'').trim(),m=$('ob_msg');m.className='status mrbad';if(v.length<6){m.textContent='PIN കുറഞ്ഞത് 6 അക്കം വേണം.';return}
+ try{await FB.auth.currentUser.updatePassword(v);m.className='status mrok';m.textContent='✅ PIN മാറ്റി.';$('ob_new').value='';$('ob_pinb').hidden=true}
+ catch(err){m.textContent=((err&&err.code)||'').includes('recent')?'ലോക്ക് ചെയ്ത് വീണ്ടും തുറന്ന ശേഷം മാറ്റുക.':'മാറ്റാനായില്ല: '+(err&&err.message||err)}};
+/* ---- admin: create cabinet PIN accounts (separate Firebase app so the office stays signed in) ---- */
+function pinDraw(){const box=$('pin_list');if(!box)return;box.textContent='';
+ BEAR.forEach(id=>{const p=P[id]||{},r=el('div','frow');r.append(el('b',null,roleOf(id,'ml')+' — '+(p.name||p.nameEn||'(ആളില്ല)')+(EDS.includes(id)?' · ✍ ചേർക്കാനും മാറ്റാനും':' · 👁 കാണാൻ മാത്രം')));
+  const inp=document.createElement('input');inp.type='text';inp.inputMode='numeric';inp.autocomplete='off';inp.placeholder='പുതിയ PIN';inp.maxLength=20;inp.style.cssText='max-width:150px';
+  const b=el('button','mlink','✔ ഉണ്ടാക്കുക'),m=el('span','status');b.type='button';
+  b.onclick=async()=>{const pin=(inp.value||'').trim();m.className='status mrbad';if(!/^\S{6,20}$/.test(pin)){m.textContent='PIN കുറഞ്ഞത് 6 അക്കം.';return}
+   b.disabled=true;m.className='status';m.textContent='ഉണ്ടാക്കുന്നു…';
+   try{const app=(firebase.apps||[]).find(a=>a.name==='pinmk')||firebase.initializeApp(window.FIREBASE_CONFIG,'pinmk');const au=app.auth();
+    await au.createUserWithEmailAndPassword(bearMail(id),pin);try{await au.signOut()}catch(_){}
+    m.className='status mrok';m.textContent='✅ ഉണ്ടാക്കി. PIN ആ ആളിന് നൽകുക.';inp.value=''}
+   catch(e){const k=(e&&e.code)||'';m.className='status mrbad';m.textContent=k.includes('email-already-in-use')?'ഇവർക്ക് ഇതിനകം PIN ഉണ്ട്. (മാറ്റാൻ: അവർ കാർഡ് + PIN വഴി തുറന്ന് "എന്റെ PIN മാറ്റുക" ഉപയോഗിക്കുക)':k.includes('weak-password')?'PIN കുറഞ്ഞത് 6 അക്കം.':(k.includes('operation-not-allowed')||k.includes('admin-restricted'))?'Firebase-ൽ പുതിയ അക്കൗണ്ട് ഉണ്ടാക്കൽ ഓഫാണ്.':'ആയില്ല: '+(e&&e.message||k)}
+   b.disabled=false};
+  r.append(inp,b,m);box.append(r)})}
+/* ---- stored files (split into parts so big PDFs fit) ---- */
+const FCH=800000,FMETA={},FDATA={};
+function rdURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+async function fPrep(f){if(/^image\/(jpe?g|png|webp|heic|heif)/i.test(f.type)){try{const d=await shrinkImg(f,1600,0.8);return {name:String(f.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',d}}catch(_){}}
+ if(f.size>8*1024*1024)throw new Error('8 MB-ൽ കൂടുതൽ: '+f.name);return {name:f.name||'file',type:f.type||'application/octet-stream',d:await rdURL(f)}}
+async function fSave(x,sec,cat,ref,msg){const fid='f'+Date.now()+Math.random().toString(36).slice(2,7),n=Math.ceil(x.d.length/FCH),t=Date.now();
+ for(let i=0;i<n;i++){if(msg)msg(x.name+' — '+(i+1)+'/'+n);await FB.fs.doc('ochunk/'+fid+'_'+i).set({d:x.d.slice(i*FCH,(i+1)*FCH),i,sec,t})}
+ await FB.fs.doc('ofile/'+fid).set({name:String(x.name).slice(0,200),type:String(x.type).slice(0,100),size:x.d.length,n,sec,cat:cat||'',ref:ref||'',t,by:offWho().slice(0,120)});FDATA[fid]=x.d;return fid}
+async function fLoad(fid){if(FDATA[fid])return FDATA[fid];const m=FMETA[fid]||(await FB.fs.doc('ofile/'+fid).get()).data();let d='';for(let i=0;i<m.n;i++){const c=await FB.fs.doc('ochunk/'+fid+'_'+i).get();d+=c.data().d}FDATA[fid]=d;return d}
+async function fDel(fid){const m=FMETA[fid];if(m)for(let i=0;i<m.n;i++){try{await FB.fs.doc('ochunk/'+fid+'_'+i).delete()}catch(_){}}await FB.fs.doc('ofile/'+fid).delete();delete FDATA[fid]}
+async function urlBlob(u){return await (await fetch(u)).blob()}
+async function fOut(kind,name,type,getBlob,msgEl){const m=msgEl||$('offmsg');try{m.textContent='തയ്യാറാക്കുന്നു…';const b=await getBlob(),blob=new Blob([b],{type:type||b.type});
+  if(kind==='open'){if(/^image\//.test(blob.type)){zoom(URL.createObjectURL(blob))}else{const u=URL.createObjectURL(blob),w=window.open(u,'_blank');if(!w){const d=await claude.use('downloads');await d.save({filename:name,data:blob})}}m.textContent=''}
+  else if(kind==='share'){const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});m.textContent=''}else{const d=await claude.use('downloads');await d.save({filename:name,data:blob});m.textContent='ഈ ഫോണിൽ നേരിട്ട് അയക്കാനാവില്ല — ഡൗൺലോഡ് ചെയ്തു, WhatsApp വഴി അയക്കാം.'}}
+  else{const d=await claude.use('downloads');await d.save({filename:name,data:blob});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}}
+ catch(err){m.textContent=(err&&err.name==='AbortError')?'':'ആയില്ല: '+(err&&err.message||err)}}
+function fRow(name,o){/* o:{open,dl,share,ren,del,info,msg} */const r=el('div','frow');r.append(el('b',null,'📎 '+name+(o.info?' · '+o.info:'')));
+ const add=(t,fn)=>{const b=el('button','mlink',t);b.type='button';b.onclick=fn;r.append(b)};
+ if(o.open)add('👁 തുറക്കുക',o.open);if(o.dl)add('⬇ ഡൗൺലോഡ്',o.dl);if(o.share)add('📤 അയക്കുക',o.share);if(o.ren)add('✎ പേര് മാറ്റുക',o.ren);if(o.del)add('🗑 നീക്കുക',o.del);return r}
+function fStored(fid,msgEl,allow){const m=FMETA[fid];const g=()=>fLoad(fid).then(urlBlob);
+ return fRow(m.name,{info:(m.size/1.37/1024|0)+' KB',open:()=>fOut('open',m.name,m.type,g,msgEl),dl:allow?()=>fOut('dl',m.name,m.type,g,msgEl):null,share:allow?()=>fOut('share',m.name,m.type,g,msgEl):null,
+  ren:allow?async()=>{const v=prompt('പുതിയ പേര്',m.name);if(!v||v===m.name)return;try{await FB.fs.doc('ofile/'+fid).set(Object.assign({},m,{name:v.slice(0,200)}))}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null,
+  del:allow?async()=>{if(!confirm('"'+m.name+'" നീക്കണോ?'))return;try{await fDel(fid)}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null})}
+/* pending attachments for accounts / decisions forms */
+const PEND={ac:[],dc:[]};
+function pendDraw(k){const b=$('fp_'+k);b.textContent='';PEND[k].forEach((x,i)=>{const s=el('span',null,'📎 '+x.name),c=el('button',null,'✕');c.type='button';c.onclick=()=>{PEND[k].splice(i,1);pendDraw(k)};s.append(c);b.append(s)})}
+document.querySelectorAll('[data-fin]').forEach(inp=>inp.addEventListener('change',async()=>{const k=inp.dataset.fin,fs=[...(inp.files||[])];inp.value='';const m=$(k+'_msg');
+ for(const f of fs){try{PEND[k].push(await fPrep(f))}catch(e){m.className='status mrbad';m.textContent=e.message||e}}pendDraw(k)}));
+/* ---- PDF / documents library (office code only) ---- */
+const PDFC=[['rc','🧾 രസീത്'],['bylaw','📘 ബൈലോ'],['lp','📄 ലെറ്റർ പാഡ്'],['vc','💳 വൗച്ചർ'],['other','📂 മറ്റ് രേഖകൾ']];
+const PDFB={rc:[['receipt.pdf','ITH Receipt.pdf','application/pdf'],['receipt.png','ITH Receipt.png','image/png']],lp:[['letterhead.pdf','ITH Letterhead.pdf','application/pdf'],['letterhead.png','ITH Letterhead.png','image/png']],vc:[['voucher.pdf','ITH Voucher.pdf','application/pdf'],['voucher.png','ITH Voucher.png','image/png']],other:[['emblem.pdf','ITH Emblem.pdf','application/pdf'],['emblem.png','ITH Emblem.png','image/png']]};
+let PDU=null;
+function pdfWatch(off){if(off){if(PDU){PDU();PDU=null}return}if(!window.FB||!FB.fs||PDU)return;
+ PDU=FB.fs.collection('ofile').where('sec','==','pdf').onSnapshot(s=>{Object.keys(FMETA).forEach(k=>{if(FMETA[k].sec==='pdf')delete FMETA[k]});s.docs.forEach(d=>FMETA[d.id]=d.data());pdfDraw()},e=>{$('offmsg').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)})}
+function pdfDraw(){const box=$('pdf_cats');box.textContent='';if(!isAdm())return;
+ PDFC.forEach(([c,l])=>{const d=el('div','fcat');d.append(el('h4',null,l));
+  (PDFB[c]||[]).forEach(([f,name,type])=>{const g=()=>urlBlob(f+'?v=7');d.append(fRow(name,{info:'സ്ഥിരം',open:()=>fOut('open',name,type,g),dl:()=>fOut('dl',name,type,g),share:()=>fOut('share',name,type,g)}))});
+  Object.keys(FMETA).filter(k=>FMETA[k].sec==='pdf'&&FMETA[k].cat===c).sort((a,b)=>FMETA[b].t-FMETA[a].t).forEach(k=>d.append(fStored(k,null,true)));
+  const bt=el('div','jbtns');[['📷 ക്യാമറ','image/*',true,false],['🖼 ഗാലറി','image/*',false,true],['📁 ഫയൽ / ഡൗൺലോഡ്സ്','',false,true]].forEach(([t,acc,cap,mul])=>{const lb=el('label','mlink',t),inp=document.createElement('input');inp.type='file';if(acc)inp.accept=acc;if(cap)inp.setAttribute('capture','environment');if(mul)inp.multiple=true;inp.hidden=true;
+   inp.onchange=async()=>{const fs=[...(inp.files||[])];inp.value='';const m=$('offmsg');for(const f of fs){try{const x=await fPrep(f);await fSave(x,'pdf',c,'',t=>m.textContent='⏫ '+t);m.textContent='✓ ചേർത്തു: '+x.name}catch(e){m.textContent='ആയില്ല: '+(e&&e.message||e)}}};lb.append(inp);bt.append(lb)});
+  d.append(el('p','mrw','➕ ഈ വിഭാഗത്തിൽ പുതിയ ഫയൽ ചേർക്കുക:'),bt);box.append(d)})}
+/* ---- accounts & decisions ---- */
+let ACU=null,DCU=null,FCU=null,ACR=[],DCR=[],OEDIT={ac:null,dc:null};
+function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function offWatch(off){if(off){[ACU,DCU,FCU].forEach(u=>{if(u)u()});ACU=DCU=FCU=null;ACR=[];DCR=[];Object.keys(FMETA).forEach(k=>{if(FMETA[k].sec!=='pdf')delete FMETA[k]});$('ac_list').textContent='';$('dc_list').textContent='';$('ac_sum').textContent='';return}
+ if(!window.FB||!FB.fs)return;
+ if(!ACU)ACU=FB.fs.collection('accts').orderBy('t','desc').limit(1000).onSnapshot(s=>{ACR=s.docs.map(d=>Object.assign({id:d.id},d.data()));acDraw()},e=>{$('ac_msg').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)});
+ if(!DCU)DCU=FB.fs.collection('decis').orderBy('t','desc').limit(1000).onSnapshot(s=>{DCR=s.docs.map(d=>Object.assign({id:d.id},d.data()));dcDraw()},e=>{$('dc_msg').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)});
+ if(!FCU){const got={};const w=sec=>FB.fs.collection('ofile').where('sec','==',sec).onSnapshot(s=>{Object.keys(FMETA).forEach(k=>{if(FMETA[k].sec===sec)delete FMETA[k]});s.docs.forEach(d=>FMETA[d.id]=d.data());acDraw();dcDraw()},()=>{});const u1=w('ac'),u2=w('dc');FCU=()=>{u1();u2()}}}
+$('ac_d').value=$('dc_d').value=today();
+function sortD(a,b){return String(b.d||'').localeCompare(String(a.d||''))||(b.t||0)-(a.t||0)}
+function entFiles(sec,ref,c,msgEl){const ks=Object.keys(FMETA).filter(k=>FMETA[k].sec===sec&&FMETA[k].ref===ref);ks.forEach(k=>c.append(fStored(k,msgEl,canEd())))}
+function entBtns(c,onEdit,onDel){if(!canEd())return;const bx=el('div','jbtns'),e1=el('button','mlink','✎ മാറ്റുക'),e2=el('button','mlink','🗑 നീക്കുക');e1.type=e2.type='button';e1.onclick=onEdit;e2.onclick=onDel;bx.append(e1,e2);c.append(bx)}
+async function entDel(col,sec,r,what){if(!confirm('ഈ '+what+' നീക്കണോ? ഇതിലെ ഫയലുകളും നീങ്ങും.'))return;try{for(const k of Object.keys(FMETA).filter(k=>FMETA[k].sec===sec&&FMETA[k].ref===r.id))await fDel(k);await FB.fs.doc(col+'/'+r.id).delete()}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}
+function acDraw(){const box=$('ac_list');box.textContent='';let tin=0,tout=0;ACR.forEach(r=>{if(r.k==='in')tin+=Number(r.amt)||0;else tout+=Number(r.amt)||0});
+ const sm=$('ac_sum');sm.textContent='';[['ആകെ വരവ്',tin,'acin'],['ആകെ ചെലവ്',tout,'acout'],['ബാക്കി',tin-tout,'']].forEach(([l,v,c])=>{const d=el('div');d.append(el('small',null,l),el('b',c,inr(v)));sm.append(d)});
+ if(!ACR.length){box.append(el('p','status','ഇതുവരെ കണക്കുകൾ ചേർത്തിട്ടില്ല.'));return}
+ ACR.slice().sort(sortD).forEach(r=>{const c=el('div','svrec');c.append(el('div','mrd','🗓 '+fdt(r.d)+' · '+(r.k==='in'?'➕ വരവ്':'➖ ചെലവ്')),el('p',r.k==='in'?'acin':'acout',inr(r.amt)));if(r.desc)c.append(el('p','txt',r.desc));
+  c.append(el('p','mrw','ചേർത്തത്: '+(r.by||'')+' · '+mrTs(r.t)+(r.ut?' · മാറ്റിയത്: '+mrTs(r.ut):'')));
+  if(r.rc){const im=el('img');im.src=r.rc;im.alt='രസീത്';im.style.cssText='max-width:110px;border-radius:8px;cursor:pointer';im.onclick=()=>zoom(r.rc);c.append(im)}
+  entFiles('ac',r.id,c,$('ac_msg'));
+  entBtns(c,()=>{OEDIT.ac=r.id;$('ac_d').value=r.d||today();$('ac_k').value=r.k;$('ac_amt').value=r.amt;$('ac_desc').value=r.desc||'';$('ac_cancel').hidden=false;$('ac_mode').textContent='✎ മാറ്റം വരുത്തുന്നു — പുതിയ ഫയലുകളും ചേർക്കാം';$('ac_d').scrollIntoView({behavior:'smooth',block:'center'})},()=>entDel('accts','ac',r,'കണക്ക്'));box.append(c)})}
+function acReset(){OEDIT.ac=null;$('ac_amt').value='';$('ac_desc').value='';$('ac_d').value=today();PEND.ac=[];pendDraw('ac');$('ac_cancel').hidden=true;$('ac_mode').textContent=canEd()?'✍ '+offWho()+' ആയി ചേർക്കുന്നു':''}
+$('ac_cancel').onclick=acReset;$('dc_cancel').onclick=()=>dcReset();
+$('ac_save').onclick=async()=>{const m=$('ac_msg'),b=$('ac_save'),amt=Number($('ac_amt').value),desc=($('ac_desc').value||'').trim();m.className='status mrbad';
+ if(!(amt>0)){m.textContent='ശരിയായ തുക നൽകുക.';return}if(!desc){m.textContent='വിവരണം നൽകുക.';return}
+ b.disabled=true;m.className='status';m.textContent='സേവ് ചെയ്യുന്നു…';
+ try{const old=OEDIT.ac?ACR.find(x=>x.id===OEDIT.ac):null,id=OEDIT.ac||('a'+Date.now()+Math.random().toString(36).slice(2,6));
+  const rec={d:$('ac_d').value||today(),k:$('ac_k').value==='out'?'out':'in',amt:Math.round(amt*100)/100,desc:desc.slice(0,500),by:old?old.by:offWho().slice(0,120),t:old?old.t:Date.now()};if(old){rec.ut=Date.now();if(old.rc)rec.rc=old.rc}
+  await FB.fs.doc('accts/'+id).set(rec);for(const x of PEND.ac)await fSave(x,'ac','',id,t=>m.textContent='⏫ '+t);
+  m.className='status mrok';m.textContent=old?'✅ മാറ്റം സേവ് ആയി.':'✅ ചേർത്തു.';acReset()}
+ catch(e){m.className='status mrbad';m.textContent='സേവ് ആയില്ല: '+(e&&e.message||e)}b.disabled=false};
+function dcDraw(){const box=$('dc_list');box.textContent='';if(!DCR.length){box.append(el('p','status','ഇതുവരെ തീരുമാനങ്ങൾ ചേർത്തിട്ടില്ല.'));return}
+ DCR.slice().sort(sortD).forEach(r=>{const c=el('div','svrec');c.append(el('div','mrd','🗓 '+fdt(r.d)+(r.mtg?' · '+r.mtg:'')),el('p','txt',r.text||''),el('p','mrw','ചേർത്തത്: '+(r.by||'')+' · '+mrTs(r.t)+(r.ut?' · മാറ്റിയത്: '+mrTs(r.ut):'')));
+  if(r.ph){const im=el('img');im.src=r.ph;im.alt='';im.style.cssText='max-width:120px;border-radius:8px;cursor:pointer';im.onclick=()=>zoom(r.ph);c.append(im)}
+  entFiles('dc',r.id,c,$('dc_msg'));
+  entBtns(c,()=>{OEDIT.dc=r.id;$('dc_d').value=r.d||today();$('dc_mtg').value=r.mtg||'';$('dc_text').value=r.text||'';$('dc_cancel').hidden=false;$('dc_mode').textContent='✎ മാറ്റം വരുത്തുന്നു — പുതിയ ഫയലുകളും ചേർക്കാം';$('dc_d').scrollIntoView({behavior:'smooth',block:'center'})},()=>entDel('decis','dc',r,'തീരുമാനം'));box.append(c)})}
+function dcReset(){OEDIT.dc=null;$('dc_text').value='';$('dc_mtg').value='';$('dc_d').value=today();PEND.dc=[];pendDraw('dc');$('dc_cancel').hidden=true;$('dc_mode').textContent=canEd()?'✍ '+offWho()+' ആയി ചേർക്കുന്നു':''}
+$('dc_save').onclick=async()=>{const m=$('dc_msg'),b=$('dc_save'),text=($('dc_text').value||'').trim();m.className='status mrbad';if(!text){m.textContent='തീരുമാനം എഴുതുക.';return}
+ b.disabled=true;m.className='status';m.textContent='സേവ് ചെയ്യുന്നു…';
+ try{const old=OEDIT.dc?DCR.find(x=>x.id===OEDIT.dc):null,id=OEDIT.dc||('d'+Date.now()+Math.random().toString(36).slice(2,6));
+  const rec={d:$('dc_d').value||today(),mtg:($('dc_mtg').value||'').trim().slice(0,120),text:text.slice(0,3000),by:old?old.by:offWho().slice(0,120),t:old?old.t:Date.now()};if(old){rec.ut=Date.now();if(old.ph)rec.ph=old.ph}
+  await FB.fs.doc('decis/'+id).set(rec);for(const x of PEND.dc)await fSave(x,'dc','',id,t=>m.textContent='⏫ '+t);
+  m.className='status mrok';m.textContent=old?'✅ മാറ്റം സേവ് ആയി.':'✅ ചേർത്തു.';dcReset()}
+ catch(e){m.className='status mrbad';m.textContent='സേവ് ആയില്ല: '+(e&&e.message||e)}b.disabled=false};
+function csvDL(name,rows){const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');return claude.use('downloads').then(d=>d.save({filename:name,data:new Blob([csv],{type:'text/csv;charset=utf-8'})}))}
+$('ac_csv').onclick=()=>{if(!ACR.length){alert('കണക്കുകൾ ഒന്നുമില്ല.');return}let bal=0;const rs=ACR.slice().sort((a,b)=>-sortD(a,b)).map((r,i)=>{const a=Number(r.amt)||0;bal+=r.k==='in'?a:-a;const nf=Object.keys(FMETA).filter(k=>FMETA[k].sec==='ac'&&FMETA[k].ref===r.id).length+(r.rc?1:0);return [i+1,r.d||'',r.k==='in'?'വരവ്':'ചെലവ്',r.k==='in'?a:'',r.k==='in'?'':a,bal,r.desc||'',r.by||'',nf||'']});
+ csvDL('ITH Accounts '+svStamp()+'.csv',[['ക്രമം','തീയതി','ഇനം','വരവ് (₹)','ചെലവ് (₹)','ബാക്കി (₹)','വിവരണം','ചേർത്തത്','ഫയലുകൾ']].concat(rs)).catch(e=>alert(e&&e.message||e))};
+$('dc_csv').onclick=()=>{if(!DCR.length){alert('തീരുമാനങ്ങൾ ഒന്നുമില്ല.');return}const rs=DCR.slice().sort((a,b)=>-sortD(a,b)).map((r,i)=>[i+1,r.d||'',r.mtg||'',r.text||'',r.by||'']);
+ csvDL('ITH Decisions '+svStamp()+'.csv',[['ക്രമം','തീയതി','യോഗം','തീരുമാനം','ചേർത്തത്']].concat(rs)).catch(e=>alert(e&&e.message||e))};
+const VTL={team:'ഭാരവാഹികൾ',advisory:'അഡ്വൈസറി',members:'അംഗങ്ങൾ',join:'പുതിയ മെമ്പർഷിപ്പ്',events:'പരിപാടികൾ',notices:'നോട്ടീസ്',messages:'സന്ദേശങ്ങൾ',meetings:'ഓൺലൈൻ മീറ്റിംഗ്',mreg:'മീറ്റിംഗ് രജി.',svc:'സേവനങ്ങൾ'};
+function vTab(t){t=String(t||'');if(t.startsWith('ac:'))return '💰 വരവ്-ചെലവ് ('+roleOf(t.slice(3),'ml')+')';return VTL[t]||t}
 let VUN=null;
 function vlogWatch(locked){if(locked){if(VUN){VUN();VUN=null}$('vlb').textContent='';$('vlc').textContent='';return}
  if(!window.FB||!FB.fs||VUN)return;
  VUN=FB.fs.collection('visits').orderBy('t','desc').limit(500).onSnapshot(s=>{const by={};s.docs.forEach(d=>{const x=d.data();(by[x.p]=by[x.p]||[]).push(x)});
   const ps=Object.keys(by),box=$('vlb');box.textContent='';$('vlc').textContent=ps.length+' നമ്പറുകൾ · '+s.size+' സന്ദർശനങ്ങൾ (പുതിയത് മുകളിൽ)';
-  const tb=document.createElement('table');tb.innerHTML='<tr><th>ഫോൺ</th><th>അവസാനം</th><th>തവണ</th><th>പേര്</th></tr>';
+  const tb=document.createElement('table');tb.innerHTML='<tr><th>ഫോൺ</th><th>അവസാനം</th><th>തവണ</th><th>പേര്</th><th>തുറന്ന ഭാഗങ്ങൾ</th></tr>';
   const nm={};try{for(const id in P){const ph=String((P[id]&&P[id].phone)||'').replace(/\D/g,'').slice(-10);if(ph)nm[ph]=P[id].name||P[id].nameEn||''}}catch(_){}
   ps.forEach(p=>{const l=by[p][0],tr=document.createElement('tr'),d=new Date(l.t);
    const a=document.createElement('a');a.href='tel:'+p;a.textContent=p;const c1=document.createElement('td');c1.append(a);
    const c2=document.createElement('td');c2.textContent=d.toLocaleDateString('en-IN')+' '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
    const c3=document.createElement('td');c3.textContent=by[p].length;const c4=document.createElement('td');c4.textContent=nm[p]||'—';
-   tr.append(c1,c2,c3,c4);tb.append(tr)});box.append(tb)},err=>{$('vlc').textContent='സന്ദർശകരെ വായിക്കാനായില്ല: '+(err&&err.message||err)})}
+   const c5=document.createElement('td');c5.textContent=[...new Set(by[p].map(x=>vTab(x.tab)))].join(', ');tr.append(c1,c2,c3,c4,c5);tb.append(tr)});box.append(tb)},err=>{$('vlc').textContent='സന്ദർശകരെ വായിക്കാനായില്ല: '+(err&&err.message||err)})}
 /* ---- New membership applications (Firebase) ---- */
 const JP={photo:null,pay:null,refCard:null};
 let JV=null; /* referrer verification result */
@@ -1254,7 +1504,7 @@ $('jf').addEventListener('submit',async e=>{
 /* admin side */
 let JUN=null,JA={};
 function onLockChange(locked){
- try{vlogWatch(locked)}catch(_){}
+ if(!locked){BEARON=false;OB.id=null}try{vlogWatch(locked)}catch(_){}try{inWatch(locked)}catch(_){}setTimeout(()=>{try{bearUI()}catch(_){}},0);
  setTimeout(()=>{try{mrDraw()}catch(_){}try{svWatch(!document.body.classList.contains('edit'))}catch(_){}},0);
  if(!locked&&VGT){const t=VGT;VGT=null;try{showTab(t,false)}catch(_){}}
  if(locked){if(JUN){JUN();JUN=null}$('japps').textContent='';$('jacount').textContent='';return}
