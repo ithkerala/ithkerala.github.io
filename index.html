@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="25">
+<meta name="ith-ver" content="26">
 <script>
-(function(){var V='25';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='26';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1259,23 +1259,45 @@ function pinDraw(){const box=$('pin_list');if(!box)return;box.textContent='';
 const FCH=800000,FMETA={},FDATA={};
 function rdURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
 async function fPrep(f){if(/^image\/(jpe?g|png|webp|heic|heif)/i.test(f.type)){try{const d=await shrinkImg(f,1600,0.8);return {name:String(f.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',d}}catch(_){}}
- if(f.size>8*1024*1024)throw new Error('8 MB-ൽ കൂടുതൽ: '+f.name);return {name:f.name||'file',type:f.type||'application/octet-stream',d:await rdURL(f)}}
+ if(f.size>20*1024*1024)throw new Error('20 MB-ൽ കൂടുതൽ: '+f.name+' — ചെറിയ വീഡിയോ എടുക്കുക');return {name:f.name||'file',type:f.type||'application/octet-stream',d:await rdURL(f)}}
 async function fSave(x,sec,cat,ref,msg){const fid='f'+Date.now()+Math.random().toString(36).slice(2,7),n=Math.ceil(x.d.length/FCH),t=Date.now();
- for(let i=0;i<n;i++){if(msg)msg(x.name+' — '+(i+1)+'/'+n);await FB.fs.doc('ochunk/'+fid+'_'+i).set({d:x.d.slice(i*FCH,(i+1)*FCH),i,sec,t})}
+ for(let i=0;i<n;i++){if(msg)msg(x.name+' — '+Math.round((i+1)/n*100)+'%');await FB.fs.doc('ochunk/'+fid+'_'+i).set({d:x.d.slice(i*FCH,(i+1)*FCH),i,sec,t})}
  await FB.fs.doc('ofile/'+fid).set({name:String(x.name).slice(0,200),type:String(x.type).slice(0,100),size:x.d.length,n,sec,cat:cat||'',ref:ref||'',t,by:offWho().slice(0,120)});FDATA[fid]=x.d;return fid}
 async function fLoad(fid){if(FDATA[fid])return FDATA[fid];const m=FMETA[fid]||(await FB.fs.doc('ofile/'+fid).get()).data();let d='';for(let i=0;i<m.n;i++){const c=await FB.fs.doc('ochunk/'+fid+'_'+i).get();d+=c.data().d}FDATA[fid]=d;return d}
 async function fDel(fid){const m=FMETA[fid];if(m)for(let i=0;i<m.n;i++){try{await FB.fs.doc('ochunk/'+fid+'_'+i).delete()}catch(_){}}await FB.fs.doc('ofile/'+fid).delete();delete FDATA[fid]}
 async function urlBlob(u){return await (await fetch(u)).blob()}
 async function fOut(kind,name,type,getBlob,msgEl){const m=msgEl||$('offmsg');try{m.textContent='തയ്യാറാക്കുന്നു…';const b=await getBlob(),blob=new Blob([b],{type:type||b.type});
-  if(kind==='open'){if(/^image\//.test(blob.type)){zoom(URL.createObjectURL(blob))}else{const u=URL.createObjectURL(blob),w=window.open(u,'_blank');if(!w){const d=await claude.use('downloads');await d.save({filename:name,data:blob})}}m.textContent=''}
+  if(kind==='open'){if(/^image\//.test(blob.type)){zoom(URL.createObjectURL(blob))}else if(/^(audio|video)\//.test(blob.type)||/^text\//.test(blob.type)){await mediaView(blob,name)}else{const u=URL.createObjectURL(blob),w=window.open(u,'_blank');if(!w){const d=await claude.use('downloads');await d.save({filename:name,data:blob})}}m.textContent=''}
   else if(kind==='share'){const file=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});m.textContent=''}else{const d=await claude.use('downloads');await d.save({filename:name,data:blob});m.textContent='ഈ ഫോണിൽ നേരിട്ട് അയക്കാനാവില്ല — ഡൗൺലോഡ് ചെയ്തു, WhatsApp വഴി അയക്കാം.'}}
   else{const d=await claude.use('downloads');await d.save({filename:name,data:blob});m.textContent='✓ ഡൗൺലോഡ് ചെയ്തു.'}}
  catch(err){m.textContent=(err&&err.name==='AbortError')?'':'ആയില്ല: '+(err&&err.message||err)}}
+async function mediaView(blob,name){const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px';
+ const t=el('div',null,name);t.style.cssText='color:#fff;font-weight:700;text-align:center';ov.append(t);let u=null;
+ if(/^text\//.test(blob.type)){const pre=el('div');pre.textContent=await blob.text();pre.style.cssText='background:#fffdf7;color:#111;max-width:680px;width:100%;max-height:70vh;overflow:auto;white-space:pre-wrap;padding:16px;border-radius:12px;font-size:17px;line-height:1.7';ov.append(pre)}
+ else{u=URL.createObjectURL(blob);const m=document.createElement(/^video/.test(blob.type)?'video':'audio');m.src=u;m.controls=true;m.autoplay=true;m.setAttribute('playsinline','');m.style.cssText='max-width:100%;max-height:72vh;'+(/^audio/.test(blob.type)?'width:320px':'');ov.append(m)}
+ const x=el('button','mlink','✕ അടയ്ക്കുക');x.type='button';x.onclick=()=>{ov.remove();if(u)URL.revokeObjectURL(u)};ov.append(x);document.body.append(ov)}
+/* inline tools: write a note, record audio */
+function noteTool(onSave){const w=el('div','fcat');const ti=document.createElement('input');ti.placeholder='തലക്കെട്ട്';ti.maxLength=120;ti.style.cssText='width:100%;box-sizing:border-box;margin:0 0 6px';
+ const ta=document.createElement('textarea');ta.rows=6;ta.placeholder='ഇവിടെ എഴുതുക…';ta.style.cssText='width:100%;box-sizing:border-box';const sv=el('button','mlink','💾 കുറിപ്പ് സേവ്'),cx=el('button','mlink','✕');sv.type=cx.type='button';
+ sv.onclick=async()=>{const txt=(ta.value||'').trim();if(!txt){ta.focus();return}const tt=(ti.value||'').trim()||('കുറിപ്പ് '+fdt(today()));sv.disabled=true;
+  try{const d='data:text/plain;charset=utf-8;base64,'+btoa(unescape(encodeURIComponent((tt?tt+'\n\n':'')+txt)));await onSave({name:tt.replace(/[\\/:*?"<>|]/g,' ').slice(0,100)+'.txt',type:'text/plain',d});w.remove()}catch(e){alert('ആയില്ല: '+(e&&e.message||e));sv.disabled=false}};
+ cx.onclick=()=>w.remove();const bx=el('div','jbtns');bx.append(sv,cx);w.append(el('b',null,'📝 എഴുതി ചേർക്കുക'),ti,ta,bx);return w}
+function recTool(onSave){const w=el('div','fcat');const st=el('p','status','തയ്യാർ'),go=el('button','mlink','⏺ റെക്കോർഡ് തുടങ്ങുക'),cx=el('button','mlink','✕');go.type=cx.type='button';let mr=null,ch=[],t0=0,tm=null,strm=null;
+ const stop=()=>{try{if(mr&&mr.state!=='inactive')mr.stop()}catch(_){}if(strm)strm.getTracks().forEach(t=>t.stop());clearInterval(tm)};
+ go.onclick=async()=>{if(mr&&mr.state==='recording'){go.disabled=true;mr.stop();return}
+  try{strm=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){st.textContent='മൈക്ക് അനുവദിച്ചില്ല. ഫോൺ സെറ്റിംഗ്സിൽ Chrome-ന് Microphone അനുവദിക്കുക.';return}
+  const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
+  try{mr=new MediaRecorder(strm,mt?{mimeType:mt}:undefined)}catch(e){st.textContent='ഈ ഫോണിൽ റെക്കോർഡ് ചെയ്യാനാവില്ല.';return}ch=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  mr.onstop=async()=>{stop();const ty=(mr.mimeType||'audio/webm').split(';')[0],ext=ty.includes('mp4')?'m4a':ty.includes('ogg')?'ogg':'webm',b=new Blob(ch,{type:ty});st.textContent='സേവ് ചെയ്യുന്നു…';
+   try{if(b.size>20*1024*1024)throw new Error('വളരെ വലുതാണ്');await onSave({name:'ഓഡിയോ '+fdt(today())+' '+new Date().toTimeString().slice(0,5).replace(':','-')+'.'+ext,type:ty,d:await rdURL(b)});w.remove()}catch(e){st.textContent='ആയില്ല: '+(e&&e.message||e);go.disabled=false;go.textContent='⏺ വീണ്ടും റെക്കോർഡ്'}};
+  mr.start(1000);t0=Date.now();go.textContent='⏹ നിർത്തി സേവ് ചെയ്യുക';tm=setInterval(()=>{const s2=Math.floor((Date.now()-t0)/1000);st.textContent='🔴 റെക്കോർഡ് ചെയ്യുന്നു… '+Math.floor(s2/60)+':'+String(s2%60).padStart(2,'0')},500)};
+ cx.onclick=()=>{if(mr)mr.onstop=null;stop();w.remove()};const bx=el('div','jbtns');bx.append(go,cx);w.append(el('b',null,'🎤 ഓഡിയോ റെക്കോർഡ്'),st,bx);return w}
 function fRow(name,o){/* o:{open,dl,share,ren,del,info,msg} */const r=el('div','frow');r.append(el('b',null,'📎 '+name+(o.info?' · '+o.info:'')));
  const add=(t,fn)=>{const b=el('button','mlink',t);b.type='button';b.onclick=fn;r.append(b)};
  if(o.open)add('👁 തുറക്കുക',o.open);if(o.dl)add('⬇ ഡൗൺലോഡ്',o.dl);if(o.share)add('📤 അയക്കുക',o.share);if(o.ren)add('✎ പേര് മാറ്റുക',o.ren);if(o.del)add('🗑 നീക്കുക',o.del);return r}
-function fStored(fid,msgEl,allow){const m=FMETA[fid];const g=()=>fLoad(fid).then(urlBlob);
- return fRow(m.name,{info:(m.size/1.37/1024|0)+' KB',open:()=>fOut('open',m.name,m.type,g,msgEl),dl:allow?()=>fOut('dl',m.name,m.type,g,msgEl):null,share:allow?()=>fOut('share',m.name,m.type,g,msgEl):null,
+function fStored(fid,msgEl,allow){const m=FMETA[fid];const g=()=>fLoad(fid).then(urlBlob);const ic=/^video/.test(m.type)?'🎥 ':/^audio/.test(m.type)?'🎵 ':/^text/.test(m.type)?'📝 ':/^image/.test(m.type)?'🖼 ':'';
+ return fRow(ic+m.name,{info:(m.size/1.37/1024|0)+' KB',open:()=>fOut('open',m.name,m.type,g,msgEl),dl:allow?()=>fOut('dl',m.name,m.type,g,msgEl):null,share:allow?()=>fOut('share',m.name,m.type,g,msgEl):null,
   ren:allow?async()=>{const v=prompt('പുതിയ പേര്',m.name);if(!v||v===m.name)return;try{await FB.fs.doc('ofile/'+fid).set(Object.assign({},m,{name:v.slice(0,200)}))}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null,
   del:allow?async()=>{if(!confirm('"'+m.name+'" നീക്കണോ?'))return;try{await fDel(fid)}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null})}
 /* pending attachments for accounts / decisions forms */
@@ -1284,7 +1306,7 @@ function pendDraw(k){const b=$('fp_'+k);b.textContent='';PEND[k].forEach((x,i)=>
 document.querySelectorAll('[data-fin]').forEach(inp=>inp.addEventListener('change',async()=>{const k=inp.dataset.fin,fs=[...(inp.files||[])];inp.value='';const m=$(k+'_msg');
  for(const f of fs){try{PEND[k].push(await fPrep(f))}catch(e){m.className='status mrbad';m.textContent=e.message||e}}pendDraw(k)}));
 /* ---- PDF / documents library (office code only) ---- */
-const PDFC=[['rc','🧾 രസീത്'],['bylaw','📘 ബൈലോ'],['lp','📄 ലെറ്റർ പാഡ്'],['vc','💳 വൗച്ചർ'],['other','📂 മറ്റ് രേഖകൾ']];
+const PDFC=[['rc','🧾 രസീത്'],['bylaw','📘 ബൈലോ'],['lp','📄 ലെറ്റർ പാഡ്'],['vc','💳 വൗച്ചർ'],['notes','📝 എഴുതിയ കുറിപ്പുകൾ'],['media','🎬 ഓഡിയോ / വീഡിയോ'],['other','📂 മറ്റ് രേഖകൾ']];
 const PDFB={rc:[['receipt.pdf','ITH Receipt.pdf','application/pdf'],['receipt.png','ITH Receipt.png','image/png']],lp:[['letterhead.pdf','ITH Letterhead.pdf','application/pdf'],['letterhead.png','ITH Letterhead.png','image/png']],vc:[['voucher.pdf','ITH Voucher.pdf','application/pdf'],['voucher.png','ITH Voucher.png','image/png']],other:[['emblem.pdf','ITH Emblem.pdf','application/pdf'],['emblem.png','ITH Emblem.png','image/png']]};
 let PDU=null;
 function pdfWatch(off){if(off){if(PDU){PDU();PDU=null}return}if(!window.FB||!FB.fs||PDU)return;
@@ -1293,9 +1315,11 @@ function pdfDraw(){const box=$('pdf_cats');box.textContent='';if(!isAdm())return
  PDFC.forEach(([c,l])=>{const d=el('div','fcat');d.append(el('h4',null,l));
   (PDFB[c]||[]).forEach(([f,name,type])=>{const g=()=>urlBlob(f+'?v=7');d.append(fRow(name,{info:'സ്ഥിരം',open:()=>fOut('open',name,type,g),dl:()=>fOut('dl',name,type,g),share:()=>fOut('share',name,type,g)}))});
   Object.keys(FMETA).filter(k=>FMETA[k].sec==='pdf'&&FMETA[k].cat===c).sort((a,b)=>FMETA[b].t-FMETA[a].t).forEach(k=>d.append(fStored(k,null,true)));
-  const bt=el('div','jbtns');[['📷 ക്യാമറ','image/*',true,false],['🖼 ഗാലറി','image/*',false,true],['📁 ഫയൽ / ഡൗൺലോഡ്സ്','',false,true]].forEach(([t,acc,cap,mul])=>{const lb=el('label','mlink',t),inp=document.createElement('input');inp.type='file';if(acc)inp.accept=acc;if(cap)inp.setAttribute('capture','environment');if(mul)inp.multiple=true;inp.hidden=true;
+  const bt=el('div','jbtns');[['📷 ഫോട്ടോ (ക്യാമറ)','image/*',true,false],['🖼 ഗാലറി','image/*,video/*',false,true],['🎥 വീഡിയോ റെക്കോർഡ്','video/*',true,false],['🎵 ഓഡിയോ / വീഡിയോ ഫയൽ','audio/*,video/*',false,true],['📁 ഫയൽ / ഡൗൺലോഡ്സ്','',false,true]].forEach(([t,acc,cap,mul])=>{const lb=el('label','mlink',t),inp=document.createElement('input');inp.type='file';if(acc)inp.accept=acc;if(cap)inp.setAttribute('capture','environment');if(mul)inp.multiple=true;inp.hidden=true;
    inp.onchange=async()=>{const fs=[...(inp.files||[])];inp.value='';const m=$('offmsg');for(const f of fs){try{const x=await fPrep(f);await fSave(x,'pdf',c,'',t=>m.textContent='⏫ '+t);m.textContent='✓ ചേർത്തു: '+x.name}catch(e){m.textContent='ആയില്ല: '+(e&&e.message||e)}}};lb.append(inp);bt.append(lb)});
-  d.append(el('p','mrw','➕ ഈ വിഭാഗത്തിൽ പുതിയ ഫയൽ ചേർക്കുക:'),bt);box.append(d)})}
+  const sv1=async x=>{const m=$('offmsg');await fSave(x,'pdf',c,'',t=>m.textContent='⏫ '+t);m.textContent='✓ ചേർത്തു: '+x.name};const tool=el('div');
+  const nb=el('button','mlink','📝 എഴുതി ചേർക്കുക'),rb=el('button','mlink','🎤 ഓഡിയോ റെക്കോർഡ്');nb.type=rb.type='button';nb.onclick=()=>{tool.textContent='';tool.append(noteTool(sv1))};rb.onclick=()=>{tool.textContent='';tool.append(recTool(sv1))};bt.append(nb,rb);
+  d.append(el('p','mrw','➕ ഈ വിഭാഗത്തിൽ പുതിയത് ചേർക്കുക:'),bt,tool);box.append(d)})}
 /* ---- accounts & decisions ---- */
 let ACU=null,DCU=null,FCU=null,ACR=[],DCR=[],OEDIT={ac:null,dc:null};
 function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
