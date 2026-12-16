@@ -2,15 +2,18 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="26">
+<meta name="ith-ver" content="28">
 <script>
-(function(){var V='26';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='28';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ഇസ്ലാമിക് ട്രഡീഷണൽ ഹീലേഴ്സ് അസോസിയേഷൻ</title>
 <meta name="claude:search" content="A multilingual website for a Kerala association of traditional Islamic healers, with a language switcher for Malayalam, English, Arabic, Kannada, Tamil, Urdu and Hindi. It presents the association, its twenty objectives, a medical-safety notice, office bearers and address. Deep green and gold design with an Islamic geometric rosette, like an organisation homepage or society microsite.">
 <link rel="icon" href="emblem-sm.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<meta name="theme-color" content="#0d4a38">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif:wght@600&family=Noto+Sans+Malayalam:wght@400;600&family=Noto+Serif+Malayalam:wght@600&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
@@ -1296,10 +1299,46 @@ function recTool(onSave){const w=el('div','fcat');const st=el('p','status','ത�
 function fRow(name,o){/* o:{open,dl,share,ren,del,info,msg} */const r=el('div','frow');r.append(el('b',null,'📎 '+name+(o.info?' · '+o.info:'')));
  const add=(t,fn)=>{const b=el('button','mlink',t);b.type='button';b.onclick=fn;r.append(b)};
  if(o.open)add('👁 തുറക്കുക',o.open);if(o.dl)add('⬇ ഡൗൺലോഡ്',o.dl);if(o.share)add('📤 അയക്കുക',o.share);if(o.ren)add('✎ പേര് മാറ്റുക',o.ren);if(o.del)add('🗑 നീക്കുക',o.del);return r}
+/* ask the lock code (or PIN) again before changing/removing */
+function askCode(what){return new Promise(res=>{const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px';
+ const bx=el('div');bx.style.cssText='background:#fffdf7;color:#111;border-radius:14px;padding:18px;max-width:380px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+ const adm=isAdm(),mail=adm?ADMIN_EMAIL:(BEARON&&OB.id?bearMail(OB.id):'');
+ bx.append(el('b',null,'🔒 '+what));const p1=el('p',null,adm?'തുടരാൻ ലോക്ക് കോഡ് വീണ്ടും അടിക്കുക':'തുടരാൻ നിങ്ങളുടെ PIN വീണ്ടും അടിക്കുക');p1.style.margin='8px 0';bx.append(p1);
+ const inp=document.createElement('input');inp.type='password';inp.autocomplete='off';inp.style.cssText='width:100%;box-sizing:border-box;font-size:18px;padding:10px';const m=el('p','status','');
+ const ok=el('button','mlink','✔ തുടരുക'),cx=el('button','mlink','✕ വേണ്ട');ok.type=cx.type='button';const done=v=>{ov.remove();res(v)};
+ ok.onclick=async()=>{const c=inp.value;if(!c){inp.focus();return}if(!mail){m.textContent='ആദ്യം ഒഫിഷ്യൽ പേജ് തുറക്കുക.';return}ok.disabled=true;m.textContent='പരിശോധിക്കുന്നു…';
+  try{await FB.auth.signInWithEmailAndPassword(mail,c);done(true)}catch(e){const k=(e&&e.code)||'';m.className='status mrbad';m.textContent=k.includes('too-many')?'പല തവണ തെറ്റി. കുറച്ച് കഴിഞ്ഞ് ശ്രമിക്കുക.':k.includes('network')?'ഇന്റർനെറ്റ് ഇല്ല.':'കോഡ് തെറ്റാണ്.';ok.disabled=false;inp.select()}};
+ inp.onkeydown=e=>{if(e.key==='Enter')ok.onclick()};cx.onclick=()=>done(false);const bb=el('div','jbtns');bb.append(ok,cx);bx.append(inp,m,bb);ov.append(bx);document.body.append(ov);setTimeout(()=>inp.focus(),50)})}
+/* after the code check, the file is prepared and a fresh tap sends it (phones need a direct tap to open the share menu) */
+async function shareTap(name,type,getBlob,msgEl){const m=msgEl||$('offmsg');const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px';
+ const bx=el('div');bx.style.cssText='background:#fffdf7;color:#111;border-radius:14px;padding:18px;max-width:380px;width:100%;text-align:center';const st=el('p','status','തയ്യാറാക്കുന്നു…');
+ const go=el('button','mlink','📤 ഇപ്പോൾ അയക്കുക'),cx=el('button','mlink','✕ വേണ്ട');go.type=cx.type='button';go.disabled=true;cx.onclick=()=>ov.remove();
+ const bb=el('div','jbtns');bb.style.justifyContent='center';bb.append(go,cx);bx.append(el('b',null,'📤 '+name),st,bb);ov.append(bx);document.body.append(ov);
+ let blob;try{blob=await getBlob();blob=new Blob([blob],{type:type||blob.type});st.textContent='തയ്യാർ ✓ — താഴെ അമർത്തി WhatsApp തിരഞ്ഞെടുക്കുക';go.disabled=false}catch(e){st.textContent='ആയില്ല: '+(e&&e.message||e);return}
+ go.onclick=async()=>{const file=new File([blob],name,{type:blob.type});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});ov.remove();m.textContent=''}
+  else{const d=await claude.use('downloads');await d.save({filename:name,data:blob});ov.remove();m.textContent='ഈ ഫോണിൽ നേരിട്ട് അയക്കാനാവില്ല — ഡൗൺലോഡ് ചെയ്തു, WhatsApp വഴി അയക്കാം.'}}
+  catch(e){if(e&&e.name==='AbortError'){ov.remove();return}st.textContent='ആയില്ല: '+(e&&e.message||e)}}}
+/* replace a stored file with new content (keeps category / entry) */
+async function fReplace(fid,x,msg){const m=FMETA[fid];const nid=await fSave(x,m.sec,m.cat,m.ref,msg);try{await fDel(fid)}catch(_){}return nid}
 function fStored(fid,msgEl,allow){const m=FMETA[fid];const g=()=>fLoad(fid).then(urlBlob);const ic=/^video/.test(m.type)?'🎥 ':/^audio/.test(m.type)?'🎵 ':/^text/.test(m.type)?'📝 ':/^image/.test(m.type)?'🖼 ':'';
- return fRow(ic+m.name,{info:(m.size/1.37/1024|0)+' KB',open:()=>fOut('open',m.name,m.type,g,msgEl),dl:allow?()=>fOut('dl',m.name,m.type,g,msgEl):null,share:allow?()=>fOut('share',m.name,m.type,g,msgEl):null,
-  ren:allow?async()=>{const v=prompt('പുതിയ പേര്',m.name);if(!v||v===m.name)return;try{await FB.fs.doc('ofile/'+fid).set(Object.assign({},m,{name:v.slice(0,200)}))}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null,
-  del:allow?async()=>{if(!confirm('"'+m.name+'" നീക്കണോ?'))return;try{await fDel(fid)}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null})}
+ const say=t=>{const e=msgEl||$('offmsg');if(e)e.textContent=t};
+ const r=fRow(ic+m.name,{info:(m.size/1.37/1024|0)+' KB',open:()=>fOut('open',m.name,m.type,g,msgEl),dl:allow?async()=>{if(await askCode('ഡൗൺലോഡ് ചെയ്യാൻ'))fOut('dl',m.name,m.type,g,msgEl)}:null,share:allow?async()=>{if(await askCode('അയക്കാൻ'))shareTap(m.name,m.type,g,msgEl)}:null,
+  ren:allow?async()=>{if(!await askCode('പേര് മാറ്റാൻ'))return;const v=prompt('പുതിയ പേര്',m.name);if(!v||v===m.name)return;try{await FB.fs.doc('ofile/'+fid).set(Object.assign({},m,{name:v.slice(0,200)}));say('✓ പേര് മാറ്റി.')}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null,
+  del:allow?async()=>{if(!await askCode('"'+m.name+'" നീക്കാൻ'))return;if(!confirm('"'+m.name+'" സ്ഥിരമായി നീക്കണോ?'))return;try{await fDel(fid);say('✓ നീക്കി.')}catch(e){alert('ആയില്ല: '+(e&&e.message||e))}}:null});
+ if(allow){const ed=el('button','mlink',/^text\//.test(m.type)?'✏ എഴുത്ത് തിരുത്തുക':'🔄 പുതിയ ഫയൽ കൊണ്ട് മാറ്റുക');ed.type='button';
+  ed.onclick=async()=>{if(!await askCode('തിരുത്താൻ'))return;const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto';
+   const box=el('div');box.style.cssText='background:#fffdf7;color:#111;border-radius:14px;padding:14px;max-width:560px;width:100%';ov.append(box);const close=()=>ov.remove();
+   if(/^text\//.test(m.type)){let txt='';try{txt=await (await urlBlob(await fLoad(fid))).text()}catch(e){say('വായിക്കാനായില്ല');return}
+    let ti=m.name.replace(/\.txt$/i,''),body=txt;if(txt.startsWith(ti+'\n\n'))body=txt.slice(ti.length+2);
+    const w=noteTool(async x=>{await fReplace(fid,x,t=>say('⏫ '+t));say('✓ തിരുത്തി സേവ് ചെയ്തു.');close()});w.querySelector('input').value=ti;w.querySelector('textarea').value=body;w.querySelector('textarea').rows=10;w.querySelector('b').textContent='✏ കുറിപ്പ് തിരുത്തുക';
+    const bs=w.querySelectorAll('button');bs[bs.length-1].addEventListener('click',close);box.append(w)}
+   else{const lb=el('label','mlink','📂 പുതിയ ഫയൽ തിരഞ്ഞെടുക്കുക'),inp=document.createElement('input');inp.type='file';inp.hidden=true;const st=el('p','status','');
+    inp.accept=/^video/.test(m.type)?'video/*':/^audio/.test(m.type)?'audio/*,video/*':/^image/.test(m.type)?'image/*':'';
+    inp.onchange=async()=>{const f=inp.files&&inp.files[0];inp.value='';if(!f)return;try{const x=await fPrep(f);await fReplace(fid,x,t=>{st.textContent='⏫ '+t;say('⏫ '+t)});say('✓ മാറ്റി: '+x.name);close()}catch(e){st.textContent='ആയില്ല: '+(e&&e.message||e)}};
+    const cx=el('button','mlink','✕ വേണ്ട');cx.type='button';cx.onclick=close;lb.append(inp);const bb=el('div','jbtns');bb.append(lb,cx);box.append(el('b',null,'🔄 ഫയൽ മാറ്റുക'),el('p','mrw','"'+m.name+'" മാറ്റി പകരം വെക്കേണ്ട ഫയൽ:'),bb,st)}
+   document.body.append(ov)};
+  r.insertBefore(ed,r.querySelector('button:last-of-type'))}
+ return r}
 /* pending attachments for accounts / decisions forms */
 const PEND={ac:[],dc:[]};
 function pendDraw(k){const b=$('fp_'+k);b.textContent='';PEND[k].forEach((x,i)=>{const s=el('span',null,'📎 '+x.name),c=el('button',null,'✕');c.type='button';c.onclick=()=>{PEND[k].splice(i,1);pendDraw(k)};s.append(c);b.append(s)})}
@@ -1311,15 +1350,28 @@ const PDFB={rc:[['receipt.pdf','ITH Receipt.pdf','application/pdf'],['receipt.pn
 let PDU=null;
 function pdfWatch(off){if(off){if(PDU){PDU();PDU=null}return}if(!window.FB||!FB.fs||PDU)return;
  PDU=FB.fs.collection('ofile').where('sec','==','pdf').onSnapshot(s=>{Object.keys(FMETA).forEach(k=>{if(FMETA[k].sec==='pdf')delete FMETA[k]});s.docs.forEach(d=>FMETA[d.id]=d.data());pdfDraw()},e=>{$('offmsg').textContent='വായിക്കാനായില്ല: '+(e&&e.message||e)})}
-function pdfDraw(){const box=$('pdf_cats');box.textContent='';if(!isAdm())return;
+/* ---- files shared from WhatsApp / other apps (via installed app share menu) ---- */
+let SHARED=[];
+async function shLoad(){SHARED=[];if(!('caches' in window))return;try{const c=await caches.open('ith-share');for(const rq of await c.keys()){const r=await c.match(rq);if(!r)continue;const b=await r.blob();SHARED.push({key:rq.url,name:decodeURIComponent(r.headers.get('x-name')||'file'),type:b.type||r.headers.get('content-type')||'',blob:b})}}catch(_){}}
+async function shDrop(k){try{const c=await caches.open('ith-share');await c.delete(k)}catch(_){}SHARED=SHARED.filter(x=>x.key!==k)}
+function shCat(t){return /^(audio|video)\//.test(t)?'media':/^text\//.test(t)?'notes':'other'}
+function shDraw(box){if(!SHARED.length)return;const d=el('div','fcat');d.style.borderColor='#25D366';d.append(el('h4',null,'📲 WhatsApp / മറ്റ് ആപ്പിൽ നിന്ന് ലഭിച്ചവ ('+SHARED.length+')'),el('p','mrw','ഓരോന്നിനും വിഭാഗം തിരഞ്ഞെടുത്ത് "ചേർക്കുക" അമർത്തുക.'));
+ SHARED.slice().forEach(x=>{const r=el('div','frow');const ic=/^video/.test(x.type)?'🎥 ':/^audio/.test(x.type)?'🎵 ':/^image/.test(x.type)?'🖼 ':/^text/.test(x.type)?'📝 ':'📎 ';r.append(el('b',null,ic+x.name+' · '+(x.blob.size/1024|0)+' KB'));
+  const sel=document.createElement('select');PDFC.forEach(([c,l])=>{const o=document.createElement('option');o.value=c;o.textContent=l;sel.append(o)});sel.value=shCat(x.type);
+  const vw=el('button','mlink','👁 നോക്കുക'),ok=el('button','mlink','💾 ചേർക്കുക'),no=el('button','mlink','✕ വേണ്ട');vw.type=ok.type=no.type='button';
+  vw.onclick=()=>fOut('open',x.name,x.type,async()=>x.blob);
+  ok.onclick=async()=>{const m=$('offmsg');ok.disabled=true;try{const f=new File([x.blob],x.name,{type:x.type});const y=await fPrep(f);await fSave(y,'pdf',sel.value,'',t=>m.textContent='⏫ '+t);await shDrop(x.key);m.textContent='✓ ചേർത്തു: '+y.name;pdfDraw()}catch(e){m.textContent='ആയില്ല: '+(e&&e.message||e);ok.disabled=false}};
+  no.onclick=async()=>{await shDrop(x.key);pdfDraw()};r.append(sel,vw,ok,no);d.append(r)});box.append(d)}
+function pdfDraw(){const box=$('pdf_cats');box.textContent='';if(!isAdm())return;shDraw(box);
  PDFC.forEach(([c,l])=>{const d=el('div','fcat');d.append(el('h4',null,l));
-  (PDFB[c]||[]).forEach(([f,name,type])=>{const g=()=>urlBlob(f+'?v=7');d.append(fRow(name,{info:'സ്ഥിരം',open:()=>fOut('open',name,type,g),dl:()=>fOut('dl',name,type,g),share:()=>fOut('share',name,type,g)}))});
+  (PDFB[c]||[]).forEach(([f,name,type])=>{const g=()=>urlBlob(f+'?v=7');d.append(fRow(name,{info:'സ്ഥിരം',open:()=>fOut('open',name,type,g),dl:async()=>{if(await askCode('ഡൗൺലോഡ് ചെയ്യാൻ'))fOut('dl',name,type,g)},share:async()=>{if(await askCode('അയക്കാൻ'))shareTap(name,type,g)}}))});
   Object.keys(FMETA).filter(k=>FMETA[k].sec==='pdf'&&FMETA[k].cat===c).sort((a,b)=>FMETA[b].t-FMETA[a].t).forEach(k=>d.append(fStored(k,null,true)));
   const bt=el('div','jbtns');[['📷 ഫോട്ടോ (ക്യാമറ)','image/*',true,false],['🖼 ഗാലറി','image/*,video/*',false,true],['🎥 വീഡിയോ റെക്കോർഡ്','video/*',true,false],['🎵 ഓഡിയോ / വീഡിയോ ഫയൽ','audio/*,video/*',false,true],['📁 ഫയൽ / ഡൗൺലോഡ്സ്','',false,true]].forEach(([t,acc,cap,mul])=>{const lb=el('label','mlink',t),inp=document.createElement('input');inp.type='file';if(acc)inp.accept=acc;if(cap)inp.setAttribute('capture','environment');if(mul)inp.multiple=true;inp.hidden=true;
    inp.onchange=async()=>{const fs=[...(inp.files||[])];inp.value='';const m=$('offmsg');for(const f of fs){try{const x=await fPrep(f);await fSave(x,'pdf',c,'',t=>m.textContent='⏫ '+t);m.textContent='✓ ചേർത്തു: '+x.name}catch(e){m.textContent='ആയില്ല: '+(e&&e.message||e)}}};lb.append(inp);bt.append(lb)});
   const sv1=async x=>{const m=$('offmsg');await fSave(x,'pdf',c,'',t=>m.textContent='⏫ '+t);m.textContent='✓ ചേർത്തു: '+x.name};const tool=el('div');
   const nb=el('button','mlink','📝 എഴുതി ചേർക്കുക'),rb=el('button','mlink','🎤 ഓഡിയോ റെക്കോർഡ്');nb.type=rb.type='button';nb.onclick=()=>{tool.textContent='';tool.append(noteTool(sv1))};rb.onclick=()=>{tool.textContent='';tool.append(recTool(sv1))};bt.append(nb,rb);
-  d.append(el('p','mrw','➕ ഈ വിഭാഗത്തിൽ പുതിയത് ചേർക്കുക:'),bt,tool);box.append(d)})}
+  d.append(el('p','mrw','➕ ഈ വിഭാഗത്തിൽ പുതിയത് ചേർക്കുക:'),bt,tool);box.append(d)});
+ const h=el('p','mrw','📲 WhatsApp-ലെ വീഡിയോ/ഓഡിയോ/പോസ്റ്റർ: WhatsApp-ൽ അതിൽ അമർത്തിപ്പിടിച്ച് ↪ Share (പങ്കിടുക) → ITH തിരഞ്ഞെടുക്കുക. (ITH ആപ്പ് ഹോം സ്ക്രീനിൽ Install ചെയ്തിരിക്കണം.) അല്ലെങ്കിൽ "📁 ഫയൽ / ഡൗൺലോഡ്സ്" → WhatsApp ഫോൾഡർ.');h.style.borderTop='1px dashed #25D366';h.style.paddingTop='8px';box.append(h)}
 /* ---- accounts & decisions ---- */
 let ACU=null,DCU=null,FCU=null,ACR=[],DCR=[],OEDIT={ac:null,dc:null};
 function inr(n){return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
@@ -1607,10 +1659,16 @@ $('jf').addEventListener('submit',async e=>{
 });
 /* admin side */
 let JUN=null,JA={};
+
+/* app install + receive shares */
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}}
+(async()=>{await shLoad();if(!SHARED.length)return;const go=()=>{try{showTab('official',false)}catch(_){location.hash='#official'}const m=$('offmsg');if(m)m.textContent='📲 '+SHARED.length+' ഫയൽ ലഭിച്ചു. '+(isAdm()?'':'ലോക്ക് കോഡ് അടിച്ച് തുറന്ന് ')+'"📄 PDF / രേഖകൾ" തുറക്കുക.';if(isAdm()){try{offOpen('pdf')}catch(_){}}pdfDraw()};
+ if(/[?&]shared=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+'#official')}catch(_){}}setTimeout(go,600)})();
 function onLockChange(locked){
  if(!locked){BEARON=false;OB.id=null}try{vlogWatch(locked)}catch(_){}try{inWatch(locked)}catch(_){}setTimeout(()=>{try{bearUI()}catch(_){}},0);
  setTimeout(()=>{try{mrDraw()}catch(_){}try{svWatch(!document.body.classList.contains('edit'))}catch(_){}},0);
  if(!locked&&VGT){const t=VGT;VGT=null;try{showTab(t,false)}catch(_){}}
+ if(!locked&&SHARED.length)setTimeout(()=>{try{showTab('official',false);offOpen('pdf')}catch(_){}},50);
  if(locked){if(JUN){JUN();JUN=null}$('japps').textContent='';$('jacount').textContent='';return}
  if(!window.FB||!FB.fs||JUN)return;
  JUN=FB.fs.collection('applications').orderBy('t','desc').onSnapshot(s=>{JA={};s.docs.forEach(d=>{JA[d.id]=d.data()});drawApps()},err=>{$('jacount').textContent='അപേക്ഷകൾ വായിക്കാനായില്ല: '+(err&&err.message||err)});
