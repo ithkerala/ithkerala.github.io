@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="29">
+<meta name="ith-ver" content="30">
 <script>
-(function(){var V='29';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='30';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -816,6 +816,7 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function nm(p){return cur==='ml'?(p.name||p.nameEn||''):(p.nameEn||p.name||'')}
 function qrOK(){try{if(window.qrcode&&qrcode.stringToBytesFuncs){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];return true}}catch(e){}return false}
 function qrSvg(txt){const q=qrcode(0,'M');q.addData(txt,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+function addrOf(p){p=p||{};const pl=String(p.place||'').trim(),low=pl.toLowerCase(),out=[];const h=String(p.house||'').trim();if(h&&!low.includes(h.toLowerCase()))out.push(h);if(pl)out.push(pl);[p.state,p.pin].forEach(v=>{v=String(v||'').trim();if(v&&!low.includes(v.toLowerCase()))out.push(v)});return out.join(', ')}
 function qrText(roleEn,p,isMem){return ['Islamic Traditional Healers Association (ITH)','ഇസ്ലാമിക് ട്രഡീഷണൽ ഹീലേഴ്സ് അസോസിയേഷൻ','',(isMem?'Member':roleEn)+':',p.nameEn||'',p.name||'',p.no?'Membership No: '+p.no:'',p.place?'Place: '+p.place:'',p.phone?'Phone: '+p.phone:'',p.details||''].filter((x,i)=>x||i===2).join('\n')}
 function delBtn(path,label){const x=el('button','eb del','🗑 '+(label||'ഡിലീറ്റ്'));x.type='button';let arm=false,tm=0;
  x.onclick=async()=>{if(!db)return;if(!arm){arm=true;x.textContent='⚠ ഉറപ്പാണോ? വീണ്ടും അമർത്തുക';clearTimeout(tm);tm=setTimeout(()=>{arm=false;x.textContent='🗑 '+(label||'ഡിലീറ്റ്')},5000);return}
@@ -837,7 +838,7 @@ function card(id,role,p,isMem,roleEn){
   const row=(k,v,link)=>{dl.append(el('dt',null,k));const dd=el('dd');if(link){const a=el('a',null,v);a.href=link;dd.append(a)}else dd.textContent=v;dl.append(dd)};
   if(p.no)row('Membership No',p.no);
   row('Occupation / തൊഴിൽ',p.occ||'Islamic Traditional Healing · ഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ');
-  if(p.place)row('📍 '+(T[cur].pl||'Place'),p.place);
+  if(addrOf(p))row('📍 '+(T[cur].pl||'Place'),addrOf(p));
   if(p.phone)row('📞 '+(T[cur].ph||'Phone'),p.phone,'tel:'+p.phone.replace(/[^\d+]/g,''));
   if(p.details)row('ℹ️',p.details);
   r.append(dl);
@@ -1075,7 +1076,7 @@ async function makeID(id,p,isMem){
  rr(c,W/2-rw/2,y+8,rw,44,22);c.fillStyle='#c9973a';c.fill();c.fillStyle='#1b1306';c.textAlign='center';c.fillText(role,W/2,y+38);
  y+=52;if(p.details){c.fillStyle='#0d4a38';c.font='600 26px '+FF;y=wrap(c,p.details,W/2,y+40,W-80,32,3)}
  let ty=y+50;const qs=210,qx=W-40-qs,qy=ty-24;
- const rows=[p.no?['Membership No',p.no]:null,['Occupation / തൊഴിൽ',p.occ?p.occ.split(/\s*[\/·]\s*/).join('\n'):'Islamic Traditional Healing\nഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ'],p.place?['Place',p.place]:null,p.phone?['Phone',p.phone]:null].filter(Boolean);
+ const rows=[p.no?['Membership No',p.no]:null,['Occupation / തൊഴിൽ',p.occ?p.occ.split(/\s*[\/·]\s*/).join('\n'):'Islamic Traditional Healing\nഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ'],addrOf(p)?['Place',addrOf(p)]:null,p.phone?['Phone',p.phone]:null].filter(Boolean);
  rows.forEach(([k,v])=>{c.textAlign='left';c.fillStyle='#4f5c56';c.font='400 18px '+FF;c.fillText(k,48,ty);c.fillStyle='#17201c';c.font='600 24px '+FF;{let yy=ty+30;String(v).split('\n').forEach(part=>{yy=wrap(c,part,48,yy,qx-70,28,5,'left')});ty=yy+16}});
  if(qrOK()){const q=qrcode(0,'M');q.addData(qrText(roleOf(id,'en'),p,isMem),'Byte');q.make();const n=q.getModuleCount(),m=4,cs=qs/(n+m*2);c.fillStyle='#fff';c.fillRect(qx,qy,qs,qs);c.fillStyle='#0d2a20';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(qx+(k+m)*cs,qy+(r+m)*cs,Math.ceil(cs),Math.ceil(cs));c.strokeStyle='#d9e2dc';c.lineWidth=2;c.strokeRect(qx,qy,qs,qs)}
  const end=Math.max(ty,qy+qs)+28,FH=end+70;c.fillStyle='#0d4a38';c.fillRect(0,end,W,70);c.fillStyle='#fff';c.font='600 24px '+FF;c.textAlign='center';c.fillText('MEMBERSHIP CARD  ·  അംഗത്വ കാർഡ്',W/2,end+43);
@@ -1859,7 +1860,7 @@ async function mrProcess(txt){const res=$('mr_res');res.textContent='';
   mrAgain(res);return}
  const p=P[id],card=el('div','mrp');
  if(p.photoId){const im=el('img');im.src=blobSrc(p.photoId);im.alt='';card.append(im)}
- const inf=el('div');inf.append(el('b',null,p.name||''),el('div',null,p.nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'🆔 '+(p.no||'')),el('div',null,'📍 '+(p.place||'—')),el('div',null,'📞 '+(p.phone||'—')));card.append(inf);res.append(card);
+ const inf=el('div');inf.append(el('b',null,p.name||''),el('div',null,p.nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'🆔 '+(p.no||'')),el('div',null,'📍 '+(addrOf(p)||'—')),el('div',null,'📞 '+(p.phone||'—')));card.append(inf);res.append(card);
  const st=el('p','mrwarn','പരിശോധിക്കുന്നു…');res.append(st);const reg=MRC.mode==='reg';
  if(!mrOK(m.type,id)){st.className='mrbad';st.textContent='⛔ ഈ '+(MRT[m.type]||'')+' മീറ്റിംഗ് '+(MRW[m.type]||'')+'. ഈ അംഗത്തിന് '+(reg?'രജിസ്റ്റർ':'ഹാജർ')+' ചെയ്യാനാവില്ല.';mrAgain(res);return}
  if(!(reg?m.reg:m.att)){st.className='mrbad';st.textContent='🔒 '+(reg?'രജിസ്ട്രേഷൻ':'ഹാജർ')+' ഇപ്പോൾ അടച്ചിരിക്കുന്നു.';mrAgain(res);return}
@@ -1879,7 +1880,7 @@ function idCheck(txt){const raw=String(txt||''),mm=raw.match(/Membership No:\s*I
  const real=!!id&&/islamic traditional healers association/i.test(raw)&&[P[id].nameEn,P[id].name].some(n=>nz(n)&&lines.includes(nz(n)));return {id,no,real}}
 function personCard(id,full){const p=P[id]||{},c=el('div','mrp');if(p.photoId){const im=el('img');im.src=blobSrc(p.photoId);im.alt='';c.append(im)}
  const i=el('div');i.append(el('b',null,p.name||''),el('div',null,p.nameEn||''),el('div','mrrole',roleOf(id,'ml')),el('div',null,'🆔 '+(p.no||'—')));
- if(full){i.append(el('div',null,'📍 '+(p.place||'—')),el('div',null,'📞 '+(p.phone||'—')));if(p.occ)i.append(el('div',null,'💼 '+p.occ));if(p.details)i.append(el('div',null,'ℹ️ '+p.details))}
+ if(full){i.append(el('div',null,'📍 '+(addrOf(p)||'—')),el('div',null,'📞 '+(p.phone||'—')));if(p.occ)i.append(el('div',null,'💼 '+p.occ));if(p.details)i.append(el('div',null,'ℹ️ '+p.details))}
  c.append(i);return c}
 let QRS=null;
 function qrStop(vb){if(QRS){try{QRS.getTracks().forEach(t=>t.stop())}catch(_){}QRS=null}document.querySelectorAll('video').forEach(v=>{if(v.srcObject)v.srcObject=null});if(vb)$(vb).hidden=true}
