@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="35">
+<meta name="ith-ver" content="37">
 <script>
-(function(){var V='35';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='37';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -245,7 +245,7 @@ body:not(.edit) .eb{display:none}
 .dlg{background:var(--bg);color:var(--ink);border-radius:14px;width:100%;max-width:520px;padding:22px;border-top:5px solid var(--gold)}
 .dlg h4{margin:0 0 14px;font-size:20px}
 .dlg label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
-.dlg input,.dlg textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fff,#111d18);color:var(--ink);margin-top:4px}
+.dlg input,.dlg textarea,.dlg select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:light-dark(#fff,#111d18);color:var(--ink);margin-top:4px}
 .dlg textarea{min-height:80px;resize:vertical}
 .phw{display:flex;gap:14px;align-items:center;margin-top:6px}
 .phw img,.phw .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--g2)}
@@ -274,7 +274,8 @@ body:not(.edit) .eb{display:none}
   <label for="fn">പേര് (മാതൃഭാഷയിൽ)</label><input id="fn" required>
   <label for="fe">പേര് (English) — മറ്റ് ഭാഷകളിൽ ഇത് കാണിക്കും</label><input id="fe">
   <label for="fno" id="lno">മെമ്പർഷിപ്പ് നമ്പർ (ഒഴിച്ചിട്ടാൽ അടുത്ത നമ്പർ തനിയെ നൽകും)</label><input id="fno">
-  <label for="frl" id="lrl">സ്ഥാനം (ഇംഗ്ലീഷിൽ — ഉദാ: Advisory Board Chair)</label><input id="frl">
+  <label for="fpos">സ്ഥാനം / Position</label><select id="fpos"><option value="">— Select (optional) —</option><option value="pres">President</option><option value="gsec">General Secretary</option><option value="vp">Vice President</option><option value="js">Joint Secretary</option><option value="tre">Treasurer</option><option value="ex">Executive Member</option><option value="mem">Member</option><option value="advm">Advisory Board Member</option><option value="advc">Advisory Board Chairman</option></select>
+  <label for="frl" id="lrl">മറ്റ് സ്ഥാനം (മുകളിൽ ഇല്ലെങ്കിൽ മാത്രം — ഇംഗ്ലീഷിൽ)</label><input id="frl">
   <label for="foc">തൊഴിൽ (ഒഴിച്ചിട്ടാൽ: Islamic Traditional Healing / ഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ)</label><input id="foc">
   <label for="fhs">വീട്ടുപേര്</label><input id="fhs">
   <label for="fpl">സ്ഥലം (പോസ്റ്റ് ഓഫീസ് ഉൾപ്പെടെ)</label><input id="fpl">
@@ -810,6 +811,7 @@ const W={ml:'വെബ്സൈറ്റ്',en:'Website',ar:'الموقع ال�
 const X={ml:['അംഗം','സ്ഥലം','ഫോൺ'],en:['Member','Place','Phone'],ar:['عضو','المكان','الهاتف'],kn:['ಸದಸ್ಯ','ಸ್ಥಳ','ಫೋನ್'],ta:['உறுப்பினர்','ஊர்','தொலைபேசி'],ur:['رکن','جگہ','فون'],hi:['सदस्य','स्थान','फ़ोन']};
 const AV={ml:'അഡ്വൈസറി ബോർഡ്',en:'Advisory Board',ar:'المجلس الاستشاري',kn:'ಸಲಹಾ ಮಂಡಳಿ',ta:'ஆலோசனைக் குழு',ur:'مشاورتی بورڈ',hi:'सलाहकार बोर्ड'};
 for(const l in U)Object.assign(T[l],U[l],V[l],{lm:MLB[l][0],lm2:MLB[l][1],mail:'ithkerala.official@gmail.com',adv:AV[l],lw:W[l],web:SITE,no:'Membership No',mem1:X[l][0],pl:X[l][1],ph:X[l][2]});
+const POS={pres:['പ്രസിഡന്റ്','President'],gsec:['ജനറൽ സെക്രട്ടറി','General Secretary'],vp:['വൈസ് പ്രസിഡന്റ്','Vice President'],js:['ജോയിന്റ് സെക്രട്ടറി','Joint Secretary'],tre:['ട്രഷറർ','Treasurer'],ex:['എക്സിക്യൂട്ടീവ് മെമ്പർ','Executive Member'],mem:['മെമ്പർ','Member'],advm:['അഡ്വൈസറി ബോർഡ് മെമ്പർ','Advisory Board Member'],advc:['അഡ്വൈസറി ബോർഡ് ചെയർമാൻ','Advisory Board Chairman']};
 const SLOTS={ofc:[["pres",0],["sec",1],["tre",2]],vp:[1,2,3].map(i=>["vp"+i,"vp1"]),js:[1,2,3].map(i=>["js"+i,"js1"]),ex:Array.from({length:10},(_,i)=>["ex"+(i+1),"ex1"])};
 const FALL={pres:["സൈനുദ്ദീൻ","Sainudheen"],sec:["വി എം സക്കീർ ഹുസൈൻ","V. M. Sakkeer Hussain"],tre:["സിറാജുദ്ദീൻ മുഹമ്മദ് കുഞ്ഞ്","Sirajudheen Muhammed Kunju"]};
 let cur='ml',P={},loaded=false,db=null,assets=null;
@@ -898,7 +900,7 @@ let F=null,newBlob=null,delArm=false;
 function openF(id,role,p,isMem,roleEn,group){
  F={id,isMem,p,roleEn:roleEn||'Member',group:group||(p&&p.group)};newBlob=null;delArm=false;
  $('dt').textContent=(p?'എഡിറ്റ്: ':'ചേർക്കുക: ')+(role||'അംഗം');
- $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?cleanPlace(p):'';$('fdt').value=p?.dist||'';$('fhs').value=p?.house||'';$('fst').value=p?.state||'';$('fpn').value=p?.pin||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
+ $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?cleanPlace(p):'';$('fdt').value=p?.dist||'';$('fhs').value=p?.house||'';$('fst').value=p?.state||'';$('fpn').value=p?.pin||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';$('fpos').value=(p&&POS[p.pos])?p.pos:'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
  
  $('fph').value='';$('fphc').value='';$('pz').textContent=PZ0;$('ferr').textContent='';$('fdl').textContent='നീക്കം ചെയ്യുക';$('fdl').style.display=p?'':'none';
  const pv=$('pv');pv.innerHTML=PH;if(p?.photoId){const im=el('img');im.src=blobSrc(p.photoId);pv.textContent='';pv.append(im)}
@@ -930,6 +932,7 @@ fm.addEventListener('submit',async e=>{
   rec.no=$('fno').value.trim()||nextNo();
   {const h=$('fhs').value.trim(),st=$('fst').value.trim(),pn=$('fpn').value.trim(),dt=$('fdt').value.trim();if(h)rec.house=h;if(st)rec.state=st;if(pn)rec.pin=pn;if(dt)rec.dist=dt}
   {const o=$('foc').value.trim();if(o)rec.occ=o}
+  {const ps=$('fpos').value;if(POS[ps]){rec.pos=ps;if(rec.group!=='slot'){if(ps==='advm'||ps==='advc')rec.group='adv';else if(rec.group==='adv')rec.group='mem'}}}
   if(rec.group==='adv'){const r=$('frl').value.trim();if(r)rec.role=r}else if(F.p&&F.p.role)rec.role=F.p.role;
   await db.doc('people/'+id).set(rec);
   closeF();
@@ -1060,7 +1063,7 @@ $('quickm').onclick=async()=>{if(!db)return;const q=$('quickm');q.disabled=true;
   const c=document.getElementById('it-'+id);if(c)c.scrollIntoView({block:'center'});
  }catch(err){$('qmsg').textContent='ആയില്ല: '+(err&&err.message||err)}finally{q.disabled=false}};
 /* ---- ID card ---- */
-function roleOf(id,l){if(P[id]&&P[id].group==='adv')return P[id].role||(l==='ml'?'അഡ്വൈസറി ബോർഡ് അംഗം':'Advisory Board Member');for(const g in SLOTS)for(const [sid,r] of SLOTS[g])if(sid===id)return typeof r==='number'?T[l].roles[r]:T[l][r];return l==='ml'?'അംഗം':'Member'}
+function roleOf(id,l){if(P[id]&&POS[P[id].pos])return POS[P[id].pos][1];if(P[id]&&P[id].group==='adv')return P[id].role||(l==='ml'?'അഡ്വൈസറി ബോർഡ് അംഗം':'Advisory Board Member');for(const g in SLOTS)for(const [sid,r] of SLOTS[g])if(sid===id)return typeof r==='number'?T[l].roles[r]:T[l][r];return l==='ml'?'അംഗം':'Member'}
 const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function wrap(c,txt,x,y,maxW,lh,maxL,align){const words=String(txt||'').split(/\s+/);let line='',lines=[];for(const w of words){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}if(line)lines.push(line);lines=lines.slice(0,maxL);c.textAlign=align||'center';lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return y+lines.length*lh}
