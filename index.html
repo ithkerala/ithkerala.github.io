@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="34">
+<meta name="ith-ver" content="35">
 <script>
-(function(){var V='34';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='35';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,7 +277,8 @@ body:not(.edit) .eb{display:none}
   <label for="frl" id="lrl">സ്ഥാനം (ഇംഗ്ലീഷിൽ — ഉദാ: Advisory Board Chair)</label><input id="frl">
   <label for="foc">തൊഴിൽ (ഒഴിച്ചിട്ടാൽ: Islamic Traditional Healing / ഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ)</label><input id="foc">
   <label for="fhs">വീട്ടുപേര്</label><input id="fhs">
-  <label for="fpl">സ്ഥലം / ജില്ല</label><input id="fpl">
+  <label for="fpl">സ്ഥലം (പോസ്റ്റ് ഓഫീസ് ഉൾപ്പെടെ)</label><input id="fpl">
+  <label for="fdt">ജില്ല</label><input id="fdt">
   <label for="fst">സംസ്ഥാനം</label><input id="fst">
   <label for="fpn">പിൻകോഡ് (PIN)</label><input id="fpn" inputmode="numeric" maxlength="6">
   <label for="fpo">ഫോൺ (സൈറ്റിൽ എല്ലാവർക്കും കാണാം — വേണ്ടെങ്കിൽ ഒഴിവാക്കുക)</label><input id="fpo" type="tel">
@@ -817,8 +818,12 @@ function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=
 function nm(p){return cur==='ml'?(p.name||p.nameEn||''):(p.nameEn||p.name||'')}
 function qrOK(){try{if(window.qrcode&&qrcode.stringToBytesFuncs){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];return true}}catch(e){}return false}
 function qrSvg(txt){const q=qrcode(0,'M');q.addData(txt,'Byte');q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
-function houseOf(p){return String((p&&p.house)||'').trim()}
-function placeOf(p){p=p||{};let pl=String(p.place||'').trim();const h=houseOf(p);if(h&&pl.toLowerCase().startsWith(h.toLowerCase()))pl=pl.slice(h.length).replace(/^[\s,.\-]+/,'');const low=pl.toLowerCase(),out=pl?[pl]:[];[p.state,p.pin].forEach(v=>{v=String(v||'').trim();if(v&&!low.includes(v.toLowerCase()))out.push(v)});return out.join(', ')}
+function houseOf(p){return String((p&&p.house)||'').trim().replace(/[\s,.]+$/,'')}
+function cleanPlace(p){p=p||{};let pl=String(p.place||'').trim();const h=houseOf(p);if(h&&pl.toLowerCase().startsWith(h.toLowerCase()))pl=pl.slice(h.length).replace(/^[\s,.\-]+/,'');
+ const drop=[p.dist,p.state,p.pin].map(v=>String(v||'').trim().toLowerCase()).filter(Boolean);let parts=pl.split(/\s*,\s*/);while(parts.length>1&&drop.includes(parts[parts.length-1].toLowerCase()))parts.pop();return parts.join(', ').replace(/[\s,]+$/,'')}
+function distOf(p){return String((p&&p.dist)||'').trim()}
+function stPinOf(p){return [String((p&&p.state)||'').trim(),String((p&&p.pin)||'').trim()].filter(Boolean).join(' – ')}
+function placeOf(p){return [cleanPlace(p),distOf(p),stPinOf(p)].filter(Boolean).join(', ')}
 function addrOf(p){return [houseOf(p),placeOf(p)].filter(Boolean).join(', ')}
 function qrText(roleEn,p,isMem){return ['Islamic Traditional Healers Association (ITH)','ഇസ്ലാമിക് ട്രഡീഷണൽ ഹീലേഴ്സ് അസോസിയേഷൻ','',(isMem?'Member':roleEn)+':',p.nameEn||'',p.name||'',p.no?'Membership No: '+p.no:'',p.place?'Place: '+p.place:'',p.phone?'Phone: '+p.phone:'',p.details||''].filter((x,i)=>x||i===2).join('\n')}
 function delBtn(path,label){const x=el('button','eb del','🗑 '+(label||'ഡിലീറ്റ്'));x.type='button';let arm=false,tm=0;
@@ -842,7 +847,10 @@ function card(id,role,p,isMem,roleEn){
   if(p.no)row('Membership No',p.no);
   row('Occupation / തൊഴിൽ',p.occ||'Islamic Traditional Healing · ഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ');
   if(houseOf(p))row('🏠 '+(cur==='ml'?'വീട്ടുപേര്':'House'),houseOf(p));
-  if(placeOf(p))row('📍 '+(T[cur].pl||'Place'),placeOf(p));
+  if(cleanPlace(p))row('📍 '+(T[cur].pl||'Place'),cleanPlace(p));
+  if(distOf(p))row('🗺 '+(cur==='ml'?'ജില്ല':'District'),distOf(p));
+  if(p.state)row('🏳 '+(cur==='ml'?'സംസ്ഥാനം':'State'),String(p.state));
+  if(p.pin)row('📮 '+(cur==='ml'?'പിൻകോഡ്':'PIN'),String(p.pin));
   if(p.phone)row('📞 '+(T[cur].ph||'Phone'),p.phone,'tel:'+p.phone.replace(/[^\d+]/g,''));
   if(p.details)row('ℹ️',p.details);
   r.append(dl);
@@ -874,7 +882,7 @@ function draw(){
  const ORD=[].concat(...Object.values(SLOTS).map(a=>a.map(x=>x[0])));
  const rank=([k,v])=>v.group==='slot'?ORD.indexOf(k):v.group==='adv'?100:1000;
  const all=Object.entries(P).filter(([k,v])=>(v.name||v.nameEn)&&v.group!=='adv').sort((a,b)=>rank(a)-rank(b)||(a[1].t||0)-(b[1].t||0));
- const list=all.filter(([k,v])=>!q||[v.name,v.nameEn,v.place,v.no].join(' ').toLowerCase().includes(q));
+ const list=all.filter(([k,v])=>!q||[v.name,v.nameEn,v.place,v.dist,v.house,v.no].join(' ').toLowerCase().includes(q));
  const gm=document.getElementById('g-mem');gm.textContent='';
  list.forEach(([k,v])=>{const m=v.group==='mem';gm.append(card(k,m?null:roleOf(k,cur),v,m,m?'Member':roleOf(k,'en')))});
  document.getElementById('cnt').textContent=all.length?(list.length+' / '+all.length):'';
@@ -890,7 +898,7 @@ let F=null,newBlob=null,delArm=false;
 function openF(id,role,p,isMem,roleEn,group){
  F={id,isMem,p,roleEn:roleEn||'Member',group:group||(p&&p.group)};newBlob=null;delArm=false;
  $('dt').textContent=(p?'എഡിറ്റ്: ':'ചേർക്കുക: ')+(role||'അംഗം');
- $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?.place||'';$('fhs').value=p?.house||'';$('fst').value=p?.state||'';$('fpn').value=p?.pin||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
+ $('fn').value=p?.name||'';$('fe').value=p?.nameEn||'';$('fpl').value=p?cleanPlace(p):'';$('fdt').value=p?.dist||'';$('fhs').value=p?.house||'';$('fst').value=p?.state||'';$('fpn').value=p?.pin||'';$('fpo').value=p?.phone||'';$('fd').value=p?.details||'';$('frl').value=p?.role||'';const isAdv=F.group==='adv';$('frl').style.display=$('lrl').style.display=isAdv?'':'none';$('foc').value=p?.occ||'';$('fno').value=p?.no||'';$('fno').placeholder=nextNo();
  
  $('fph').value='';$('fphc').value='';$('pz').textContent=PZ0;$('ferr').textContent='';$('fdl').textContent='നീക്കം ചെയ്യുക';$('fdl').style.display=p?'':'none';
  const pv=$('pv');pv.innerHTML=PH;if(p?.photoId){const im=el('img');im.src=blobSrc(p.photoId);pv.textContent='';pv.append(im)}
@@ -920,7 +928,7 @@ fm.addEventListener('submit',async e=>{
   const id=F.id||('m'+Date.now());
   const rec={group:F.group||(F.isMem?'mem':'slot'),name:$('fn').value.trim(),nameEn:$('fe').value.trim(),place:$('fpl').value.trim(),phone:$('fpo').value.trim(),details:$('fd').value.trim(),photoId,t:F.p?.t||Date.now()};
   rec.no=$('fno').value.trim()||nextNo();
-  {const h=$('fhs').value.trim(),st=$('fst').value.trim(),pn=$('fpn').value.trim();if(h)rec.house=h;if(st)rec.state=st;if(pn)rec.pin=pn}
+  {const h=$('fhs').value.trim(),st=$('fst').value.trim(),pn=$('fpn').value.trim(),dt=$('fdt').value.trim();if(h)rec.house=h;if(st)rec.state=st;if(pn)rec.pin=pn;if(dt)rec.dist=dt}
   {const o=$('foc').value.trim();if(o)rec.occ=o}
   if(rec.group==='adv'){const r=$('frl').value.trim();if(r)rec.role=r}else if(F.p&&F.p.role)rec.role=F.p.role;
   await db.doc('people/'+id).set(rec);
@@ -1080,7 +1088,7 @@ async function makeID(id,p,isMem){
  rr(c,W/2-rw/2,y+8,rw,44,22);c.fillStyle='#c9973a';c.fill();c.fillStyle='#1b1306';c.textAlign='center';c.fillText(role,W/2,y+38);
  y+=52;if(p.details){c.fillStyle='#0d4a38';c.font='600 26px '+FF;y=wrap(c,p.details,W/2,y+40,W-80,32,3)}
  let ty=y+50;const qs=210,qx=W-40-qs,qy=ty-24;
- const rows=[p.no?['Membership No',p.no]:null,['Occupation / തൊഴിൽ',p.occ?p.occ.split(/\s*[\/·]\s*/).join('\n'):'Islamic Traditional Healing\nഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ'],houseOf(p)?['House / വീട്ടുപേര്',houseOf(p)]:null,placeOf(p)?['Place / സ്ഥലം',placeOf(p)]:null,p.phone?['Phone',p.phone]:null].filter(Boolean);
+ const rows=[p.no?['Membership No',p.no]:null,['Occupation / തൊഴിൽ',p.occ?p.occ.split(/\s*[\/·]\s*/).join('\n'):'Islamic Traditional Healing\nഇസ്ലാമിക പാരമ്പര്യ ചികിത്സ'],houseOf(p)?['House / വീട്ടുപേര്',houseOf(p)]:null,cleanPlace(p)?['Place / സ്ഥലം',cleanPlace(p)]:null,distOf(p)?['District / ജില്ല',distOf(p)]:null,stPinOf(p)?['State · PIN',stPinOf(p)]:null,p.phone?['Phone',p.phone]:null].filter(Boolean);
  rows.forEach(([k,v])=>{c.textAlign='left';c.fillStyle='#4f5c56';c.font='400 18px '+FF;c.fillText(k,48,ty);c.fillStyle='#17201c';c.font='600 24px '+FF;{let yy=ty+30;String(v).split('\n').forEach(part=>{yy=wrap(c,part,48,yy,qx-70,28,5,'left')});ty=yy+16}});
  if(qrOK()){const q=qrcode(0,'M');q.addData(qrText(roleOf(id,'en'),p,isMem),'Byte');q.make();const n=q.getModuleCount(),m=4,cs=qs/(n+m*2);c.fillStyle='#fff';c.fillRect(qx,qy,qs,qs);c.fillStyle='#0d2a20';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect(qx+(k+m)*cs,qy+(r+m)*cs,Math.ceil(cs),Math.ceil(cs));c.strokeStyle='#d9e2dc';c.lineWidth=2;c.strokeRect(qx,qy,qs,qs)}
  const end=Math.max(ty,qy+qs)+28,FH=end+70;c.fillStyle='#0d4a38';c.fillRect(0,end,W,70);c.fillStyle='#fff';c.font='600 24px '+FF;c.textAlign='center';c.fillText('MEMBERSHIP CARD  ·  അംഗത്വ കാർഡ്',W/2,end+43);
@@ -1738,7 +1746,7 @@ async function jApprove(id,btn){
   const b=FB.fs.batch();
   b.set(FB.fs.doc('blobs/'+bid),{d:a.photo,t:t});
   b.set(FB.fs.doc('people/'+mid),{group:'mem',name:a.name,nameEn:a.nameEn,no:no,phone:a.phone,
-   place:[a.house,a.addr,a.dist,a.state,a.pin].filter(Boolean).join(', '),house:a.house||'',pin:a.pin||'',state:a.state||'',details:'',photoId:bid,approved:true,appId:id,t:t});
+   place:[a.house,a.addr,a.dist,a.state,a.pin].filter(Boolean).join(', '),house:a.house||'',pin:a.pin||'',state:a.state||'',dist:a.dist||'',details:'',photoId:bid,approved:true,appId:id,t:t});
   b.update(FB.fs.doc('applications/'+id),{status:'approved',no:no,memberId:mid});
   b.set(FB.fs.doc('status/'+a.phone),{status:'approved',no:no,member:mid,t:a.t,app:id});
   await b.commit();
