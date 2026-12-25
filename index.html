@@ -2,9 +2,9 @@
 <html lang="ml" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="ith-ver" content="39">
+<meta name="ith-ver" content="40">
 <script>
-(function(){var V='39';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
+(function(){var V='40';function chk(){try{fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ith-ver" content="(\d+)"/);if(m&&m[1]!==V){var k='ith-upd-'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]+location.hash)}}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',chk);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -281,7 +281,7 @@ body:not(.edit) .eb{display:none}
   <label for="fpl">സ്ഥലം (പോസ്റ്റ് ഓഫീസ് ഉൾപ്പെടെ)</label><input id="fpl">
   <label for="fdt">ജില്ല</label><input id="fdt">
   <label for="fst">സംസ്ഥാനം</label><input id="fst">
-  <label for="fpn">പിൻകോഡ് (PIN)</label><input id="fpn" inputmode="numeric" maxlength="6">
+  <label for="fpn">പിൻകോഡ് (PIN)</label><input id="fpn" inputmode="numeric" maxlength="8">
   <label for="fpo">ഫോൺ (സൈറ്റിൽ എല്ലാവർക്കും കാണാം — വേണ്ടെങ്കിൽ ഒഴിവാക്കുക)</label><input id="fpo" type="tel">
   <label for="fd">മറ്റ് വിവരങ്ങൾ</label><textarea id="fd"></textarea>
   <div class="fq"><div id="fqr"></div><p>QR കോഡ് — പേര് എഴുതുമ്പോൾ തന്നെ ഇവിടെ വരും. സേവ് ചെയ്താൽ കാർഡിലും കാണാം.</p></div>
@@ -371,7 +371,7 @@ body:not(.edit) .jadmin{display:none}
   <div class="jfee">💰 മെമ്പർഷിപ്പ് ഫീസ്: <b>₹3000</b> <span>· Membership Fee ₹3000</span><br><small>തുക അടച്ച ശേഷം അതിന്റെ സ്ക്രീൻഷോട്ട് ഫോമിൽ ചേർക്കുക.</small></div>
   <div id="jdone" class="jdone" hidden></div>
   <details class="jchk"><summary>🔎 നേരത്തെ അയച്ച അപേക്ഷയുടെ നില നോക്കുക</summary>
-   <div class="jrow" style="margin-top:10px"><label class="f">മൊബൈൽ നമ്പർ<input id="j_chk" inputmode="numeric" maxlength="10"></label></div>
+   <div class="jrow" style="margin-top:10px"><label class="f">മൊബൈൽ നമ്പർ<input id="j_chk" inputmode="numeric" maxlength="14"></label></div>
    <button type="button" class="mlink" id="j_chkb">നില നോക്കുക</button><div id="j_chkr" class="jst"></div>
   </details>
   <form id="jf" class="jf" novalidate>
@@ -381,12 +381,12 @@ body:not(.edit) .jadmin{display:none}
     <label class="f">Name (English) *<input id="j_nameEn"></label>
    </div>
    <div class="jrow">
-    <label class="f">മൊബൈൽ നമ്പർ *<input id="j_phone" inputmode="numeric" maxlength="10" autocomplete="tel"></label>
-    <label class="f">WhatsApp നമ്പർ<input id="j_wa" inputmode="numeric" maxlength="10"></label>
+    <label class="f">മൊബൈൽ നമ്പർ *<input id="j_phone" inputmode="numeric" maxlength="14" autocomplete="tel"></label>
+    <label class="f">WhatsApp നമ്പർ<input id="j_wa" inputmode="numeric" maxlength="14"></label>
    </div>
    <div class="jrow">
     <label class="f">വീട്ടുപേര് *<input id="j_house" autocomplete="address-line1"></label>
-    <label class="f">പിൻകോഡ് (PIN) *<input id="j_pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label>
+    <label class="f">പിൻകോഡ് (PIN) *<input id="j_pin" inputmode="numeric" maxlength="8" autocomplete="postal-code"></label>
    </div>
    <label class="f">വിലാസം (പോസ്റ്റ് ഓഫീസ്, സ്ഥലം) *<textarea id="j_addr" rows="2"></textarea></label>
    <div class="jrow">
@@ -1555,7 +1555,7 @@ $('cv_csv').onclick=async()=>{const R=cvRows(),q=v=>'"'+String(v).replace(/"/g,'
 const JP={photo:null,pay:null,refCard:null};
 let JV=null; /* referrer verification result */
 const JF=['j_name','j_nameEn','j_phone','j_house','j_addr','j_dist','j_state','j_pin','j_refName','j_refNo'];
-const jv=id=>$(id).value.trim();
+const jv=id=>{let v=$(id).value.trim();if(['j_phone','j_pin','j_chk','j_wa'].includes(id))v=v.replace(/[\s-]+/g,'');return v};
 const normNo=v=>{v=String(v||'').toUpperCase().replace(/\s+/g,'');const d=v.replace(/\D/g,'');return d?'ITH-'+d.padStart(4,'0'):''};
 function jMissing(){
  const m=[];
